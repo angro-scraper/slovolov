@@ -10,7 +10,8 @@
 
 - Javni Google Play listing trenutno prikazuje samo prag **10+ Downloads** i oznaku **In-App Purchases**. Prag nije tačan broj instalacija i ne govori koliko pretplatnika plaća. Listing navodi poslednje ažuriranje 26. oktobra 2026: <https://play.google.com/store/apps/details?id=rs.slovolov.app>.
 - Nemački i austrijski App Store listingi su javni i prikazuju Premium 3,99 € mesečno uz 7 dana probe, ali trenutno navode samo srpski kao jezik aplikacije i nemaju dovoljno ocena za pregled. To je jasan DACH konverzioni eksperiment: nemačka lokalizacija stranice i screenshotova, bez menjanja jezika same aplikacije dok se posebno ne pripremi.
-- Tačan Play Console izveštaj nije ponovo potvrđen: otvorena sesija je preusmerila na drugi developerski profil. Apple App Store Connect je tražio ponovnu prijavu. Privatne metrike zato ostaju nepoznate dok se ne otvore ispravni nalozi.
+- Play Console potvrda monetizacije (29. novembar 2026): Android osnovni plan `mesecno` je **Aktivno**, mesečno se automatski obnavlja, a ponuda `trial-7-days` je **Aktivno** sa 7 dana besplatne probe i dostupnošću u 175/175 zemalja. Prikazana cena je 549 RSD u Srbiji, 3,99 EUR u Nemačkoj i Austriji i 3,60 CHF u Švajcarskoj. Ovo dokazuje konfiguraciju u Console-u, ne stvarnu kupovinu, prikaz checkout-a ili broj aktivnih pretplatnika.
+- Privatne akvizicione i prihodovne metrike nisu ponovo očitane: trenutni Play Console pregled bio je na stranici plana, ne u izveštajima; App Store Connect je tražio ponovnu prijavu. Brojevi instalacija i plaćenih pretplatnika zato ostaju nepoznati dok se ne pročitaju iz odgovarajućih izveštaja.
 - Ne sabirati javni Play prag sa App Store Analytics brojem, niti kupovine/probe sa aktivnim plaćenim pretplatama. Metrike evidentirati zasebno po prodavnici, državi i izvoru.
 
 ## Nedeljni kontrolni panel
@@ -31,6 +32,33 @@ Svake nedelje beležiti datum, državu, kanal, prikaze, preuzimanja, prve otvara
 - aktivacija = prva otvaranja / preuzimanja;
 - proba → plaćeno = nove plaćene pretplate / završene probe;
 - aktivna pretplata = trenutno važeća naplaćena pretplata; ne uključuje probu, istekle, refundirane ili otkazane planove koji više nisu aktivni.
+
+## Atribucija preporuka i škola
+
+- Google Play kampanjski linkovi nose `utm_source=parent_share` i
+  `utm_campaign=organic_parent_2026_<jezik>`. Play Console dokumentuje UTM
+  izvor i kampanju kao dimenzije za duboke linkove ka listingu; izvor se
+  prikazuje uz tok „Ads and referrals”. Postojeće roditeljsko deljenje je
+  podeljeno po jeziku, a pripremljeni školski materijal po zemlji; posebni
+  `utm_campaign` kodovi po ustanovi tek treba da se naprave pre školskog pilota.
+  U URL se ne stavlja ime učenika, roditelja ili bilo koji lični identifikator.
+- Apple kampanjsko merenje ne sme da izmisli `pt` vrednost: provider token
+  mora biti preuzet iz kampanjskog linka napravljenog u App Store Connect-u.
+  Dok token nije unet kao konfiguracija, roditeljski Apple link ostaje običan
+  App Store URL i instalacije iz njega se ne pripisuju posebnoj kampanji.
+- Konzolna atribucija meri agregatne posete/preuzimanja, ne dokazuje da je
+  konkretan QR klik izazvao konkretnu pretplatu. Male grupe mogu biti sakrivene
+  ili objedinjene zbog pragova privatnosti; nikada ne pokušavati deduplikaciju
+  dece ili porodica preko uređaja.
+- Ovaj web kandidat ne integriše Android Play Install Referrer API. UTM
+  izveštaj iz Play Console-a zato nije povezan sa prvom lekcijom ili kasnijom
+  naplatom u aplikaciji; takve stope ne prijavljivati kao kampanjski kohortni
+  rezultat bez dodatnog, privatnost-usaglašenog agregatnog merenja.
+
+Zvanični izvori:
+[Google Play — razumevanje i rast korisničke baze](https://support.google.com/googleplay/android-developer/answer/9859173),
+[Android — Play Install Referrer](https://developer.android.com/google/play/installreferrer/library),
+[Apple — Campaign Links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links).
 
 ## Organski eksperimenti
 

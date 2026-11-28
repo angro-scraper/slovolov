@@ -272,3 +272,29 @@ tabletu/telefonu pre javne Play objave.
   kandidat `d2c5a1c`, a ovaj integrisani HEAD sadrži i naknadne promene. Za
   objavu integrisanog kandidata potrebno je odobrenje push-a ove grane na
   `angro-scraper/slovolov` i potvrda da je Render deploy obuhvaćen.
+
+## Provera kampanjske atribucije i aktivne Android ponude — 29. novembar 2026.
+
+- Ponovo potvrđen javni Render status read-only HTTP HEAD proverom:
+  `/` = 200, `/de/` = 404. Web alat nije mogao direktno da učita ove URL-ove;
+  rezultat potiče iz PowerShell `Invoke-WebRequest`, ne iz pretpostavke.
+- U Play Console UI za Slovolov potvrđeni su osnovni plan `mesecno` (Aktivno,
+  mesečna automatska obnova) i ponuda `trial-7-days` (Aktivno, 7 dana probe,
+  175/175 zemalja). Prikazane cene: Srbija 549 RSD, Nemačka/Austrija 3,99 EUR,
+  Švajcarska 3,60 CHF. Kupovina/test checkout-a i broj Android pretplatnika
+  nisu potvrđeni.
+- Zvanična Play Console dokumentacija potvrđuje dimenzije UTM izvor/kampanja
+  na dubokim linkovima ka listingu. Kandidat koristi agregatnu Play Console
+  atribuciju; nema integraciju Android Install Referrer API-ja niti vezu sa
+  prvom lekcijom/naplatom. Apple App Store Connect zahteva provider token
+  dobijen iz svog kampanjskog linka. Bez tokena Apple link u PWA-u ostaje
+  direktan i nije kampanjski atribuiran. Školski `utm_campaign` po ustanovi
+  tek treba napraviti; trenutni linkovi se razlikuju po jeziku/državi.
+- Provere nakon izmene dokumentacije: `npm test` — 55 fajlova / 268 testova;
+  `npm run build` — uspešno; `python tests/test_landing_seo.py -v` — 3/3;
+  `git diff --check` — bez grešaka u whitespace-u. Git je prijavio samo
+  upozorenje da će LF za `ORGANIC_GROWTH.md` pri sledećem zapisu postati CRLF.
+- Kandidat je `codex/autonomous-stabilization/organic-growth-unified`, HEAD
+  `71ae52c`, 11 commitova iznad `origin/main`; dokumentacione dopune nisu
+  push-ovane. Javna `/de/` ruta ostaje nedostupna dok se ne odobri push
+  integrisane grane i zatim ne potvrdi Render deploy.
