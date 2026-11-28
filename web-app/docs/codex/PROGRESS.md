@@ -207,3 +207,20 @@ tabletu/telefonu pre javne Play objave.
   i sedmodnevnu probu, ali navode samo srpski jezik i nemaju dovoljno ocena za
   pregled. Ovo je potvrđen lokalizacioni/konverzioni eksperiment za DACH; nije
   menjana prodavnica.
+
+## Provera SEO/PWA kandidata — 28. novembar 2026.
+
+- Nezavisno ponovljene provere javnog Render servisa:
+  `https://slovolov-download.onrender.com/` vraća HTTP 200, a `/de/`,
+  `/robots.txt` i `/sitemap.xml` vraćaju HTTP 404. Nemačka landing stranica,
+  robots pravila i sitemap iz lokalnog kandidata zato rešavaju trenutno
+  potvrđene nedostajuće javne rute.
+- Lokalni kandidat: `python tests/test_landing_seo.py -v` — 3/3;
+  `npm test -- --run` — 53 fajla, 258/258;
+  `npm run typecheck` — uspešno; `npm run build` — uspešno i sadrži
+  `/de/`, `robots.txt` i `sitemap.xml`; `git diff --check` — bez grešaka.
+  Poznato upozorenje za JavaScript chunk veći od 500 kB ostaje.
+- Izolovani kandidat je na grani
+  `codex/autonomous-stabilization/seo-pwa-deploy-ready`, šest commitova iznad
+  `origin/main`, bez promena native Android/iOS aplikacije. Nije push-ovan niti
+  Render deploy-ovan; javna ruta ostaje 404 do odobrenog objavljivanja.
