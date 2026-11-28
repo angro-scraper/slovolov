@@ -258,3 +258,17 @@ tabletu/telefonu pre javne Play objave.
 - Grana je 9 lokalnih commitova ispred `origin/main`. Nije push-ovana niti
   Render deploy-ovana; javne `/de/`, `/robots.txt` i `/sitemap.xml` rute zato
   ostaju neobjavljene. Nije bilo spoljne promocije niti slanja poruka.
+
+## Ponovna provera SEO/PWA kandidata — 28. novembar 2026.
+
+- Na trenutnom HEAD-u `99d96e6` ponovo su prošli `npm test -- --reporter=dot`
+  (55 fajlova, 268 testova), `npm run build` i
+  `python tests/test_landing_seo.py -v` (3/3). Build je uspešan; ostaje
+  upozorenje za glavni JavaScript bundle od oko 557 kB.
+- Read-only GET produkcionih ruta potvrdio je `/` = 200, `/de/` = 404,
+  `/robots.txt` = 404 i `/sitemap.xml` = 404. Kandidat još nije javno
+  dostupan.
+- Nema push-a ni Render deploy-a: ranije odobrenje bilo je za konkretan SEO
+  kandidat `d2c5a1c`, a ovaj integrisani HEAD sadrži i naknadne promene. Za
+  objavu integrisanog kandidata potrebno je odobrenje push-a ove grane na
+  `angro-scraper/slovolov` i potvrda da je Render deploy obuhvaćen.
