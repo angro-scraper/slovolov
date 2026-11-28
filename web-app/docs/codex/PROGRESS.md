@@ -1,5 +1,24 @@
 # Progres
 
+## Polazni Google Play growth podaci — 29. novembar 2026.
+
+- U Google Play Console otvorena je statistika aplikacije Slovolov za poslednjih
+  28 dana; poslednji prikazani podatak je 26. novembar. Metrika „Publika koja
+  je instalirala“ ima vrednost 10 tog dana, 11 prethodnog dana, a u deset
+  vidljivih dnevnih redova vrednosti su 10–14.
+- Opis same Play metrike kaže da broji korisnike koji imaju aplikaciju na
+  uređaju korišćenom u poslednjih 30 dana. Zato je ovo aktivna instalirana
+  publika, a ne lifetime downloads, dnevne nove instalacije ni aktivne
+  pretplate. Te tri metrike ostaju odvojene i treba ih očitati iz odgovarajućih
+  izveštaja pre izračunavanja levka.
+- Organski SEO deploy: commit `a1a8b0c` je na `main`. Read-only javna provera
+  `https://slovolov-download.onrender.com/`, `/de/`, `/robots.txt` i
+  `/sitemap.xml` vratila je HTTP 200 za sve četiri putanje; početna i nemačka
+  strana imaju očekivani sadržaj. Ovo ne dokazuje da su stranice indeksirane.
+- Provere nakon dokumentacione dopune: `npm test -- --run` — 55 fajlova,
+  268/268 testova; `npm run build` — uspešan, 150 PWA precache stavki (poznato
+  upozorenje da je glavni JS paket 556,66 kB); `git diff --check` — uspešno.
+
 ## Roditeljsko deljenje za organski rast — 28. novembar 2026.
 
 - U roditeljskoj sekciji aplikacije postoji deljenje ka Google Play-u i App

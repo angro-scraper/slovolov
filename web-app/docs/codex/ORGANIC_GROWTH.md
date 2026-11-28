@@ -11,7 +11,8 @@
 - Javni Google Play listing trenutno prikazuje samo prag **10+ Downloads** i oznaku **In-App Purchases**. Prag nije tačan broj instalacija i ne govori koliko pretplatnika plaća. Listing navodi poslednje ažuriranje 26. oktobra 2026: <https://play.google.com/store/apps/details?id=rs.slovolov.app>.
 - Nemački i austrijski App Store listingi su javni i prikazuju Premium 3,99 € mesečno uz 7 dana probe, ali trenutno navode samo srpski kao jezik aplikacije i nemaju dovoljno ocena za pregled. To je jasan DACH konverzioni eksperiment: nemačka lokalizacija stranice i screenshotova, bez menjanja jezika same aplikacije dok se posebno ne pripremi.
 - Play Console potvrda monetizacije (29. novembar 2026): Android osnovni plan `mesecno` je **Aktivno**, mesečno se automatski obnavlja, a ponuda `trial-7-days` je **Aktivno** sa 7 dana besplatne probe i dostupnošću u 175/175 zemalja. Prikazana cena je 549 RSD u Srbiji, 3,99 EUR u Nemačkoj i Austriji i 3,60 CHF u Švajcarskoj. Ovo dokazuje konfiguraciju u Console-u, ne stvarnu kupovinu, prikaz checkout-a ili broj aktivnih pretplatnika.
-- Privatne akvizicione i prihodovne metrike nisu ponovo očitane: trenutni Play Console pregled bio je na stranici plana, ne u izveštajima; App Store Connect je tražio ponovnu prijavu. Brojevi instalacija i plaćenih pretplatnika zato ostaju nepoznati dok se ne pročitaju iz odgovarajućih izveštaja.
+- Ukupna preuzimanja/akvizicije, kampanjski rezultati, prihod i broj aktivnih plaćenih pretplatnika nisu očitani iz odgovarajućih izveštaja; App Store Connect je tražio ponovnu prijavu. Metrika instalirane publike ispod nije zamena za te brojeve.
+- Play Console statistika (29. novembar 2026), poslednji dostupni podaci do 26. novembra: metrika „Publika koja je instalirala“ prikazuje 10 korisnika 26. novembra, 11 dana ranije, a u vidljivih deset dnevnih redova raspon je 10–14. Google je definiše kao korisnike koji imaju aplikaciju na uređaju korišćenom u poslednjih 30 dana. Ovo je pokazatelj aktivne instalirane publike, **nije** zbir svih preuzimanja, broj novih instalacija tog dana niti broj pretplatnika. Potrebno je zasebno očitati akvizicije/ukupna preuzimanja i aktivne plaćene pretplate.
 - Ne sabirati javni Play prag sa App Store Analytics brojem, niti kupovine/probe sa aktivnim plaćenim pretplatama. Metrike evidentirati zasebno po prodavnici, državi i izvoru.
 
 ## Nedeljni kontrolni panel
@@ -62,7 +63,7 @@ Zvanični izvori:
 
 ## Organski eksperimenti
 
-1. **Popraviti javnu otkrivljivost.** Pustiti SEO kandidat sa nemačkom stranicom, canonical/hreflang oznakama, `robots.txt` i sitemapom. Lokalni paket prolazi testove, ali trenutno javne rute vraćaju 404. U linkovima za škole/udruženja koristiti različite UTM oznake po zemlji i partneru.
+1. **Popraviti javnu otkrivljivost.** SEO kandidat je poslat na `main` i Render deploy je potvrđen: početna stranica, `/de/`, `robots.txt` i sitemap vraćaju HTTP 200. To dokazuje dostupnost ruta, ne indeksiranje u pretraživaču niti rast organskog saobraćaja. Sledeće treba proveriti Search Console impresije/klikove i koristiti različite UTM oznake po zemlji i partneru.
 2. **Testirati listing umesto nagađanja.** Menjati samo jedan element po eksperimentu: ikonu, prvu sliku ili poruku o učenju ćirilice kroz igru. Meriti jedinstvene install/open klikove i sačekati rezultat/statističku pouzdanost pre primene pobednika. Google Play podržava eksperimente sa grafikama i lokalizovanim listingom; Apple Product Page Optimization testira ikone, slike i preglede.
 3. **Pilot sa dijasporom.** Početi sa pet srpskih škola ili udruženja u Nemačkoj, Austriji i Švajcarskoj. Ponuditi nastavniku kratku demonstraciju i kod/link za roditelje; meriti svaki partner odvojeno. Ne slati masovne poruke bez aktuelne potvrde vlasnika i proverenih javnih kontakata.
 4. **Sadržaj za roditelje i nastavnike.** Objaviti dva kratka, demonstraciona klipa nedeljno: jedan konkretan zadatak iz aplikacije, šta dete vežba i kako roditelj može zajedno da učestvuje. Bez prikazivanja identiteta dece. Svaki klip vodi na odgovarajući tagged listing.
@@ -71,8 +72,8 @@ Zvanični izvori:
 ## Sledeće kapije
 
 - Potvrditi ispravan developerski nalog za Play Console i App Store Connect i sačuvati tačan početni izveštaj po državi i izvoru.
-- Dobiti zasebno odobrenje za push SEO kandidata u `angro-scraper/slovolov`; postojeće odobrenje za Render deploy nije odobrenje za GitHub push.
-- Nakon objave proveriti rute, indeksabilnost i označene linkove, pa pokrenuti prvi listing eksperiment tek kada konzola pokaže da je izdanje podobno.
+- SEO kandidat je već poslat na `angro-scraper/slovolov/main` i javne rute su proverene; ne ponavljati push/deploy bez nove promene i dozvole.
+- Proveriti indeksabilnost i Search Console podatke posle perioda indeksiranja; zatim pokrenuti listing eksperiment tek kada konzola pokaže da je izdanje podobno.
 
 ## Zvanična uputstva za merenje
 
