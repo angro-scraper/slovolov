@@ -142,3 +142,20 @@ tabletu/telefonu pre javne Play objave.
 - Provere: `python tests\test_landing_seo.py` — 2/2; `npm test -- --reporter=dot` — 53 fajla, 258 testova; `npm run typecheck` — uspeh; `npm run build` — uspeh; `git diff --check` — uspeh.
 - Build izlaz sadrži `dist/index.html`, `dist/de/index.html`, `dist/robots.txt` i `dist/sitemap.xml`.
 - Lokalni build je spreman, ali nije deploy-ovan. Potrebno je da vlasnik odobri zaseban GitHub push ovog izolovanog PWA kandidata; Render autorizacija ne uključuje Android/iOS izdanje.
+
+## Provera javnog SEO kanala — 28. novembar 2026.
+
+- Read-only GET na javni Render servis potvrdio je da je `/` stara stranica
+  bez `hreflang`, a `/de/` i `/sitemap.xml` vraćaju 404. SEO kandidat zato
+  još nije javno dostupan.
+- Izolovana grana `codex/slovolov-pwa-seo-deploy` i dalje je jedan commit
+  ispred `origin/main`, bez lokalnih izmena. `python tests/test_landing_seo.py
+  -v` prolazi 2/2, a `npm run build` uspešno generiše `dist/de/index.html`.
+- Lokalni Vite preview je read-only proverom vratio HTTP 200 za `/`, `/de/`
+  i `/sitemap.xml`; nemačka ruta sadrži title/canonical, srpska strana
+  recipročni `hreflang`, a sitemap nemački URL.
+- Render nije deploy-ovan i GitHub nije menjan. Postojeće odobrenje se odnosi
+  na Render deploy; zaseban push ovog izolovanog kandidata nije odobren.
+- Provere: `python tests/test_landing_seo.py -v` — 2/2;
+  `npm run build` — uspeh; lokalni preview `/`, `/de/` i `/sitemap.xml` —
+  HTTP 200; `git diff --check` — čist.
