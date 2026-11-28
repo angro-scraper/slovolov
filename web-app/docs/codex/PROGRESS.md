@@ -135,3 +135,10 @@ tabletu/telefonu pre javne Play objave.
   neposlata promena. Apple prikazuje 3.4.2 build 17 pod `Waiting for Review`.
   Nijedna verzija 3.4.2 još nije potvrđena kao javno dostupna; uključena je
   postojeća tiha dnevna provera statusa prodavnica, ažurirana za 3.4.2.
+
+## Kandidat za Render SEO objavu
+
+- Izolovana grana `codex/slovolov-pwa-seo-deploy` polazi od `origin/main` i sadrži samo PWA SEO metapodatke, nemačku statičku `/de/` stranicu, robots/sitemap fajlove i regresioni test. Android/iOS kod i izdanja nisu menjani.
+- Provere: `python tests\test_landing_seo.py` — 2/2; `npm test -- --reporter=dot` — 53 fajla, 258 testova; `npm run typecheck` — uspeh; `npm run build` — uspeh; `git diff --check` — uspeh.
+- Build izlaz sadrži `dist/index.html`, `dist/de/index.html`, `dist/robots.txt` i `dist/sitemap.xml`.
+- Lokalni build je spreman, ali nije deploy-ovan. Potrebno je da vlasnik odobri zaseban GitHub push ovog izolovanog PWA kandidata; Render autorizacija ne uključuje Android/iOS izdanje.
