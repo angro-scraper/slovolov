@@ -199,3 +199,7 @@ tabletu/telefonu pre javne Play objave.
   upozorenje da su taj profil i njegove aplikacije uklonjeni. Nije menjan niti
   korišćen. Slovolov Play analitika i
   pretplatnička metrika nisu ponovo proverene u ovoj sesiji.
+- Javni Play listing prikazuje `10+ Downloads`, oznaku `In-App Purchases` i
+  datum poslednjeg ažuriranja 26. oktobar 2026. `10+` je samo javni prag, ne
+  tačan broj instalacija ni pretplatnika. Dodata je lokalna kontrolna lista za
+  merenje levka i organske eksperimente u `docs/codex/ORGANIC_GROWTH.md`.
