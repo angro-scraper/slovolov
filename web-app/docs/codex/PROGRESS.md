@@ -1,5 +1,23 @@
 # Progres
 
+## Ponovna potvrda Android pretplate — 29. novembar 2026.
+
+- Google Play Console prikazuje jednu pretplatu: `rs.slovolov.app.premium.monthly`.
+- Osnovni plan `mesecno` je aktivan, mesečno se automatski obnavlja i dostupan
+  je u 175 zemalja/regiona. Ponuda `trial-7-days` je aktivna u 175 zemalja/
+  regiona. Ovo potvrđuje podešavanje proizvoda u Play Console-u, ne stvarnu
+  kupovinu niti uspešan checkout u aplikaciji.
+- Monetizacijska kontrolna tabla za prethodnih 28 dana prikazuje 0,00 EUR
+  prihoda, a broj aktivnih mesečnih kupaca je nedostupan („—“). Ne tvrditi da
+  postoje plaćeni pretplatnici bez odgovarajućeg izveštaja.
+- Ista read-only provera javnog Render servisa vraća HTTP 200 za `/`, `/de/`,
+  `/robots.txt` i `/sitemap.xml`; ovo potvrđuje dostupnost, ne indeksiranje.
+- Provere dokumentacione dopune: `npm test -- --run` — 55 fajlova, 268/268
+  testova; `python tests/test_landing_seo.py -v` — 3/3; `npm run build` —
+  uspešan, 150 PWA precache stavki. Ostaje upozorenje za glavni JS paket od
+  556,66 kB. `git diff --check` — bez whitespace grešaka (samo LF/CRLF
+  upozorenje na `ORGANIC_GROWTH.md`).
+
 ## Polazni Google Play growth podaci — 29. novembar 2026.
 
 - U Google Play Console otvorena je statistika aplikacije Slovolov za poslednjih
