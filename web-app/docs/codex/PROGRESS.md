@@ -1,5 +1,23 @@
 # Progres
 
+## Roditeljsko deljenje za organski rast — 28. novembar 2026.
+
+- U roditeljskoj sekciji aplikacije postoji deljenje ka Google Play-u i App
+  Store-u; poruka je lokalizovana za srpski, engleski, nemački i francuski.
+- Google Play URL dobija poseban `utm_campaign` po jeziku roditelja
+  (`organic_parent_2026_{sr,en,de,fr}`), pa se preporuke mogu razlikovati u
+  izveštajima prodavnice. Apple kampanjska atribucija koristi opcioni
+  `VITE_APP_STORE_PROVIDER_TOKEN`; bez njega se koristi standardni App Store
+  link, bez tvrdnje da su Apple kampanje već merljive.
+- Dodati su regresioni testovi za sva četiri Play koda kampanje i za nemački
+  sistemski share sheet. Funkcija je na izolovanoj grani
+  `codex/parent-share-attribution-main-integration`; nije push-ovana niti
+  objavljena.
+- Provere u `web-app`: `npm test -- --run` — 55 fajlova, 268/268 testova;
+  `npm run typecheck` — uspešno; `npm run build` — uspešno, 149 PWA precache
+  stavki. Vite i dalje prijavljuje poznato upozorenje za glavni JS paket od
+  556,66 kB. `git diff --check` — bez grešaka.
+
 ## Android audio pouzdanost — 21. avgust 2026.
 
 Problem je reprodukovan pregledom nativnog toka: `MediaPlayer.prepareAsync()` je
