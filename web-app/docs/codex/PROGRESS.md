@@ -178,3 +178,24 @@ tabletu/telefonu pre javne Play objave.
   kB); `git diff --check` — uspeh.
 - Samo lokalni PWA kandidat je promenjen. Nije izvršen GitHub push, Render
   deploy niti izmena Play/App Store podešavanja.
+
+## Ponovna provera rasta i javnog SEO kanala — 28. novembar 2026.
+
+- Ponovljeni javni GET-ovi na produkciju: `/` vraća HTTP 200, dok `/de/`,
+  `/robots.txt` i `/sitemap.xml` vraćaju HTTP 404. Google Play listing za
+  `rs.slovolov.app` vraća HTTP 200. SEO kandidat zato i dalje rešava stvarne
+  javne nedostajuće rute, ali još nije aktivan.
+- Ponovna lokalna provera izolovanog SEO kandidata: `python
+  tests\test_landing_seo.py -v` — 3/3; `npm test -- --reporter=dot` — 53
+  fajla, 258 testova; `npm run typecheck` — uspeh; `npm run build` — uspeh,
+  uključujući `/de/`, `robots.txt` i `sitemap.xml` u izlazu. Ostaje postojeće
+  upozorenje da je JS chunk veći od 500 kB.
+- Grana `codex/slovolov-pwa-seo-deploy` je 3 lokalna commita ispred
+  `origin/main`; kandidat ne sadrži izmene Android/iOS aplikacije. Ovaj zapis
+  je jedina nova lokalna izmena. GitHub push i Render deploy još nisu izvršeni jer push u javni repozitorijum zahteva
+  zasebnu izričitu dozvolu; ranije odobren Render deploy sam po sebi to ne
+  odobrava.
+- Play Console UI je pri ulasku prikazao drugi developerski profil i
+  upozorenje da su taj profil i njegove aplikacije uklonjeni. Nije menjan niti
+  korišćen. Slovolov Play analitika i
+  pretplatnička metrika nisu ponovo proverene u ovoj sesiji.
