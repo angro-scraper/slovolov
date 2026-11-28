@@ -242,3 +242,19 @@ tabletu/telefonu pre javne Play objave.
   `codex/autonomous-stabilization/seo-pwa-deploy-ready`, šest commitova iznad
   `origin/main`, bez promena native Android/iOS aplikacije. Nije push-ovan niti
   Render deploy-ovan; javna ruta ostaje 404 do odobrenog objavljivanja.
+
+## Integrisani lokalni kandidat organskog rasta — 28. novembar 2026.
+
+- Na novoj grani `codex/autonomous-stabilization/organic-growth-unified`
+  spojeni su PWA SEO/DACH ulaz i roditeljsko deljenje aplikacije sa jezičkom
+  atribucijom preporuka. Postojeće SEO i parent-share grane ostaju netaknute.
+- Izlaz produkcionog builda sadrži `dist/de/index.html`, `dist/robots.txt` i
+  `dist/sitemap.xml`; build čuva srpski glavni ulaz i koristi odvojene
+  Google Play kampanjske oznake za lokalizovane roditeljske linkove.
+- Provere: `python tests/test_landing_seo.py -v` — 3/3; `npm test -- --run` —
+  55 fajlova / 268 testova; `npm run typecheck` — uspešno; `npm run build` —
+  uspešno; `git diff --check` — čisto. Build prijavljuje postojeće upozorenje
+  zbog glavnog JS bundle-a od 556,66 kB.
+- Grana je 9 lokalnih commitova ispred `origin/main`. Nije push-ovana niti
+  Render deploy-ovana; javne `/de/`, `/robots.txt` i `/sitemap.xml` rute zato
+  ostaju neobjavljene. Nije bilo spoljne promocije niti slanja poruka.
