@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { TracePad } from './components/TracePad';
 import { ColoringPad } from './components/ColoringPad';
 import { VoicePractice } from './components/VoicePractice';
+import { ParentShare } from './components/ParentShare';
 import { isCommerceEnabled, isIosPremiumEnabled } from './config/commerce';
 import { fairyTaleAges, fairyTales, type FairyTaleAge } from './data/fairyTales';
 import { numberLessons } from './data/numbers';
@@ -2660,6 +2661,7 @@ function Settings({ onBack }: { onBack: () => void }) {
     <>
       <Header title="Podešavanja za roditelje" onBack={onBack} />
       <main className="settings">
+        <ParentShare language={store.parentLanguage} />
         <section className={`family-section ${store.familyAccess.isUnlocked || !commerceEnabled ? 'unlocked' : ''}`}>
           <div className="premium-world-art" aria-hidden="true">
             <div className="premium-world-sun" />
