@@ -9,6 +9,7 @@
 ## Početno stanje i ograničenja podataka
 
 - Javni Google Play listing trenutno prikazuje samo prag **10+ Downloads** i oznaku **In-App Purchases**. Prag nije tačan broj instalacija i ne govori koliko pretplatnika plaća. Listing navodi poslednje ažuriranje 26. oktobra 2026: <https://play.google.com/store/apps/details?id=rs.slovolov.app>.
+- Nemački i austrijski App Store listingi su javni i prikazuju Premium 3,99 € mesečno uz 7 dana probe, ali trenutno navode samo srpski kao jezik aplikacije i nemaju dovoljno ocena za pregled. To je jasan DACH konverzioni eksperiment: nemačka lokalizacija stranice i screenshotova, bez menjanja jezika same aplikacije dok se posebno ne pripremi.
 - Tačan Play Console izveštaj nije ponovo potvrđen: otvorena sesija je preusmerila na drugi developerski profil. Apple App Store Connect je tražio ponovnu prijavu. Privatne metrike zato ostaju nepoznate dok se ne otvore ispravni nalozi.
 - Ne sabirati javni Play prag sa App Store Analytics brojem, niti kupovine/probe sa aktivnim plaćenim pretplatama. Metrike evidentirati zasebno po prodavnici, državi i izvoru.
 
@@ -50,3 +51,4 @@ Svake nedelje beležiti datum, državu, kanal, prikaze, preuzimanja, prve otvara
 - Google Play eksperimenti listinga: <https://support.google.com/googleplay/android-developer/answer/12053285>.
 - Apple izvori akvizicije i funnel: <https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/>.
 - Apple optimizacija stranice proizvoda: <https://developer.apple.com/app-store/product-page-optimization/>.
+- Javni nemački i austrijski listingi: <https://apps.apple.com/de/app/slovolov/id6795110827> · <https://apps.apple.com/at/app/slovolov/id6795110827>.

@@ -203,3 +203,7 @@ tabletu/telefonu pre javne Play objave.
   datum poslednjeg ažuriranja 26. oktobar 2026. `10+` je samo javni prag, ne
   tačan broj instalacija ni pretplatnika. Dodata je lokalna kontrolna lista za
   merenje levka i organske eksperimente u `docs/codex/ORGANIC_GROWTH.md`.
+- Javne nemačka i austrijska App Store stranice prikazuju Premium 3,99 € mesečno
+  i sedmodnevnu probu, ali navode samo srpski jezik i nemaju dovoljno ocena za
+  pregled. Ovo je potvrđen lokalizacioni/konverzioni eksperiment za DACH; nije
+  menjana prodavnica.
