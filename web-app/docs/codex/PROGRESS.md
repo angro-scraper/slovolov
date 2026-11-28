@@ -159,3 +159,22 @@ tabletu/telefonu pre javne Play objave.
 - Provere: `python tests/test_landing_seo.py -v` — 2/2;
   `npm run build` — uspeh; lokalni preview `/`, `/de/` i `/sitemap.xml` —
   HTTP 200; `git diff --check` — čist.
+
+## Lokalizacija App Store CTA za DACH — 28. novembar 2026.
+
+- Nemačka PWA stranica više ne usmerava sve iOS porodice na srpski storefront:
+  dodati su posebni App Store linkovi za Nemačku (`/de/`), Austriju (`/at/`) i
+  Švajcarsku (`/ch/`). Play CTA zadržava atribuciju
+  `utm_campaign=de_diaspora_2026`. Strukturirani podaci za nemačku stranicu
+  navode odgovarajuće storefront linkove; srpska stranica ostaje nepromenjena.
+- Read-only pregled App Store stranica potvrđuje da sva tri regionalna URL-a
+  prikazuju Slovolov: `https://apps.apple.com/de/app/slovolov/id6795110827`,
+  `https://apps.apple.com/at/app/slovolov/id6795110827` i
+  `https://apps.apple.com/ch/app/slovolov/id6795110827`.
+- Regresioni test prvo je pao na starom nemačkom URL-u, zatim prolazi sa novim
+  CTA/linkovima. Provere: `python tests/test_landing_seo.py -v` — 3/3;
+  `npm test -- --reporter=dot` — 53 fajla, 258 testova; `npm run typecheck` —
+  uspeh; `npm run build` — uspeh (postojeće upozorenje za JS chunk preko 500
+  kB); `git diff --check` — uspeh.
+- Samo lokalni PWA kandidat je promenjen. Nije izvršen GitHub push, Render
+  deploy niti izmena Play/App Store podešavanja.

@@ -19,6 +19,9 @@ class LandingMetadataParser(HTMLParser):
         super().__init__()
         self.alternates: dict[str, str] = {}
         self.json_ld: list[str] = []
+        self.links: list[tuple[str, str]] = []
+        self._anchor_href: str | None = None
+        self._anchor_text: list[str] = []
         self._read_json_ld = False
         self._script_content: list[str] = []
 
@@ -32,15 +35,24 @@ class LandingMetadataParser(HTMLParser):
         if tag == "script" and values.get("type") == "application/ld+json":
             self._read_json_ld = True
             self._script_content = []
+        if tag == "a":
+            self._anchor_href = values.get("href")
+            self._anchor_text = []
 
     def handle_data(self, data: str) -> None:
         if self._read_json_ld:
             self._script_content.append(data)
+        if self._anchor_href is not None:
+            self._anchor_text.append(data)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script" and self._read_json_ld:
             self.json_ld.append("".join(self._script_content))
             self._read_json_ld = False
+        if tag == "a" and self._anchor_href is not None:
+            self.links.append((self._anchor_href, " ".join("".join(self._anchor_text).split())))
+            self._anchor_href = None
+            self._anchor_text = []
 
 
 class LandingSeoTests(unittest.TestCase):
@@ -52,9 +64,12 @@ class LandingSeoTests(unittest.TestCase):
                 self.assertEqual(parser.alternates, EXPECTED_URLS)
 
     def test_both_pages_describe_the_same_app_without_claiming_store_price(self) -> None:
-        expected_store_urls = {
-            "https://play.google.com/store/apps/details?id=rs.slovolov.app",
-            "https://apps.apple.com/rs/app/slovolov/id6795110827",
+        play_url = "https://play.google.com/store/apps/details?id=rs.slovolov.app"
+        serbian_apple_url = "https://apps.apple.com/rs/app/slovolov/id6795110827"
+        german_apple_urls = {
+            "https://apps.apple.com/de/app/slovolov/id6795110827",
+            "https://apps.apple.com/at/app/slovolov/id6795110827",
+            "https://apps.apple.com/ch/app/slovolov/id6795110827",
         }
         for page in (ROOT / "index.html", ROOT / "public" / "de" / "index.html"):
             with self.subTest(page=page.relative_to(ROOT)):
@@ -65,8 +80,29 @@ class LandingSeoTests(unittest.TestCase):
                 self.assertEqual(structured_data["@type"], "SoftwareApplication")
                 self.assertEqual(structured_data["name"], "Slovolov")
                 self.assertEqual(structured_data["applicationCategory"], "EducationalApplication")
+                expected_store_urls = {play_url, serbian_apple_url}
+                if page == ROOT / "public" / "de" / "index.html":
+                    expected_store_urls = {play_url, *german_apple_urls}
                 self.assertEqual(set(structured_data["sameAs"]), expected_store_urls)
                 self.assertNotIn("offers", structured_data)
+
+    def test_german_page_links_to_local_app_storefronts_for_dach_families(self) -> None:
+        parser = LandingMetadataParser()
+        parser.feed((ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8"))
+        links = dict(parser.links)
+        self.assertEqual(
+            links.get("https://apps.apple.com/de/app/slovolov/id6795110827"),
+            "App Store Deutschland",
+        )
+        self.assertEqual(
+            links.get("https://apps.apple.com/at/app/slovolov/id6795110827"),
+            "App Store Österreich",
+        )
+        self.assertEqual(
+            links.get("https://apps.apple.com/ch/app/slovolov/id6795110827"),
+            "App Store Schweiz",
+        )
+        self.assertTrue(any("utm_campaign=de_diaspora_2026" in href for href, _ in parser.links))
 
 
 if __name__ == "__main__":
