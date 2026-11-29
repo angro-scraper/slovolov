@@ -330,3 +330,16 @@ tabletu/telefonu pre javne Play objave.
   To ne potvrđuje Play upload niti nativnu kupovinu.
 - Emulator provera: `adb devices -l` — nema povezanih uređaja; UI/sandbox smoke
   test nije izvršen.
+
+## Predaja Android pretplate na pregled — 29. novembar 2026.
+
+- Commit `fb650a6` je na grani
+  `codex/autonomous-stabilization/android-subscription-parity-20261129`, koja
+  polazi od aktuelnog `origin/main` (`a1a8b0c`); push na GitHub je uspeo.
+- Nije promenjen `main`, nije pokrenut `store-aab.yml` (radi samo ručno), nema
+  Play upload-a ni produkcione objave.
+- Draft PR nije otvoren: GitHub connector vraća HTTP 403 `Resource not
+  accessible by integration`; `gh auth status` potvrđuje da je lokalni token
+  nevažeći. PR može biti otvoren kada se obnovi pristup.
+- I dalje nedostaje potvrda stvarnog Android SKU/base plana u Play Console-u,
+  signed AAB i kupovina preko licencnog testera.
