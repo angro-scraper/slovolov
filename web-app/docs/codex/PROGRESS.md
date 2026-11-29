@@ -43,6 +43,31 @@
   obnovu i otkazivanje kroz Play licencni test nalog pre tvrdnje da je
   pretplata potpuno završena.
 
+## Android pretplata — Play podešavanje i build kandidat — 29. novembar 2026.
+
+- Play Console, Slovolov: `rs.slovolov.app.premium.monthly`, osnovni plan
+  `mesecno` i ponuda `trial-7-days` prikazani su kao aktivni; plan i proba su
+  dostupni u 175 zemalja/regiona, proba 7 dana. Primer cene: Nemačka 3,99 EUR,
+  Srbija 549 RSD, Švajcarska 3,60 CHF. Ovo je konfiguracija prodavnice, ne
+  dokaz uspešnog checkout-a ili plaćenih pretplatnika.
+- Lokalno je napravljen commerce-enabled bundle (`VITE_COMMERCE_ENABLED=true`)
+  i `npx cap sync android` je uspešno povezao `cordova-plugin-purchase@13.18.0`.
+- `npm test -- --reporter=dot` — 55 fajlova / 271 test PASS;
+  `npm run typecheck` — PASS; `npm run build` sa omogućenim Android kupovinama —
+  PASS. `android/gradlew.bat -p android assembleDebug` — PASS nakon privremenog
+  podešavanja Android SDK putanje u okruženju.
+- Play produkcija već koristi `versionCode 32` / Slovolov 3.4.2; zato je
+  sledeći Android kandidat podignut na `versionCode 33` / 3.4.3.
+- Lokalni upload keystore i tajne nisu prisutni u okruženju; potpisani AAB i
+  checkout preko licencnog Play test kanala još nisu provereni. Repo ima GitHub
+  Actions `store-aab.yml` koji očekuje potpisne GitHub tajne; potrebno je
+  pokrenuti ga na odgovarajućoj grani i proveriti da je AAB stvarno potpisan pre
+  unosa u Play.
+- Receipt validator nije konfigurisan; obrada obnove, isteka, refund-a i
+  otkazivanja ostaje ograničena na lokalni Google Play receipt sve dok ne bude
+  povezan proverivač na serveru. Ovo ne sme da se predstavlja kao serverski
+  verifikovana pretplata.
+
 ## Ponovna potvrda Android pretplate — 29. novembar 2026.
 
 - Google Play Console prikazuje jednu pretplatu: `rs.slovolov.app.premium.monthly`.
