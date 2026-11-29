@@ -49,6 +49,11 @@ function enableIosCommerce() {
   vi.stubEnv('VITE_IOS_PREMIUM_ENABLED', 'true');
 }
 
+function enableAndroidCommerce() {
+  vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+  vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
+}
+
 describe('Slovolov glavni tok', () => {
   beforeEach(() => {
     useProgressStore.getState().reset();
@@ -891,7 +896,20 @@ describe('Slovolov glavni tok', () => {
     expect(screen.getByText('Za celu porodicu')).toBeVisible();
     expect(screen.getByText(/Svih 30 slova i brojevi 0–100/i)).toBeVisible();
     expect(screen.getByRole('button', { name: /Vrati kupovinu/i })).toBeDisabled();
-    await waitFor(() => expect(screen.getByText(/Premium je trenutno dostupan samo u iOS aplikaciji/i)).toBeVisible());
+    await waitFor(() => expect(screen.getByText(/Premium je dostupan samo u instaliranoj Android ili iOS aplikaciji/i)).toBeVisible());
+  });
+
+  it('Android Premium prikazuje mesečnu pretplatu i Google Play upravljanje', () => {
+    enableAndroidCommerce();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Podešavanja' }));
+    unlockParentSettings();
+
+    expect(screen.getByText(/Mesečna pretplata · cena u prodavnici/i)).toBeVisible();
+    expect(screen.getByText('✓ Mesečna pretplata')).toBeVisible();
+    expect(screen.getByText(/upravljanje u Google Play-u/i)).toBeVisible();
+    expect(screen.queryByText(/Jednokratna kupovina/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Google Play-u → Plaćanja i pretplate/i)).toBeVisible();
   });
 
   it('potvrđena pretplata prikazuje Premium kao aktivan za sve profile', () => {
@@ -900,7 +918,7 @@ describe('Slovolov glavni tok', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Podešavanja' }));
     unlockParentSettings();
 
-    expect(screen.getByText('Pretplata je aktivna')).toBeVisible();
+    expect(screen.getByText('Premium je aktivan')).toBeVisible();
     expect(screen.getByText(/dostupan svim profilima/i)).toBeVisible();
     expect(screen.queryByRole('button', { name: /Otključaj celu aplikaciju/i })).not.toBeInTheDocument();
   });

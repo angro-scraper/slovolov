@@ -1,6 +1,8 @@
 import { Capacitor } from '@capacitor/core';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+  FAMILY_PRODUCT_ID,
   IOS_PREMIUM_MONTHLY_PRODUCT_ID,
   createNativePurchaseGatewayWhenReady,
   createPurchaseManager,
@@ -21,6 +23,10 @@ function gateway(overrides: Partial<PurchaseGateway> = {}): PurchaseGateway {
 describe('Slovolov Premium pretplata', () => {
   it('koristi stabilan iOS subscription product ID', () => {
     expect(IOS_PREMIUM_MONTHLY_PRODUCT_ID).toBe('rs.slovolov.app.premium.monthly');
+  });
+
+  it('koristi isti mesečni SKU za Android i iOS', () => {
+    expect(ANDROID_PREMIUM_MONTHLY_PRODUCT_ID).toBe(IOS_PREMIUM_MONTHLY_PRODUCT_ID);
   });
 
   it('prikazuje cenu i probni period koje StoreKit stvarno vrati', () => {
@@ -161,6 +167,67 @@ describe('Slovolov Premium pretplata', () => {
       await expect(initializing).resolves.toMatchObject({ available: true, price: '3,99 €', trialDays: 7 });
       expect(store.initialize).toHaveBeenCalledTimes(1);
       expect(store.register).toHaveBeenCalledWith(expect.objectContaining({ id: IOS_PREMIUM_MONTHLY_PRODUCT_ID }));
+    } finally {
+      vi.unstubAllGlobals();
+      platformSpy.mockRestore();
+    }
+  });
+
+  it('registruje Play Premium kao pretplatu i zadržava staru Family kupovinu', async () => {
+    const platformSpy = vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+    vi.stubGlobal('CdvPurchase', undefined);
+    let receiptsReady: (() => void) | undefined;
+    const product = {
+      pricing: { price: '3,99 €' },
+      getOffer: () => ({ pricingPhases: [
+        { price: '0,00 €', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
+        { price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+      ] })
+    };
+    const whenApi = {
+      receiptsReady: vi.fn((listener: () => void) => { receiptsReady = listener; return whenApi; }),
+      receiptUpdated: vi.fn(() => whenApi),
+      approved: vi.fn(() => whenApi)
+    };
+    const store = {
+      register: vi.fn(),
+      initialize: vi.fn(async () => { queueMicrotask(() => receiptsReady?.()); return []; }),
+      update: vi.fn().mockResolvedValue(undefined),
+      get: vi.fn(() => product),
+      owned: vi.fn(({ id }: { id: string }) => id === FAMILY_PRODUCT_ID),
+      when: vi.fn(() => whenApi),
+      off: vi.fn(),
+      order: vi.fn(),
+      restorePurchases: vi.fn(),
+      minTimeBetweenUpdates: 600_000
+    };
+    try {
+      const native = createNativePurchaseGatewayWhenReady(1_000);
+      const initializing = native.initialize();
+      vi.stubGlobal('CdvPurchase', {
+        Platform: { APPLE_APPSTORE: 'ios-appstore', GOOGLE_PLAY: 'google-play' },
+        ProductType: { PAID_SUBSCRIPTION: 'paid subscription', NON_CONSUMABLE: 'non consumable' },
+        ErrorCode: { PAYMENT_CANCELLED: 1 },
+        store
+      });
+      document.dispatchEvent(new Event('deviceready'));
+      await expect(initializing).resolves.toMatchObject({
+        available: true,
+        owned: true,
+        price: '3,99 €',
+        trialDays: 7
+      });
+      expect(store.register).toHaveBeenCalledWith({
+        id: ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+        type: 'paid subscription',
+        platform: 'google-play'
+      });
+      expect(store.register).toHaveBeenCalledWith({
+        id: FAMILY_PRODUCT_ID,
+        type: 'non consumable',
+        platform: 'google-play'
+      });
+      expect(store.owned).toHaveBeenCalledWith({ id: FAMILY_PRODUCT_ID, platform: 'google-play' });
     } finally {
       vi.unstubAllGlobals();
       platformSpy.mockRestore();

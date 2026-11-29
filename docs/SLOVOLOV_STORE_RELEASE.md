@@ -5,10 +5,11 @@ vlasničkih naloga, deklaracija prodavnice i upload/potpisnih ključeva.
 
 ## Model plaćanja
 
-- proizvod: `slovolov_family_unlock`;
-- tip: jednokratni, nepotrošni proizvod;
-- preporučena početna cena: 4,99 EUR, uz lokalne cene prodavnice;
-- nema pretplate, reklama ni automatskog obnavljanja;
+- mesečni proizvod: `rs.slovolov.app.premium.monthly` na Android-u i iOS-u;
+- tip: automatski obnovljiva mesečna pretplata;
+- probni period: 7 dana kada je aktivna ponuda dostupna roditelju u prodavnici;
+- Android zadržava stari `slovolov_family_unlock` samo za postojeće kupce;
+- nema reklama;
 - besplatno: prvih 10 slova, brojevi 0–5, prvih 5 bajki i jedan profil;
 - Family: sva slova, brojevi, bajke, dodatni profili i budući sadržaj.
 
@@ -28,8 +29,9 @@ ne može da obradi kupovinu.
    `SLOVOLOV_UPLOAD_KEY_ALIAS`,
    `SLOVOLOV_UPLOAD_KEY_PASSWORD`.
 4. Pokrenuti workflow `Potpisani Google Play AAB`.
-5. Napraviti jednokratni proizvod `slovolov_family_unlock`, cenu 4,99 EUR i
-   aktivirati ga.
+5. Podesiti mesečnu pretplatu `rs.slovolov.app.premium.monthly`, njen osnovni
+   plan i 7-dnevnu probnu ponudu; ne uklanjati stari Family proizvod dok se ne
+   potvrdi da su ranije kupovine sačuvane.
 6. U konzoli uneti listing iz
    `products/slovolov-web/store-listing/google-play/sr-Latn`.
 7. Postaviti ciljnu grupu 4–10, odgovoriti na Families, Data safety i Content
@@ -54,8 +56,8 @@ Predlog Data safety odgovora mora potvrditi vlasnik u konzoli:
 1. Potreban je Apple Developer nalog i macOS sa Xcode-om.
 2. U App Store Connect napraviti aplikaciju sa bundle ID
    `rs.slovolov.app`.
-3. Napraviti Non-Consumable IAP `slovolov_family_unlock`, cenu u najbližem
-   nivou oko 4,99 EUR i poslati IAP na pregled sa verzijom aplikacije.
+3. Podesiti auto-renewable subscription `rs.slovolov.app.premium.monthly`
+   sa mesečnim periodom i 7-dnevnom ponudom, pa poslati je na pregled.
 4. U Xcode-u uključiti automatsko potpisivanje i In-App Purchase capability.
 5. Uneti listing iz `products/slovolov-web/store-listing/apple/sr-Latn`.
 6. Popuniti Age Rating, App Privacy, Kids kategoriju i podatke za review.

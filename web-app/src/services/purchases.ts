@@ -1,8 +1,13 @@
 import { Capacitor } from '@capacitor/core';
 import 'cordova-plugin-purchase';
-import { FAMILY_PRODUCT_ID, IOS_PREMIUM_MONTHLY_PRODUCT_ID, isCommerceEnabled } from '../config/commerce';
+import {
+  ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+  FAMILY_PRODUCT_ID,
+  IOS_PREMIUM_MONTHLY_PRODUCT_ID,
+  isCommerceEnabled
+} from '../config/commerce';
 
-export { FAMILY_PRODUCT_ID, IOS_PREMIUM_MONTHLY_PRODUCT_ID };
+export { ANDROID_PREMIUM_MONTHLY_PRODUCT_ID, FAMILY_PRODUCT_ID, IOS_PREMIUM_MONTHLY_PRODUCT_ID };
 
 export type PurchaseOffer = {
   available: boolean;
@@ -56,9 +61,9 @@ function trialDaysFromBillingPeriod(period?: string): number | undefined {
 export function friendlyStoreMessage(message?: string): string {
   const normalized = message?.toLocaleLowerCase('en') ?? '';
   if (normalized.includes('product not found') || normalized.includes('#400')) {
-    return 'Apple ponuda još nije učitana. Proverite internet vezu i ponovite proveru za nekoliko minuta.';
+    return 'Premium ponuda još nije učitana iz prodavnice. Proverite internet vezu i ponovite proveru za nekoliko minuta.';
   }
-  return message || 'Apple prodavnica trenutno nije dostupna. Ponovite proveru.';
+  return message || 'Prodavnica trenutno nije dostupna. Ponovite proveru.';
 }
 
 export function purchaseOfferFromProduct(
@@ -73,7 +78,7 @@ export function purchaseOfferFromProduct(
       available: false,
       owned,
       ownershipChecked,
-      reason: friendlyStoreMessage(unavailableReason || 'Slovolov Premium ponuda još nije učitana iz App Store-a.'),
+      reason: friendlyStoreMessage(unavailableReason || 'Slovolov Premium ponuda još nije učitana iz prodavnice.'),
       retryable: true
     };
   }
@@ -89,7 +94,7 @@ export function purchaseOfferFromProduct(
       available: false,
       owned,
       ownershipChecked,
-      reason: 'Apple ponuda još nema potvrđenu cenu. Ponovite proveru ponude.',
+      reason: 'Ponuda još nema potvrđenu cenu. Ponovite proveru ponude.',
       retryable: true
     };
   }
@@ -136,7 +141,7 @@ export function createPurchaseManager(
 }
 
 function webGateway(): PurchaseGateway {
-  const reason = 'Slovolov Premium je trenutno dostupan samo u iOS aplikaciji.';
+  const reason = 'Slovolov Premium je dostupan samo u instaliranoj Android ili iOS aplikaciji.';
   return {
     initialize: async () => ({ available: false, owned: false, ownershipChecked: false, reason }),
     purchase: async () => ({ state: 'unavailable', message: reason }),
@@ -236,8 +241,8 @@ export function createNativePurchaseGatewayWhenReady(pluginTimeoutMs = 10_000): 
 function nativeGateway(): PurchaseGateway {
   const isIos = Capacitor.getPlatform() === 'ios';
   const platform = isIos ? CdvPurchase.Platform.APPLE_APPSTORE : CdvPurchase.Platform.GOOGLE_PLAY;
-  const productId = isIos ? IOS_PREMIUM_MONTHLY_PRODUCT_ID : FAMILY_PRODUCT_ID;
-  const productType = isIos ? CdvPurchase.ProductType.PAID_SUBSCRIPTION : CdvPurchase.ProductType.NON_CONSUMABLE;
+  const productId = isIos ? IOS_PREMIUM_MONTHLY_PRODUCT_ID : ANDROID_PREMIUM_MONTHLY_PRODUCT_ID;
+  const productType = CdvPurchase.ProductType.PAID_SUBSCRIPTION;
   const storeName = isIos ? 'App Store' : 'Google Play';
   const store = CdvPurchase.store;
   let initialized = false;
@@ -250,7 +255,8 @@ function nativeGateway(): PurchaseGateway {
   const ownershipListeners = new Set<(owned: boolean) => void>();
 
   const product = () => store.get(productId, platform);
-  const ownsProduct = () => store.owned({ id: productId, platform });
+  const ownsProduct = () => store.owned({ id: productId, platform }) ||
+    (!isIos && store.owned({ id: FAMILY_PRODUCT_ID, platform }));
   const notifyOwnership = () => {
     const owned = ownsProduct();
     ownershipListeners.forEach((listener) => listener(owned));
@@ -311,6 +317,14 @@ function nativeGateway(): PurchaseGateway {
           type: productType,
           platform
         });
+        // Sačuvaj postojeće Android kupce starog jednokratnog Family proizvoda.
+        if (!isIos) {
+          store.register({
+            id: FAMILY_PRODUCT_ID,
+            type: CdvPurchase.ProductType.NON_CONSUMABLE,
+            platform
+          });
+        }
         store.when().approved((transaction) => transaction.finish());
         initializationPromise = store.initialize([platform]);
       }

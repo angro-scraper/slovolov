@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 
 export const IOS_PREMIUM_MONTHLY_PRODUCT_ID = 'rs.slovolov.app.premium.monthly';
+export const ANDROID_PREMIUM_MONTHLY_PRODUCT_ID = 'rs.slovolov.app.premium.monthly';
 export const FAMILY_PRODUCT_ID = 'slovolov_family_unlock';
 export const PREMIUM_MONTHLY_PRICE = '3,99 €';
 export const PREMIUM_TRIAL_DAYS = 7;

@@ -298,3 +298,35 @@ tabletu/telefonu pre javne Play objave.
   `71ae52c`, 11 commitova iznad `origin/main`; dokumentacione dopune nisu
   push-ovane. Javna `/de/` ruta ostaje nedostupna dok se ne odobri push
   integrisane grane i zatim ne potvrdi Render deploy.
+
+# Android Premium pretplata — 29. novembar 2026.
+
+- U čistoj integracionoj kopiji na grani
+  `codex/autonomous-stabilization/android-subscription-parity` aplikacija je
+  usklađena da koristi isti mesečni SKU kao iOS (`rs.slovolov.app.premium.monthly`)
+  i tip `PAID_SUBSCRIPTION` za Google Play. Stari `slovolov_family_unlock`
+  ostaje registrovan samo da postojeći kupci zadrže pristup.
+- Roditeljski ekran sada prikazuje mesečnu cenu i probni period isključivo ako
+  ih prodavnica vrati; uklonjena je netačna poruka o jednokratnoj Android
+  kupovini. Dodata je Android UI regresija i test registracije oba proizvoda.
+- Komande i rezultati:
+  - `npm test -- --run src/config/commerce.test.ts src/services/purchases.test.ts src/App.test.tsx` — 3 fajla, 76 testova prošlo.
+  - `npm test` — prvi pokušaj je oborio zastareli tekstualni test; posle ažuriranja očekivanja, 55 fajlova i 271 test prošlo.
+  - `npm run typecheck` — uspešno (`tsc -b`).
+  - `npm run build` — uspešno; Vite je prijavio postojeće upozorenje da JS chunk prelazi 500 kB.
+  - `git diff --check` — bez whitespace grešaka.
+- Ograničenje: Android subscription ID, osnovni plan, cena i probna ponuda nisu
+  potvrđeni u Play Console-u u ovoj proveri; lokalni testovi simuliraju ponudu
+  od 3,99 EUR / 7 dana. Nije napravljen AAB, nije bilo push-a, Play promene,
+  objave niti stvarne sandbox kupovine. Pre objave obavezno potvrditi SKU i
+  aktivni base plan u Play Console-u, pa testirati kroz Play license tester.
+- Android sinhronizacija: `npx cap sync android` — uspešna, pronađen
+  `cordova-plugin-purchase@13.18.0`.
+- Nativna kompilacija: `$env:ANDROID_HOME='C:\Users\49162\AppData\Local\Android\Sdk'; .\gradlew.bat :app:assembleDebug`
+  (SDK putanja je bila samo za taj proces) — `BUILD SUCCESSFUL`, 86 zadataka.
+  Ipak, `web-app/node_modules` je junction ka `C:\PomagAI-Codex\slovolov-appstore-release\web-app\node_modules`, pa je ovo ograničena
+  provera aplikacije uz deljene zavisnosti, ne izolovan dokaz za ovaj klon.
+  Capacitor je promenio samo generisane putanje; vraćene su na stanje iz HEAD.
+  To ne potvrđuje Play upload niti nativnu kupovinu.
+- Emulator provera: `adb devices -l` — nema povezanih uređaja; UI/sandbox smoke
+  test nije izvršen.
