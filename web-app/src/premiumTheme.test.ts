@@ -15,11 +15,11 @@ describe('premium Slovolov vizuelni sistem', () => {
     expect(styles).not.toContain('fonts.googleapis.com');
   });
 
-  it('iOS Premium jasno komunicira mesečnu pretplatu sa probnim periodom', () => {
+  it('Premium jasno komunicira mesečnu pretplatu sa probnim periodom', () => {
     const app = readFileSync(resolve('src/App.tsx'), 'utf8');
     const styles = readFileSync(resolve('src/styles.css'), 'utf8');
 
-    expect(app).toContain("purchaseOffer.price ?? '3,99 €'");
+    expect(app).toContain("purchaseOffer.price ? `${purchaseOffer.price} mesečno` : 'Mesečna pretplata'");
     expect(app).toContain('Mesečna pretplata se automatski obnavlja');
     expect(app).toContain('Pokreni ${purchaseOffer.trialDays} dana besplatno');
     expect(app).toContain('premium-world-art');

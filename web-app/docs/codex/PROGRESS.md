@@ -1,5 +1,48 @@
 # Progres
 
+## Android pretplata — lokalno povezivanje sa Play planom — 29. novembar 2026.
+
+- U izvornom Android toku pronađen je raskorak: Play Console ima mesečni
+  `rs.slovolov.app.premium.monthly` / `mesecno` plan i aktivnu ponudu
+  `trial-7-days`, ali aplikacija je registrovala samo staro jednokratno
+  `slovolov_family_unlock`.
+- Aplikacija sada registruje mesečni proizvod kao `PAID_SUBSCRIPTION` i na
+  Androidu, bira tačnu Play ponudu
+  `rs.slovolov.app.premium.monthly@mesecno@trial-7-days` kada je kupiva, inače
+  koristi osnovnu ponudu. Sačuvano je prepoznavanje starog jednokratnog prava
+  da postojeći kupci ne izgube Premium. Android Premium ekran sada opisuje
+  mesečnu obnovu i probni period umesto jednokratne kupovine.
+- Dodati su regresioni testovi za zajednički ID, izbor/fallback ponude,
+  registraciju Android pretplate i zadržavanje starog prava. Poruke o ceni i
+  statusu više nisu pogrešno vezane samo za Apple/StoreKit.
+- Ova izmena je lokalni kandidat; nije napravljena/potpisana/otpremljena nova
+  Android verzija i nije obavljen stvarni test kupovine sa Play test nalogom.
+  Trenutni Play Console izveštaj je pokazivao 0,00 EUR prihoda u poslednjih 28
+  dana i nedostupan broj aktivnih kupaca, pa ne postoji dokaz da je ranije bilo
+  naplata.
+- Ograničenje pre javne objave: nema server-side pretplatničke validacije u
+  ovom repozitorijumu. Ona je potrebna za pouzdano oslanjanje na stanje
+  pretplate van uređaja i obradu životnog ciklusa; zahteva backend i bezbedno
+  upravljanje Google Play Developer API pristupom. Ne pristupati niti
+  ispisivati produkcione tajne.
+- Provere: `npm test -- --reporter=dot` — 55 fajlova / 271 test PASS;
+  `npm run typecheck` PASS; `npm run build` PASS; build sa
+  `$env:VITE_COMMERCE_ENABLED='true'; npm run build` PASS (store kandidat);
+  `git diff --check` PASS. Vite prijavljuje postojeće upozorenje da je glavni
+  JS paket oko 557 kB.
+- Nije napravljena/potpisana nova AAB datoteka, nije push-ovano na GitHub i
+  nije pokrenut Play checkout. Integracija zato još nije potvrđena na uređaju
+  instaliranom preko Play test kanala.
+- Proverena je zvanična dokumentacija `cordova-plugin-purchase` v13: Android
+  pretplate zahtevaju receipt validator povezan sa Google Play Developer API;
+  lokalni račun sam ne daje pouzdano stanje obnove, isteka, grace period-a,
+  refundacije ili otkazivanja. U kodu trenutno nema `store.validator`, a
+  transakcija se završava u lokalnom `approved` događaju. Potrebno je odabrati
+  i podesiti validator (sopstveni backend ili pouzdan pružalac), zatim tok
+  promeniti na `approved → verify → verified → finish` i testirati kupovinu,
+  obnovu i otkazivanje kroz Play licencni test nalog pre tvrdnje da je
+  pretplata potpuno završena.
+
 ## Ponovna potvrda Android pretplate — 29. novembar 2026.
 
 - Google Play Console prikazuje jednu pretplatu: `rs.slovolov.app.premium.monthly`.

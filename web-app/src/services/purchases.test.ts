@@ -1,6 +1,9 @@
 import { Capacitor } from '@capacitor/core';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+  ANDROID_PREMIUM_TRIAL_OFFER_ID,
+  FAMILY_PRODUCT_ID,
   IOS_PREMIUM_MONTHLY_PRODUCT_ID,
   createNativePurchaseGatewayWhenReady,
   createPurchaseManager,
@@ -35,6 +38,33 @@ describe('Slovolov Premium pretplata', () => {
     }, false)).toEqual({ available: true, owned: false, ownershipChecked: true, price: '3,99 €' });
     expect(purchaseOfferFromProduct({ getOffer: () => ({ pricingPhases: [] }) }, false))
       .toMatchObject({ available: false, owned: false, retryable: true });
+  });
+
+  it('na Androidu bira aktivnu 7-dnevnu ponudu, a inače osnovni plan', () => {
+    const platformSpy = vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+    const trialOffer = { canPurchase: true, pricingPhases: [
+      { price: '0,00 €', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
+      { price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ] };
+    const basePlan = { canPurchase: true, pricingPhases: [
+      { price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ] };
+    try {
+      expect(purchaseOfferFromProduct({
+        getOffer: (id) => id === ANDROID_PREMIUM_TRIAL_OFFER_ID ? trialOffer : basePlan
+      }, false)).toMatchObject({ available: true, price: '3,99 €', trialDays: 7 });
+      expect(ANDROID_PREMIUM_TRIAL_OFFER_ID)
+        .toBe(`${ANDROID_PREMIUM_MONTHLY_PRODUCT_ID}@mesecno@trial-7-days`);
+
+      expect(purchaseOfferFromProduct({
+        getOffer: (id) => id === ANDROID_PREMIUM_TRIAL_OFFER_ID
+          ? { ...trialOffer, canPurchase: false }
+          : basePlan
+      }, false)).toMatchObject({ available: true, price: '3,99 €' });
+      expect(ANDROID_PREMIUM_MONTHLY_PRODUCT_ID).toBe(IOS_PREMIUM_MONTHLY_PRODUCT_ID);
+    } finally {
+      platformSpy.mockRestore();
+    }
   });
 
   it('pretvara App Store grešku u poruku koju roditelj može da razume', () => {
@@ -160,7 +190,59 @@ describe('Slovolov Premium pretplata', () => {
       document.dispatchEvent(new Event('deviceready'));
       await expect(initializing).resolves.toMatchObject({ available: true, price: '3,99 €', trialDays: 7 });
       expect(store.initialize).toHaveBeenCalledTimes(1);
-      expect(store.register).toHaveBeenCalledWith(expect.objectContaining({ id: IOS_PREMIUM_MONTHLY_PRODUCT_ID }));
+      expect(store.register).toHaveBeenCalledWith(expect.arrayContaining([
+        expect.objectContaining({
+          id: IOS_PREMIUM_MONTHLY_PRODUCT_ID,
+          type: 'paid subscription',
+          platform: 'ios-appstore'
+        })
+      ]));
+    } finally {
+      vi.unstubAllGlobals();
+      platformSpy.mockRestore();
+    }
+  });
+
+  it('registruje Android mesečnu pretplatu i čuva pristup za raniji jednokratni paket', async () => {
+    const platformSpy = vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+    vi.stubGlobal('CdvPurchase', {
+      Platform: { GOOGLE_PLAY: 'google-play' },
+      ProductType: { PAID_SUBSCRIPTION: 'paid subscription', NON_CONSUMABLE: 'non-consumable' },
+      ErrorCode: { PAYMENT_CANCELLED: 1 },
+      store: {
+        register: vi.fn(),
+        initialize: vi.fn(async () => []),
+        update: vi.fn().mockResolvedValue(undefined),
+        get: vi.fn(() => ({ getOffer: () => undefined })),
+        owned: vi.fn(({ id }: { id: string }) => id === FAMILY_PRODUCT_ID),
+        when: vi.fn(() => ({
+          receiptsReady: (listener: () => void) => { queueMicrotask(listener); return { receiptUpdated: () => ({ approved: () => ({}) }) }; },
+          receiptUpdated: () => ({ approved: () => ({}) }),
+          approved: () => ({})
+        })),
+        off: vi.fn(),
+        order: vi.fn(),
+        restorePurchases: vi.fn(),
+        minTimeBetweenUpdates: 600_000
+      }
+    });
+    const store = (globalThis as typeof globalThis & { CdvPurchase: { store: Record<string, unknown> } }).CdvPurchase.store;
+    try {
+      const native = createNativePurchaseGatewayWhenReady(1_000);
+      const offer = await native.initialize();
+      expect(store.register).toHaveBeenCalledWith(expect.arrayContaining([
+        expect.objectContaining({
+          id: ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+          type: 'paid subscription',
+          platform: 'google-play'
+        }),
+        expect.objectContaining({
+          id: FAMILY_PRODUCT_ID,
+          type: 'non-consumable',
+          platform: 'google-play'
+        })
+      ]));
+      expect(offer.owned).toBe(true);
     } finally {
       vi.unstubAllGlobals();
       platformSpy.mockRestore();

@@ -1,8 +1,19 @@
 import { Capacitor } from '@capacitor/core';
 import 'cordova-plugin-purchase';
-import { FAMILY_PRODUCT_ID, IOS_PREMIUM_MONTHLY_PRODUCT_ID, isCommerceEnabled } from '../config/commerce';
+import {
+  ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+  ANDROID_PREMIUM_TRIAL_OFFER_ID,
+  FAMILY_PRODUCT_ID,
+  IOS_PREMIUM_MONTHLY_PRODUCT_ID,
+  isCommerceEnabled
+} from '../config/commerce';
 
-export { FAMILY_PRODUCT_ID, IOS_PREMIUM_MONTHLY_PRODUCT_ID };
+export {
+  ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+  ANDROID_PREMIUM_TRIAL_OFFER_ID,
+  FAMILY_PRODUCT_ID,
+  IOS_PREMIUM_MONTHLY_PRODUCT_ID
+};
 
 export type PurchaseOffer = {
   available: boolean;
@@ -39,9 +50,15 @@ type PricingPhaseLike = {
   paymentMode?: string;
 };
 
+type StoreOfferLike = {
+  id?: string;
+  canPurchase?: boolean;
+  pricingPhases?: PricingPhaseLike[];
+};
+
 type StoreProductLike = {
   pricing?: { price?: string };
-  getOffer(): { pricingPhases?: PricingPhaseLike[] } | undefined;
+  getOffer(id?: string): StoreOfferLike | undefined;
 };
 
 function trialDaysFromBillingPeriod(period?: string): number | undefined {
@@ -56,9 +73,20 @@ function trialDaysFromBillingPeriod(period?: string): number | undefined {
 export function friendlyStoreMessage(message?: string): string {
   const normalized = message?.toLocaleLowerCase('en') ?? '';
   if (normalized.includes('product not found') || normalized.includes('#400')) {
-    return 'Apple ponuda još nije učitana. Proverite internet vezu i ponovite proveru za nekoliko minuta.';
+    return 'Ponuda prodavnice još nije učitana. Proverite internet vezu i ponovite proveru za nekoliko minuta.';
   }
-  return message || 'Apple prodavnica trenutno nije dostupna. Ponovite proveru.';
+  return message || 'Prodavnica trenutno nije dostupna. Ponovite proveru.';
+}
+
+function getNativeOffer(product: CdvPurchase.Product | undefined): CdvPurchase.Offer | undefined;
+function getNativeOffer(product: StoreProductLike | undefined): StoreOfferLike | undefined;
+function getNativeOffer(product: StoreProductLike | undefined): StoreOfferLike | undefined {
+  if (!product) return undefined;
+  if (Capacitor.getPlatform() === 'android') {
+    const trialOffer = product.getOffer(ANDROID_PREMIUM_TRIAL_OFFER_ID);
+    if (trialOffer?.canPurchase) return trialOffer;
+  }
+  return product.getOffer();
 }
 
 export function purchaseOfferFromProduct(
@@ -67,13 +95,13 @@ export function purchaseOfferFromProduct(
   unavailableReason?: string,
   ownershipChecked = true
 ): PurchaseOffer {
-  const offer = product?.getOffer();
+  const offer = getNativeOffer(product);
   if (!offer) {
     return {
       available: false,
       owned,
       ownershipChecked,
-      reason: friendlyStoreMessage(unavailableReason || 'Slovolov Premium ponuda još nije učitana iz App Store-a.'),
+      reason: friendlyStoreMessage(unavailableReason || 'Slovolov Premium ponuda još nije učitana iz prodavnice.'),
       retryable: true
     };
   }
@@ -89,7 +117,7 @@ export function purchaseOfferFromProduct(
       available: false,
       owned,
       ownershipChecked,
-      reason: 'Apple ponuda još nema potvrđenu cenu. Ponovite proveru ponude.',
+      reason: 'Pretplata prodavnice još nema potvrđenu cenu. Ponovite proveru ponude.',
       retryable: true
     };
   }
@@ -111,7 +139,7 @@ export function createPurchaseManager(
     initialize: async () => {
       const offer = await gateway.initialize();
       // Negativno vlasništvo sme da zaključa Premium samo nakon pouzdano
-      // učitanog StoreKit receipt-a. Tako prekid mreže ne zaključava aktivnog
+      // učitanog računa iz prodavnice. Tako prekid mreže ne zaključava aktivnog
       // roditelja, ali istekla ili otkazana pretplata više ne ostaje trajno
       // otvorena na uređaju.
       if (offer.ownershipChecked) setSubscriptionAccess(offer.owned);
@@ -136,7 +164,7 @@ export function createPurchaseManager(
 }
 
 function webGateway(): PurchaseGateway {
-  const reason = 'Slovolov Premium je trenutno dostupan samo u iOS aplikaciji.';
+  const reason = 'Slovolov Premium pretplata je dostupna samo u instaliranoj Android ili iOS aplikaciji.';
   return {
     initialize: async () => ({ available: false, owned: false, ownershipChecked: false, reason }),
     purchase: async () => ({ state: 'unavailable', message: reason }),
@@ -236,8 +264,7 @@ export function createNativePurchaseGatewayWhenReady(pluginTimeoutMs = 10_000): 
 function nativeGateway(): PurchaseGateway {
   const isIos = Capacitor.getPlatform() === 'ios';
   const platform = isIos ? CdvPurchase.Platform.APPLE_APPSTORE : CdvPurchase.Platform.GOOGLE_PLAY;
-  const productId = isIos ? IOS_PREMIUM_MONTHLY_PRODUCT_ID : FAMILY_PRODUCT_ID;
-  const productType = isIos ? CdvPurchase.ProductType.PAID_SUBSCRIPTION : CdvPurchase.ProductType.NON_CONSUMABLE;
+  const productId = isIos ? IOS_PREMIUM_MONTHLY_PRODUCT_ID : ANDROID_PREMIUM_MONTHLY_PRODUCT_ID;
   const storeName = isIos ? 'App Store' : 'Google Play';
   const store = CdvPurchase.store;
   let initialized = false;
@@ -250,7 +277,8 @@ function nativeGateway(): PurchaseGateway {
   const ownershipListeners = new Set<(owned: boolean) => void>();
 
   const product = () => store.get(productId, platform);
-  const ownsProduct = () => store.owned({ id: productId, platform });
+  const ownsProduct = () => store.owned({ id: productId, platform })
+    || (!isIos && store.owned({ id: FAMILY_PRODUCT_ID, platform }));
   const notifyOwnership = () => {
     const owned = ownsProduct();
     ownershipListeners.forEach((listener) => listener(owned));
@@ -306,25 +334,32 @@ function nativeGateway(): PurchaseGateway {
     let failureMessage: string | undefined;
     if (!initialized) {
       if (!initializationPromise) {
-        store.register({
-          id: productId,
-          type: productType,
-          platform
-        });
+        store.register([
+          {
+            id: productId,
+            type: CdvPurchase.ProductType.PAID_SUBSCRIPTION,
+            platform
+          },
+          ...(!isIos ? [{
+            id: FAMILY_PRODUCT_ID,
+            type: CdvPurchase.ProductType.NON_CONSUMABLE,
+            platform
+          }] : [])
+        ]);
         store.when().approved((transaction) => transaction.finish());
         initializationPromise = store.initialize([platform]);
       }
       const errors = await initializationPromise;
       initialized = true;
       const ownershipChecked = await waitForReceiptsReady();
-      const fatal = errors.find((error) => error.productId === productId || error.platform === platform);
+      const fatal = errors.find((error) => error.productId === productId || (!error.productId && error.platform === platform));
       failureMessage = fatal?.message;
       if (fatal) {
         return purchaseOfferFromProduct(undefined, ownsProduct(), fatal.message, ownershipChecked);
       }
     } else {
       // Biblioteka inače preskače StoreKit pozive do deset minuta. Korisnički
-      // retry mora zaista ponovo da proveri Apple ponudu odmah.
+      // retry mora zaista ponovo da proveri ponudu prodavnice odmah.
       await forceStoreUpdate();
     }
 
@@ -337,7 +372,7 @@ function nativeGateway(): PurchaseGateway {
     purchase: async () => {
       const offerState = await initialize();
       if (offerState.owned) return { state: 'verified' };
-      const offer = product()?.getOffer();
+      const offer = getNativeOffer(product());
       if (!offer) return { state: 'unavailable', message: offerState.reason };
 
       const error = await store.order(offer);

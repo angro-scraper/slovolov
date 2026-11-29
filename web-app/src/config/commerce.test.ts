@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Capacitor } from '@capacitor/core';
-import { FAMILY_PRODUCT_ID, IOS_PREMIUM_MONTHLY_PRODUCT_ID, isCommerceEnabled } from './commerce';
+import {
+  ANDROID_PREMIUM_MONTHLY_PRODUCT_ID,
+  FAMILY_PRODUCT_ID,
+  IOS_PREMIUM_MONTHLY_PRODUCT_ID,
+  isCommerceEnabled
+} from './commerce';
 
 describe('Slovolov store release prekidač', () => {
   afterEach(() => {
@@ -18,10 +23,11 @@ describe('Slovolov store release prekidač', () => {
     expect(isCommerceEnabled()).toBe(true);
   });
 
-  it('zadržava Google Play prodaju odvojeno od iOS pretplate', () => {
+  it('koristi isti mesečni product ID na Google Play-u i App Store-u', () => {
     vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
     vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
     expect(isCommerceEnabled()).toBe(true);
+    expect(ANDROID_PREMIUM_MONTHLY_PRODUCT_ID).toBe(IOS_PREMIUM_MONTHLY_PRODUCT_ID);
     expect(FAMILY_PRODUCT_ID).toBe('slovolov_family_unlock');
     expect(IOS_PREMIUM_MONTHLY_PRODUCT_ID).toBe('rs.slovolov.app.premium.monthly');
   });

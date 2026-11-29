@@ -3,7 +3,7 @@ import { TracePad } from './components/TracePad';
 import { ColoringPad } from './components/ColoringPad';
 import { VoicePractice } from './components/VoicePractice';
 import { ParentShare } from './components/ParentShare';
-import { isCommerceEnabled, isIosPremiumEnabled } from './config/commerce';
+import { isCommerceEnabled } from './config/commerce';
 import { fairyTaleAges, fairyTales, type FairyTaleAge } from './data/fairyTales';
 import { numberLessons } from './data/numbers';
 import { readingStories, storyAges, type ReadingAge } from './data/stories';
@@ -2522,7 +2522,6 @@ function Progress({ onBack, sound }: { onBack: () => void; sound: boolean }) {
 function Settings({ onBack }: { onBack: () => void }) {
   const store = useProgressStore();
   const commerceEnabled = isCommerceEnabled();
-  const iosPremium = isIosPremiumEnabled();
   const [parentUnlocked, setParentUnlocked] = useState(false);
   const [gateAnswer, setGateAnswer] = useState('');
   const [gateError, setGateError] = useState('');
@@ -2679,21 +2678,19 @@ function Settings({ onBack }: { onBack: () => void }) {
               <h2>Slovolov Premium</h2>
               <p>
                 {store.familyAccess.isUnlocked
-                  ? 'Pretplata je aktivna'
+                  ? 'Premium je dostupan'
                   : !commerceEnabled
                     ? 'Prvih 7 slova, brojevi 0–10 i prve 3 priče su besplatni.'
-                     : iosPremium
-                       ? `${purchaseOffer.price ?? '3,99 €'} mesečno${purchaseOffer.trialDays ? ` · prvih ${purchaseOffer.trialDays} dana besplatno` : ''}`
-                       : purchaseOffer.price ?? 'Cena u Google Play prodavnici'}
+                     : `${purchaseOffer.price ? `${purchaseOffer.price} mesečno` : 'Mesečna pretplata'}${purchaseOffer.trialDays ? ` · prvih ${purchaseOffer.trialDays} dana besplatno` : ''}`}
               </p>
             </div>
           </div>
           {!store.familyAccess.isUnlocked && commerceEnabled && (
             <div className="family-trust-row" aria-label="Prednosti porodičnog paketa">
-              {iosPremium && purchaseOffer.trialDays && <span>✓ {purchaseOffer.trialDays} dana besplatno</span>}
-              {!iosPremium && <span>✓ Jednokratna kupovina</span>}
+              {purchaseOffer.trialDays && <span>✓ {purchaseOffer.trialDays} dana besplatno</span>}
+              <span>✓ Mesečna automatska obnova</span>
               <span>✓ Bez reklama</span>
-              <span>{iosPremium ? '✓ Otkazivanje u Apple nalogu' : '✓ Google Play kupovina'}</span>
+              <span>✓ Otkazivanje u podešavanjima prodavnice</span>
             </div>
           )}
           <ul className="premium-benefits">
@@ -2704,7 +2701,7 @@ function Settings({ onBack }: { onBack: () => void }) {
           {commerceEnabled && !store.familyAccess.isUnlocked && (
             <div className="family-actions">
               <button className="primary" disabled={!purchaseOffer.available || purchaseBusy} onClick={() => void buyFamily()}>
-                 {purchaseBusy ? 'Proveravam…' : iosPremium && purchaseOffer.trialDays ? `Pokreni ${purchaseOffer.trialDays} dana besplatno` : iosPremium ? 'Pretplati se' : 'Kupi Premium'}
+                 {purchaseBusy ? 'Proveravam…' : purchaseOffer.trialDays ? `Pokreni ${purchaseOffer.trialDays} dana besplatno` : 'Pretplati se'}
               </button>
               <button className="secondary" disabled={!purchaseOffer.available || purchaseBusy} onClick={() => void restoreFamily()}>
                 Vrati kupovinu
@@ -2713,10 +2710,10 @@ function Settings({ onBack }: { onBack: () => void }) {
           )}
           {(store.familyAccess.isUnlocked || !commerceEnabled) && <strong className="family-owned">✓ Premium sadržaj je dostupan svim profilima.</strong>}
           {commerceEnabled && !isNativePurchasePlatform() && !purchaseMessage && (
-            <p className="purchase-message">Slovolov Premium je dostupan samo u instaliranoj iOS aplikaciji.</p>
+            <p className="purchase-message">Slovolov Premium pretplata je dostupna samo u instaliranoj Android ili iOS aplikaciji.</p>
           )}
           {purchaseMessage && <p className="purchase-message" role="status">{purchaseMessage}</p>}
-           <small>{iosPremium ? 'Kupovinu potvrđuje roditelj. Mesečna pretplata se automatski obnavlja dok se ne otkaže u Apple ID podešavanjima → Pretplate.' : 'Kupovinu potvrđuje roditelj. Google Play porodična kupovina je jednokratna.'}{' '}<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">Uslovi korišćenja</a>{' · '}<a href="/privacy.html" target="_blank" rel="noreferrer">Politika privatnosti</a></small>
+           <small>Kupovinu potvrđuje roditelj. Mesečna pretplata se automatski obnavlja dok se ne otkaže u podešavanjima Google Play-a ili Apple ID-a.{' '}<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">Uslovi korišćenja</a>{' · '}<a href="/privacy.html" target="_blank" rel="noreferrer">Politika privatnosti</a></small>
         </section>
         <label><span>🔊 Zvuk</span><input type="checkbox" checked={store.soundEnabled} onChange={store.toggleSound} /></label>
         <label><span>🌙 Tamni režim</span><input type="checkbox" checked={store.darkMode} onChange={store.toggleTheme} /></label>

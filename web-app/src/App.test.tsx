@@ -891,7 +891,21 @@ describe('Slovolov glavni tok', () => {
     expect(screen.getByText('Za celu porodicu')).toBeVisible();
     expect(screen.getByText(/Svih 30 slova i brojevi 0–100/i)).toBeVisible();
     expect(screen.getByRole('button', { name: /Vrati kupovinu/i })).toBeDisabled();
-    await waitFor(() => expect(screen.getByText(/Premium je trenutno dostupan samo u iOS aplikaciji/i)).toBeVisible());
+    await waitFor(() => expect(screen.getByText(/Premium pretplata je dostupna samo u instaliranoj Android ili iOS aplikaciji/i)).toBeVisible());
+    expect(screen.queryByText(/jednokratna kupovina/i)).not.toBeInTheDocument();
+  });
+
+  it('Android Premium prikazuje mesečnu pretplatu, a ne staru jednokratnu kupovinu', async () => {
+    vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+    vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Podešavanja' }));
+    unlockParentSettings();
+
+    expect(screen.getByText('Mesečna pretplata')).toBeVisible();
+    expect(screen.getByText('✓ Mesečna automatska obnova')).toBeVisible();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pretplati se' })).toBeDisabled());
+    expect(screen.queryByText(/jednokratna kupovina/i)).not.toBeInTheDocument();
   });
 
   it('potvrđena pretplata prikazuje Premium kao aktivan za sve profile', () => {
@@ -900,7 +914,7 @@ describe('Slovolov glavni tok', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Podešavanja' }));
     unlockParentSettings();
 
-    expect(screen.getByText('Pretplata je aktivna')).toBeVisible();
+    expect(screen.getByText('Premium je dostupan')).toBeVisible();
     expect(screen.getByText(/dostupan svim profilima/i)).toBeVisible();
     expect(screen.queryByRole('button', { name: /Otključaj celu aplikaciju/i })).not.toBeInTheDocument();
   });
