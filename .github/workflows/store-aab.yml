@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - codex/android-subscription-release
+    paths:
+      - web-app/android/app/build.gradle
+      - web-app/src/services/purchases.ts
+      - web-app/src/services/purchases.test.ts
+      - web-app/src/config/nativeBuild.test.ts
 
 permissions:
   contents: read

@@ -399,14 +399,18 @@ tabletu/telefonu pre javne Play objave.
   kopiju, ali ovde još nije izvršen.
 - Lokalni Android build ostaje blokiran: Gradle wrapper ne može da preuzme
   Gradle 8.11.1 zbog nedostupnog `services.gradle.org`; AVD zahteva uključivanje
-  Hyper-V/WHPX. Nije napravljen AAB, nije testiran stvarni Play Billing tok i
-  ništa nije poslato u Google Play.
+  Hyper-V/WHPX. Ta prepreka je prevaziđena za potpisani CI build; emulator i
+  stvarni Play Billing tok i dalje nisu provereni, a ništa nije poslato u Play.
 - Prvi izolovani GitHub Actions run 16 (`47446478336`) instalirao je zavisnosti
   i uspešno prošao proveru tajni, ali regresioni test checkout-a pao je zato što
   je testni fixture zadržao legacy kupovinu aktivnom, pa je očekivano bezbedno
   ponašanje vratilo `verified` pre nego što bi otvorilo novu kupovinu. Fixture je
   ispravljen da ukloni legacy pravo pre provere checkout-a. Build i AAB koraci
   su zbog pada testova bili preskočeni. Drugi CI run 17 (`47446828266`) prošao
-  je 270/271 test; ispravljen je još i opseg promenljive fixture-a koja je bila
-  deklarisana u iOS umesto Android testa. Sledeći CI run treba da potvrdi celu
-  zbirku pre potpisivanja AAB-a.
+  je 270/271 test; ispravljen je opseg promenljive fixture-a koja je bila
+  deklarisana u iOS umesto Android testa.
+- Treći CI run 18 (`47447087992`, commit `b7cdaa4`) uspešno je završio svih
+  55 test fajlova / 271 test, `cap:sync`, potpisani `bundleRelease` i upload
+  artefakta `Slovolov-Google-Play-AAB` (artifact ID `15900546615`). Artefakt je
+  potpisani AAB za Android 3.4.3 / versionCode 33. Izrada je na izolovanoj
+  grani; AAB nije poslat niti objavljen u Google Play Console.
