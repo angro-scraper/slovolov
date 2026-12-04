@@ -44,6 +44,28 @@ describe('Slovolov Premium pretplata', () => {
     expect(friendlyStoreMessage('Product not found in AppStore. #400')).not.toContain('#400');
   });
 
+  it('bira sedmodnevnu Play probu i kada je osnovni plan prva ponuda', () => {
+    const basePlan = { id: 'monthly-base', pricingPhases: [
+      { price: '549 RSD', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ] };
+    const sevenDayTrial = { id: 'monthly-trial', pricingPhases: [
+      { price: '0 RSD', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
+      { price: '549 RSD', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ] };
+
+    expect(purchaseOfferFromProduct({
+      pricing: { price: '549 RSD' },
+      offers: [basePlan, sevenDayTrial],
+      getOffer: () => basePlan
+    }, false)).toEqual({
+      available: true,
+      owned: false,
+      ownershipChecked: true,
+      price: '549 RSD',
+      trialDays: 7
+    });
+  });
+
   it('ne otključava sadržaj kada kupovina nije potvrđena', async () => {
     const syncAccess = vi.fn();
     const cancelled = createPurchaseManager(gateway(), syncAccess);
@@ -175,12 +197,19 @@ describe('Slovolov Premium pretplata', () => {
     const platformSpy = vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
     vi.stubGlobal('CdvPurchase', undefined);
     let receiptsReady: (() => void) | undefined;
+    const basePlan = { id: 'monthly-base', pricingPhases: [
+      { price: '549 RSD', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ] };
+    const sevenDayTrial = { id: 'monthly-trial', pricingPhases: [
+      { price: '0,00 RSD', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
+      { price: '549 RSD', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ] };
     const product = {
       pricing: { price: '549 RSD' },
-      getOffer: () => ({ pricingPhases: [
-        { price: '0,00 RSD', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
-        { price: '549 RSD', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
-      ] })
+      offers: [basePlan, sevenDayTrial],
+      getOffer: (id?: string) => id
+        ? product.offers.find((offer) => offer.id === id)
+        : product.offers[0]
     };
     const whenApi = {
       receiptsReady: vi.fn((listener: () => void) => { receiptsReady = listener; return whenApi; }),
@@ -195,7 +224,7 @@ describe('Slovolov Premium pretplata', () => {
       owned: vi.fn(({ id }: { id: string }) => id === FAMILY_PRODUCT_ID),
       when: vi.fn(() => whenApi),
       off: vi.fn(),
-      order: vi.fn(),
+      order: vi.fn().mockResolvedValue({ code: 1, message: 'Cancelled' }),
       restorePurchases: vi.fn(),
       minTimeBetweenUpdates: 600_000
     };
@@ -223,6 +252,8 @@ describe('Slovolov Premium pretplata', () => {
       expect(store.get).toHaveBeenCalledWith(ANDROID_PREMIUM_MONTHLY_PRODUCT_ID, 'android-play');
       expect(store.owned).toHaveBeenCalledWith({ id: ANDROID_PREMIUM_MONTHLY_PRODUCT_ID, platform: 'android-play' });
       expect(store.owned).toHaveBeenCalledWith({ id: FAMILY_PRODUCT_ID, platform: 'android-play' });
+      await expect(native.purchase()).resolves.toMatchObject({ state: 'cancelled' });
+      expect(store.order).toHaveBeenCalledWith(sevenDayTrial);
     } finally {
       vi.unstubAllGlobals();
       platformSpy.mockRestore();

@@ -2,6 +2,9 @@ name: Potpisani Google Play AAB
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - codex/android-subscription-release
 
 permissions:
   contents: read

@@ -380,3 +380,24 @@ tabletu/telefonu pre javne Play objave.
   poslat u Play. Izmena je lokalna na kandidat-grani; aplikacija u produkciji
   još nema dokazano aktivan Android checkout dok novi build ne prođe testiranje
   i izdavanje.
+
+## Android probna ponuda i izdanje 3.4.3 — 5. decembar 2026.
+
+- Android-only kandidat je odvojen od SEO implementacije na grani
+  `codex/android-subscription-release`, zasnovanoj na `origin/main` plus
+  Android Premium integracija. Android izdanje je podignuto na versionCode 33
+  i versionName 3.4.3; iOS projekat i izdanje 3.4.2 nisu menjani.
+- Kupovni tok sada bira Play ponudu sa sedmodnevnim `FreeTrial` i za prikaz i
+  za `store.order`, čak i kada prodavnica vrati osnovni plan kao prvu ponudu.
+  Dodati su regresioni testovi izbora probe i slanja baš te ponude u checkout.
+- U ovoj izolovanoj kopiji `npm test` nije pokrenut: nema lokalnih
+  `node_modules`, a `npm ci --offline --ignore-scripts` završio je sa
+  `ENOTCACHED` za `zustand@5.0.14`; spoljašnja mreža nije dostupna. Isti
+  offer-selection kod i regresioni testovi prolazili su u radnoj kopiji:
+  ciljani test 12/12, puna zbirka 272/272, `npm run typecheck` i
+  `npm run build` uspešni. Test statičke verzije 3.4.3 dodat je u izolovanu
+  kopiju, ali ovde još nije izvršen.
+- Lokalni Android build ostaje blokiran: Gradle wrapper ne može da preuzme
+  Gradle 8.11.1 zbog nedostupnog `services.gradle.org`; AVD zahteva uključivanje
+  Hyper-V/WHPX. Nije napravljen AAB, nije testiran stvarni Play Billing tok i
+  ništa nije poslato u Google Play.

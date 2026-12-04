@@ -44,9 +44,15 @@ type PricingPhaseLike = {
   paymentMode?: string;
 };
 
-type StoreProductLike = {
+type StoreOfferLike = {
+  id?: string;
+  pricingPhases?: PricingPhaseLike[];
+};
+
+type StoreProductLike<TOffer extends StoreOfferLike = StoreOfferLike> = {
   pricing?: { price?: string };
-  getOffer(): { pricingPhases?: PricingPhaseLike[] } | undefined;
+  offers?: TOffer[];
+  getOffer(id?: string): TOffer | undefined;
 };
 
 function trialDaysFromBillingPeriod(period?: string): number | undefined {
@@ -56,6 +62,19 @@ function trialDaysFromBillingPeriod(period?: string): number | undefined {
   const weeks = /^P(\d+)W$/.exec(period)?.[1];
   if (weeks) return Number(weeks) * 7;
   return undefined;
+}
+
+function offerForProduct<TOffer extends StoreOfferLike>(product?: StoreProductLike<TOffer>): TOffer | undefined {
+  const offers = product?.offers ?? [];
+  const trialOffers = offers.filter((offer) =>
+    offer.pricingPhases?.some((phase) => phase.paymentMode === 'FreeTrial')
+  );
+  const sevenDayTrial = trialOffers.find((offer) =>
+    offer.pricingPhases?.some((phase) =>
+      phase.paymentMode === 'FreeTrial' && trialDaysFromBillingPeriod(phase.billingPeriod) === 7
+    )
+  );
+  return sevenDayTrial ?? trialOffers[0] ?? product?.getOffer();
 }
 
 export function friendlyStoreMessage(message?: string): string {
@@ -72,7 +91,7 @@ export function purchaseOfferFromProduct(
   unavailableReason?: string,
   ownershipChecked = true
 ): PurchaseOffer {
-  const offer = product?.getOffer();
+  const offer = offerForProduct(product);
   if (!offer) {
     return {
       available: false,
@@ -341,7 +360,7 @@ function nativeGateway(): PurchaseGateway {
     purchase: async () => {
       const offerState = await initialize();
       if (offerState.owned) return { state: 'verified' };
-      const offer = product()?.getOffer();
+      const offer = offerForProduct(product());
       if (!offer) return { state: 'unavailable', message: offerState.reason };
 
       const error = await store.order(offer);
