@@ -160,6 +160,7 @@ describe('Slovolov Premium pretplata', () => {
       receiptUpdated: vi.fn(() => whenApi),
       approved: vi.fn(() => whenApi)
     };
+    let ownsLegacyPurchase = true;
     const store = {
       register: vi.fn(),
       initialize: vi.fn(async () => { queueMicrotask(() => receiptsReady?.()); return []; }),
@@ -221,7 +222,7 @@ describe('Slovolov Premium pretplata', () => {
       initialize: vi.fn(async () => { queueMicrotask(() => receiptsReady?.()); return []; }),
       update: vi.fn().mockResolvedValue(undefined),
       get: vi.fn(() => product),
-      owned: vi.fn(({ id }: { id: string }) => id === FAMILY_PRODUCT_ID),
+      owned: vi.fn(({ id }: { id: string }) => id === FAMILY_PRODUCT_ID && ownsLegacyPurchase),
       when: vi.fn(() => whenApi),
       off: vi.fn(),
       order: vi.fn().mockResolvedValue({ code: 1, message: 'Cancelled' }),
@@ -252,6 +253,7 @@ describe('Slovolov Premium pretplata', () => {
       expect(store.get).toHaveBeenCalledWith(ANDROID_PREMIUM_MONTHLY_PRODUCT_ID, 'android-play');
       expect(store.owned).toHaveBeenCalledWith({ id: ANDROID_PREMIUM_MONTHLY_PRODUCT_ID, platform: 'android-play' });
       expect(store.owned).toHaveBeenCalledWith({ id: FAMILY_PRODUCT_ID, platform: 'android-play' });
+      ownsLegacyPurchase = false;
       await expect(native.purchase()).resolves.toMatchObject({ state: 'cancelled' });
       expect(store.order).toHaveBeenCalledWith(sevenDayTrial);
     } finally {

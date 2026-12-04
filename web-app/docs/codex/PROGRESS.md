@@ -401,3 +401,9 @@ tabletu/telefonu pre javne Play objave.
   Gradle 8.11.1 zbog nedostupnog `services.gradle.org`; AVD zahteva uključivanje
   Hyper-V/WHPX. Nije napravljen AAB, nije testiran stvarni Play Billing tok i
   ništa nije poslato u Google Play.
+- Prvi izolovani GitHub Actions run 16 (`47446478336`) instalirao je zavisnosti
+  i uspešno prošao proveru tajni, ali regresioni test checkout-a pao je zato što
+  je testni fixture zadržao legacy kupovinu aktivnom, pa je očekivano bezbedno
+  ponašanje vratilo `verified` pre nego što bi otvorilo novu kupovinu. Fixture je
+  ispravljen da ukloni legacy pravo pre provere checkout-a. Build i AAB koraci
+  su zbog pada testova bili preskočeni; nakon ispravke čeka se novi CI rezultat.
