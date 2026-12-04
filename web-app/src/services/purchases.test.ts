@@ -160,7 +160,6 @@ describe('Slovolov Premium pretplata', () => {
       receiptUpdated: vi.fn(() => whenApi),
       approved: vi.fn(() => whenApi)
     };
-    let ownsLegacyPurchase = true;
     const store = {
       register: vi.fn(),
       initialize: vi.fn(async () => { queueMicrotask(() => receiptsReady?.()); return []; }),
@@ -217,6 +216,7 @@ describe('Slovolov Premium pretplata', () => {
       receiptUpdated: vi.fn(() => whenApi),
       approved: vi.fn(() => whenApi)
     };
+    let ownsLegacyPurchase = true;
     const store = {
       register: vi.fn(),
       initialize: vi.fn(async () => { queueMicrotask(() => receiptsReady?.()); return []; }),

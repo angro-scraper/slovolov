@@ -406,4 +406,7 @@ tabletu/telefonu pre javne Play objave.
   je testni fixture zadržao legacy kupovinu aktivnom, pa je očekivano bezbedno
   ponašanje vratilo `verified` pre nego što bi otvorilo novu kupovinu. Fixture je
   ispravljen da ukloni legacy pravo pre provere checkout-a. Build i AAB koraci
-  su zbog pada testova bili preskočeni; nakon ispravke čeka se novi CI rezultat.
+  su zbog pada testova bili preskočeni. Drugi CI run 17 (`47446828266`) prošao
+  je 270/271 test; ispravljen je još i opseg promenljive fixture-a koja je bila
+  deklarisana u iOS umesto Android testa. Sledeći CI run treba da potvrdi celu
+  zbirku pre potpisivanja AAB-a.
