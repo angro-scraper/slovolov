@@ -298,3 +298,85 @@ tabletu/telefonu pre javne Play objave.
   `71ae52c`, 11 commitova iznad `origin/main`; dokumentacione dopune nisu
   push-ovane. Javna `/de/` ruta ostaje nedostupna dok se ne odobri push
   integrisane grane i zatim ne potvrdi Render deploy.
+## SEO landing publish kandidat — 4. decembar 2026.
+
+- Izolovan je kod-only kandidat za dve statičke stranice dijaspore, sitemap i
+  SEO regresioni test; interni plan, analitika i lista kontakata nisu deo ove
+  publish grane.
+- Provere: `python tests/test_landing_seo.py -v` — 5/5 PASS;
+  `npm test -- --run --reporter=dot` — 55 fajlova, 268/268 PASS;
+  `npm run build` — PASS; obe statičke HTML stranice postoje u `dist/`;
+  `git diff --check` — PASS.
+- Vite i dalje javlja glavni JavaScript bundle od 556,66 kB (>500 kB).
+  Read-only provera produkcije pokazala je da srpska i nemačka landing putanja
+  još prikazuju početni ekran aplikacije, pa ovaj kandidat nije javno objavljen.
+
+## Play Console početna metrika — 4. decembar 2026.
+
+- U statistici Slovolova, period 5. septembar–3. decembar 2026, metrika
+  „Akvizicija korisnika — novi korisnici” dala je zbir **10** kroz 90 dnevnih
+  redova. To nije kumulativni broj preuzimanja; ponovne instalacije nisu u toj
+  definiciji. „Publika koja je instalirala” bila je **12** na poslednji dan,
+  3. decembra.
+- Metrika „Broj mesečnih kupaca (PST8PDT)” prikazala je „Podaci nisu dostupni”.
+  Ne zaključivati da je broj kupaca/aktivnih pretplata nula; broj aktivnih
+  plaćenih pretplatnika ostaje nepotvrđen bez odgovarajućeg pretplatničkog
+  izveštaja.
+- Provera je bila samo za čitanje. Izvor: Google Play Console → Slovolov →
+  Statistika; period 90 dana, 5. 9–3. 12. 2026; 100 redova po stranici, ukupno
+  90 dnevnih zapisa. U konzoli nije sačuvan niti menjan izveštaj.
+
+## SEO navigacija i pretplata — 4. decembar 2026.
+
+- Dijagnoza: PWA service worker ima `navigateFallback: '/index.html'`, pa
+  ranije instaliran PWA može da vrati aplikacioni početni ekran umesto javnih
+  statičkih stranica za `/de/`, `/de/serbisch-fuer-kinder/` i
+  `/srpski-za-decu/`. Ovo je u skladu sa simptomom; produkcija još nije
+  ponovo proverena nakon izmene.
+- Dodata je eksplicitna `navigateFallbackDenylist` za te landing rute i
+  regresioni test koji potvrđuje da se one ne preusmeravaju u app shell, dok
+  `/` i `/letters` ostaju izvan denylist-e.
+- Provere posle izmene: `npm test -- --run --reporter=dot` — 55 fajlova,
+  269/269 testova prolazi; `npm run build` — uspešno; Vite i dalje prijavljuje
+  JS bundle od 556,66 kB (>500 kB); TypeScript provera je uključena u build.
+- Pokušaj lokalnog runtime smoke testa: `npm run preview -- --host 127.0.0.1`
+  je ispisao URL `http://127.0.0.1:4173/`, ali nije otvorio lokalni listening
+  socket; PowerShell GET zahtevi su istekli. Zato je potvrđen build i generisani
+  service worker, ali ne i vizuelni runtime prikaz iz preview servera.
+- Read-only Play Console provera 4. decembra: pretplata
+  `rs.slovolov.app.premium.monthly`, osnovni paket `mesecno` i ponuda
+  `trial-7-days` su aktivni za 175/175 zemalja/regiona; ponuda daje 7 dana
+  besplatno korisnicima koji ranije nisu imali ovu pretplatu. Cena je 3,99 EUR
+  u Nemačkoj i Austriji, 549 RSD u Srbiji, a ostale lokalne cene variraju.
+  Ovo ne dokazuje da je kupovni tok u aplikaciji prošao test niti koliko ima
+  aktivnih kupaca.
+- Nema javnog deploy-a: PWA izmena je samo lokalna na kandidatskoj grani.
+
+## Android mesečna pretplata — 4. decembar 2026.
+
+- U Play Console UI proverena je aplikacija Slovolov i postojeći proizvod
+  `rs.slovolov.app.premium.monthly`: osnovni plan `mesecno` je aktivan sa
+  mesečnim automatskim obnavljanjem; ponuda `trial-7-days` je aktivna sa
+  7-dnevnim probnim periodom za nove kupce i dostupna u 175/175 zemalja.
+  Prikazane lokalne cene uključuju Nemačku/Austriju 3,99 EUR i Srbiju 549 RSD.
+  Nisu menjani plan, cene ni ponuda u konzoli.
+- Ispravljen je Android kupovni tok: isti mesečni SKU koji koristi App Store
+  sada se registruje kao Google Play pretplata; 7-dnevna proba i mesečna cena
+  čitaju se iz ponude prodavnice. Stari SKU
+  `slovolov_family_unlock` ostaje registrovan kao legacy jednokratna kupovina,
+  pa njegova potvrđena aktivna kupovina i dalje otključava Premium.
+- Android paywall više ne obećava jednokratnu kupovinu; prikazuje mesečno
+  obnavljanje, cenu/probni period iz prodavnice i uputstvo za upravljanje preko
+  Google Play-a. Poruke o dostupnosti pretplate su neutralne za obe prodavnice.
+- Regresioni testovi pokrivaju Android registraciju mesečnog SKU-a, legacy
+  pravo, ponudu sa cenom i probnim periodom, kao i tekst Android paywall-a.
+- Provere: ciljani testovi (`npm test -- --run src/config/commerce.test.ts
+  src/services/purchases.test.ts src/App.test.tsx -t "Android Premium|Slovolov
+  store release|Slovolov Premium pretplata"`) — 3 fajla, 16 prolazi;
+  `npm run typecheck` — uspešno; `npm test` — 55 fajlova, 271/271 prolazi;
+  `npm run build` — uspešno. Build i dalje upozorava da je glavni JS bundle
+  556,68 kB (>500 kB).
+- Kupovina nije ručno testirana preko Play billing test track-a, niti je AAB
+  poslat u Play. Izmena je lokalna na kandidat-grani; aplikacija u produkciji
+  još nema dokazano aktivan Android checkout dok novi build ne prođe testiranje
+  i izdavanje.

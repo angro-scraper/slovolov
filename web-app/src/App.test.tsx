@@ -49,6 +49,11 @@ function enableIosCommerce() {
   vi.stubEnv('VITE_IOS_PREMIUM_ENABLED', 'true');
 }
 
+function enableAndroidCommerce() {
+  vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+  vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
+}
+
 describe('Slovolov glavni tok', () => {
   beforeEach(() => {
     useProgressStore.getState().reset();
@@ -891,7 +896,21 @@ describe('Slovolov glavni tok', () => {
     expect(screen.getByText('Za celu porodicu')).toBeVisible();
     expect(screen.getByText(/Svih 30 slova i brojevi 0–100/i)).toBeVisible();
     expect(screen.getByRole('button', { name: /Vrati kupovinu/i })).toBeDisabled();
-    await waitFor(() => expect(screen.getByText(/Premium je trenutno dostupan samo u iOS aplikaciji/i)).toBeVisible());
+    await waitFor(() => expect(screen.getByText(/Premium je dostupan u instaliranoj iOS ili Android aplikaciji/i)).toBeVisible());
+  });
+
+  it('Android Premium prikazuje mesečnu pretplatu umesto stare jednokratne kupovine', async () => {
+    enableAndroidCommerce();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Podešavanja' }));
+    unlockParentSettings();
+
+    expect(screen.getByText('Mesečna pretplata')).toBeVisible();
+    expect(screen.getByText('✓ Mesečna pretplata')).toBeVisible();
+    expect(screen.getByText(/automatski obnavlja.*Google Play-u/i)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Proveravam…' })).toBeDisabled();
+    await waitFor(() => expect(screen.getByText(/Premium je dostupan u instaliranoj iOS ili Android aplikaciji/i)).toBeVisible());
+    expect(screen.queryByText(/Jednokratna kupovina/i)).not.toBeInTheDocument();
   });
 
   it('potvrđena pretplata prikazuje Premium kao aktivan za sve profile', () => {
