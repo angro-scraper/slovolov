@@ -317,3 +317,15 @@ tabletu/telefonu pre javne Play objave.
   `npm run typecheck` i `npm run build` — exit 0; build je generisao 151 PWA
   precache stavku. Upozorenje za veliki glavni JS chunk (556,66 kB) ostaje i
   treba ga pratiti, ali build nije pao. `git diff --check` — bez grešaka.
+
+## SEO kandidat — puna regresiona provera (5. decembar 2026)
+
+- Na čistoj grani `codex/autonomous-stabilization/seo-landing-publication`,
+  kandidat je proveren: `python -m unittest discover -s web-app/tests -p
+  test_landing_seo.py -v` — 5/5; `npm test -- --run` — 55 fajlova / 269
+  testova; `npm run build` (uključuje `tsc -b`) — exit 0.
+- Build sadrži `dist/de/index.html`, `dist/srpski-za-decu/index.html` i
+  `dist/sitemap.xml`; PWA precache sadrži 151 stavku. Upozorenje o glavnom JS
+  chunku od 556,66 kB ostaje bez neuspeha build-a.
+- Činjenica da je kandidat lokalno spreman ne znači da je javno objavljen.
+  GitHub push/deploy nisu izvršeni.
