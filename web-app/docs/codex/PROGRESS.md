@@ -298,3 +298,22 @@ tabletu/telefonu pre javne Play objave.
   `71ae52c`, 11 commitova iznad `origin/main`; dokumentacione dopune nisu
   push-ovane. Javna `/de/` ruta ostaje nedostupna dok se ne odobri push
   integrisane grane i zatim ne potvrdi Render deploy.
+
+## SEO kandidat — izdvojena provera (5. decembar 2026)
+
+- U lokalnoj grani `codex/slovolov-organic-seo-publication` pripremljene su samo statičke nemačka/srpska diaspora stranice, sitemap i PWA/app-shell izuzeci, sa regresionim testovima. Nisu preneti Android pretplatnički kod, store-listing nacrti niti interni školski kontakti.
+- `python tests/test_landing_seo.py -v` — 5/5 PASS; `git diff --cached --check` — PASS.
+- TypeScript/Vitest/build nisu potvrđeni u ovom čistom radnom stablu: nema lokalnih zavisnosti, a `npm ci --offline` nije uspeo jer paket `zustand@5.0.14` nije u lokalnom kešu. Nije korišćena mreža.
+- Kandidat ostaje samo lokalno; GitHub push i Render deploy nisu izvršeni.
+
+## Ponovna lokalna provera SEO kandidata (5. decembar 2026)
+
+- `npm test -- --run src/pwa-config.test.ts` — 6/6 PASS.
+- `python tests/test_landing_seo.py -v` — 5/5 PASS.
+- `npm run typecheck` — PASS.
+- `npm run build` — exit 0; generisani su `dist/de/index.html`, `dist/srpski-za-decu/index.html`, `dist/sitemap.xml`, `dist/robots.txt` i PWA service worker. Vite je prijavio upozorenje da glavni JS chunk prelazi 500 kB; build je ipak uspešno završen.
+- Ova ponovna provera potvrđuje lokalne artefakte; ne potvrđuje javni deploy. Push i Render deploy nisu izvršeni.
+- Ponovljena provera u ovom prolazu: Vitest 6/6, Python SEO testovi 5/5,
+  `npm run typecheck` i `npm run build` — exit 0; build je generisao 151 PWA
+  precache stavku. Upozorenje za veliki glavni JS chunk (556,66 kB) ostaje i
+  treba ga pratiti, ali build nije pao. `git diff --check` — bez grešaka.
