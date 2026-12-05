@@ -63,6 +63,13 @@
     .feature h2 { margin: 0 0 8px; font-size: 1.15rem; }
     .feature p, .parent-note { margin: 0; color: #5d647c; }
     .parent-note { border-color: #ccecdf; background: #f2fff9; }
+    .faq { display: grid; gap: 10px; margin: 22px 0; }
+    .faq h2 { margin: 0 0 4px; }
+    .faq details { padding: 15px 18px; border: 1px solid #e5e1f8; border-radius: 16px; background: #fff; }
+    .faq summary { color: #33276f; font-weight: 900; cursor: pointer; }
+    .faq details p { margin: 9px 0 0; color: #5d647c; }
+    .price-note { padding: 16px 18px; border: 1px solid #f2df9d; border-radius: 18px; background: #fff9df; color: #51451f; }
+    .price-note strong { display: block; margin-bottom: 4px; }
     footer { display: flex; flex-wrap: wrap; gap: 18px; padding: 20px 4px; color: #656b80; font-size: .9rem; }
     footer a { color: #4b3ba7; }
     @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .hero-image { min-height: 210px; max-height: 290px; order: -1; } .features { grid-template-columns: 1fr; } }
@@ -90,6 +97,26 @@
       <article class="feature"><h2>Zahlen und Spiele</h2><p>Zahlen entdecken und das Gelernte mit kurzen, kindgerechten Spielen üben.</p></article>
       <article class="feature"><h2>Lesen und Geschichten</h2><p>Silben, Wörter und kurze Texte üben sowie serbische Märchen anhören.</p></article>
     </section>
+    <section class="faq" aria-labelledby="parent-faq-title">
+      <h2 id="parent-faq-title">Häufige Fragen von Eltern</h2>
+      <details>
+        <summary>Ist Slovolov eine App zum Serbischlernen für Kinder?</summary>
+        <p>Ja. Kinder können mit ihren Eltern serbische Buchstaben, Zahlen, Schreiben, erste Lesetexte, Spiele und Geschichten entdecken.</p>
+      </details>
+      <details>
+        <summary>In welcher Sprache sind die Lerninhalte?</summary>
+        <p>Die Lerninhalte sind auf Serbisch. Die App übt sowohl die kyrillische als auch die lateinische Schrift; diese deutsche Seite erklärt das Angebot für Eltern.</p>
+      </details>
+      <details>
+        <summary>Was kostet das Premium-Abo?</summary>
+        <p>In Deutschland und Österreich gibt es 7 Tage Probezeit und danach 3,99&nbsp;€ pro Monat. Der Store zeigt vor dem Kauf den Preis und die Bedingungen für das jeweilige Konto und Land an.</p>
+      </details>
+      <details>
+        <summary>Ersetzt die App den Unterricht?</summary>
+        <p>Nein. Slovolov ist eine Ergänzung zum gemeinsamen Üben zu Hause und ersetzt weder Lehrkräfte noch Unterricht.</p>
+      </details>
+    </section>
+    <p class="price-note"><strong>Für Eltern transparent:</strong> Die 7-tägige Probe kann über Google Play oder den App Store gestartet werden. Danach gelten die im jeweiligen Store angezeigten Abo-Bedingungen; in Deutschland und Österreich beträgt der Monatspreis 3,99&nbsp;€.</p>
     <p class="parent-note">Für Eltern und Lehrkräfte: Slovolov kann das Üben zu Hause ergänzen, ersetzt aber weder Unterricht noch Lehrkräfte. Die App ist auf Serbisch; Profile und Lernfortschritt bleiben lokal auf dem Gerät. Preise und Verfügbarkeit zeigt der jeweilige Store an.</p>
     <footer><span>Slovolov · Amia Technologies</span><a href="/privacy.html">Datenschutz (auf Serbisch)</a><a href="/terms.html">Nutzungsbedingungen (auf Serbisch)</a></footer>
   </main>

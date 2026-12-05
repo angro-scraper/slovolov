@@ -63,7 +63,7 @@ class LandingSeoTests(unittest.TestCase):
                 parser.feed(page.read_text(encoding="utf-8"))
                 self.assertEqual(parser.alternates, EXPECTED_URLS)
 
-    def test_both_pages_describe_the_same_app_without_claiming_store_price(self) -> None:
+    def test_both_pages_describe_the_same_app_without_structured_store_price(self) -> None:
         play_url = "https://play.google.com/store/apps/details?id=rs.slovolov.app"
         serbian_apple_url = "https://apps.apple.com/rs/app/slovolov/id6795110827"
         german_apple_urls = {
@@ -86,6 +86,15 @@ class LandingSeoTests(unittest.TestCase):
                 self.assertEqual(set(structured_data["sameAs"]), expected_store_urls)
                 self.assertNotIn("offers", structured_data)
 
+    def test_german_page_answers_parent_purchase_questions_transparently(self) -> None:
+        german_page = (ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8")
+
+        self.assertIn("Häufige Fragen von Eltern", german_page)
+        self.assertIn("7 Tage Probezeit", german_page)
+        self.assertIn("3,99&nbsp;€ pro Monat", german_page)
+        self.assertIn("Der Store zeigt vor dem Kauf den Preis und die Bedingungen", german_page)
+        self.assertIn("ersetzt weder Lehrkräfte noch Unterricht", german_page)
+
     def test_german_page_links_to_local_app_storefronts_for_dach_families(self) -> None:
         parser = LandingMetadataParser()
         parser.feed((ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8"))
@@ -103,6 +112,27 @@ class LandingSeoTests(unittest.TestCase):
             "App Store Schweiz",
         )
         self.assertTrue(any("utm_campaign=de_diaspora_2026" in href for href, _ in parser.links))
+
+    def test_serbian_diaspora_landing_is_static_indexable_and_links_to_both_stores(self) -> None:
+        page = ROOT / "public" / "srpski-za-decu" / "index.html"
+        content = page.read_text(encoding="utf-8")
+        parser = LandingMetadataParser()
+        parser.feed(content)
+
+        self.assertIn('<html lang="sr-Latn">', content)
+        self.assertIn('<link rel="canonical" href="https://slovolov-download.onrender.com/srpski-za-decu/" />', content)
+        self.assertIn("Srpski za decu u dijaspori", content)
+        self.assertIn("ne zamenjuje nastavnike ili dopunsku nastavu", content)
+        self.assertEqual(
+            {href for href, _ in parser.links if "play.google.com/store/apps/details" in href or "apps.apple.com/" in href},
+            {
+                "https://play.google.com/store/apps/details?id=rs.slovolov.app&utm_source=organic_web&utm_campaign=sr_diaspora_2026",
+                "https://apps.apple.com/de/app/slovolov/id6795110827",
+                "https://apps.apple.com/at/app/slovolov/id6795110827",
+                "https://apps.apple.com/ch/app/slovolov/id6795110827",
+            },
+        )
+        self.assertIn("https://slovolov-download.onrender.com/srpski-za-decu/", (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

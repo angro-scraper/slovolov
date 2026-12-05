@@ -3,6 +3,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { removeStoreUnsafeStoryAssets } from './src/storeSafeAssets';
+import { PWA_NAVIGATION_FALLBACK_DENYLIST } from './src/config/pwaRoutes';
 
 function excludeSourceStoryAssets(storeSafeContent: boolean): Plugin {
   return {
@@ -54,6 +55,7 @@ export default defineConfig(({ mode }) => {
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,json,woff2}'],
         navigateFallback: '/index.html',
+        navigateFallbackDenylist: PWA_NAVIGATION_FALLBACK_DENYLIST,
         runtimeCaching: [
           {
             // Capacitor već isporučuje MP3 lokalno. Masovni precache čitanja

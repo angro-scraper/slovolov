@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PWA_NAVIGATION_FALLBACK_DENYLIST } from './config/pwaRoutes';
 
 describe('PWA audio knjige', () => {
   it('kešira snimljene priče za offline slušanje bez mreže', () => {
@@ -78,5 +79,25 @@ describe('PWA audio knjige', () => {
         expect(statSync(audioPath).size, audioPath).toBeGreaterThan(1_000);
       }
     }
+  });
+});
+
+describe('PWA SEO landing navigation', () => {
+  it('does not rewrite diaspora landing pages into the app shell', () => {
+    const shouldBypassAppShell = (path: string) =>
+      PWA_NAVIGATION_FALLBACK_DENYLIST.some((pattern) => pattern.test(path));
+
+    for (const path of [
+      '/de/',
+      '/de/serbisch-fuer-kinder/',
+      '/srpski-za-decu/',
+      '/sitemap.xml',
+      '/robots.txt'
+    ]) {
+      expect(shouldBypassAppShell(path), path).toBe(true);
+    }
+
+    expect(shouldBypassAppShell('/')).toBe(false);
+    expect(shouldBypassAppShell('/letters')).toBe(false);
   });
 });
