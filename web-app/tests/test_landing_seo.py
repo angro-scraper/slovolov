@@ -117,6 +117,21 @@ class LandingSeoTests(unittest.TestCase):
         )
         self.assertTrue(any("utm_campaign=de_diaspora_2026" in href for href, _ in parser.links))
 
+    def test_both_landing_pages_promote_current_coloring_feature_and_measure_play_cta(self) -> None:
+        german_page = (ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8")
+        serbian_page = (ROOT / "public" / "srpski-za-decu" / "index.html").read_text(encoding="utf-8")
+
+        self.assertIn("30 Ausmalmotive", german_page)
+        self.assertIn("30 verschiedene Motive", german_page)
+        self.assertIn("utm_medium=landing_page", german_page)
+        self.assertIn("utm_campaign=de_diaspora_2026", german_page)
+        self.assertIn("utm_content=hero_play", german_page)
+        self.assertIn("bojanka sa 30 predmeta", serbian_page)
+        self.assertIn("30 različitih predmeta", serbian_page)
+        self.assertIn("utm_medium=landing_page", serbian_page)
+        self.assertIn("utm_campaign=sr_diaspora_2026", serbian_page)
+        self.assertIn("utm_content=hero_play", serbian_page)
+
     def test_serbian_diaspora_landing_is_static_indexable_and_links_to_both_stores(self) -> None:
         page = ROOT / "public" / "srpski-za-decu" / "index.html"
         content = page.read_text(encoding="utf-8")
@@ -130,7 +145,7 @@ class LandingSeoTests(unittest.TestCase):
         self.assertEqual(
             {href for href, _ in parser.links if "play.google.com/store/apps/details" in href or "apps.apple.com/" in href},
             {
-                "https://play.google.com/store/apps/details?id=rs.slovolov.app&utm_source=organic_web&utm_campaign=sr_diaspora_2026",
+                "https://play.google.com/store/apps/details?id=rs.slovolov.app&utm_source=organic_web&utm_medium=landing_page&utm_campaign=sr_diaspora_2026&utm_content=hero_play",
                 "https://apps.apple.com/de/app/slovolov/id6795110827",
                 "https://apps.apple.com/at/app/slovolov/id6795110827",
                 "https://apps.apple.com/ch/app/slovolov/id6795110827",

@@ -330,6 +330,19 @@ tabletu/telefonu pre javne Play objave.
 - Činjenica da je kandidat lokalno spreman ne znači da je javno objavljen.
   GitHub push/deploy nisu izvršeni.
 
+## SEO landing — bojanka i merenje Play CTA (5. decembar 2026)
+
+- Nemačka i srpska diaspora landing stranica sada uključuju bojanku sa 30 motiva/predmeta; Play CTA označen je parametrima `utm_medium=landing_page`
+  i `utm_content=hero_play`, uz postojeće kampanje za DE i SR publiku.
+- Dodata je regresiona provera da obe stranice ističu bojanku i sadrže UTM
+  atribute. Prvi prolaz je otkrio zastarelo očekivanje starog Play URL-a u
+  postojećem testu; očekivanje je usklađeno sa novim linkom.
+- Provere posle ispravke: `python -m unittest discover -s web-app/tests -q`
+  — 6/6; `npm test -- --run` — 55 fajlova / 269 testova; `npm run build`
+  (uključuje `tsc -b`) — exit 0, PWA precache 151 stavka; `git diff --check`
+  — bez grešaka. Vite i dalje prijavljuje upozorenje za JS chunk od 556,66 kB.
+- Izmena je lokalna i još nije poslata u GitHub niti objavljena na Renderu.
+
 ## DACH landing — transparentnost probnog perioda (5. decembar 2026)
 
 - Nemački roditeljski FAQ sada kaže da 7-dnevna proba zavisi od podobnosti
