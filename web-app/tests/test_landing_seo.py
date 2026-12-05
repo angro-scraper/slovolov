@@ -90,9 +90,13 @@ class LandingSeoTests(unittest.TestCase):
         german_page = (ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8")
 
         self.assertIn("Häufige Fragen von Eltern", german_page)
-        self.assertIn("7 Tage Probezeit", german_page)
+        self.assertIn("Probezeit 7 Tage betragen", german_page)
+        self.assertIn("7-tägige Probe", german_page)
         self.assertIn("3,99&nbsp;€ pro Monat", german_page)
-        self.assertIn("Der Store zeigt vor dem Kauf den Preis und die Bedingungen", german_page)
+        self.assertIn("nach den Store-Regeln berechtigt", german_page)
+        self.assertIn("verlängert sich automatisch monatlich", german_page)
+        self.assertIn("im jeweiligen Store gekündigt wird", german_page)
+        self.assertIn("Der Store zeigt vor dem Kauf Preis und Bedingungen", german_page)
         self.assertIn("ersetzt weder Lehrkräfte noch Unterricht", german_page)
 
     def test_german_page_links_to_local_app_storefronts_for_dach_families(self) -> None:

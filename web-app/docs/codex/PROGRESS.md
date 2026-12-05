@@ -329,3 +329,19 @@ tabletu/telefonu pre javne Play objave.
   chunku od 556,66 kB ostaje bez neuspeha build-a.
 - Činjenica da je kandidat lokalno spreman ne znači da je javno objavljen.
   GitHub push/deploy nisu izvršeni.
+
+## DACH landing — transparentnost probnog perioda (5. decembar 2026)
+
+- Nemački roditeljski FAQ sada kaže da 7-dnevna proba zavisi od podobnosti
+  naloga, da se pretplata nakon probe automatski obnavlja mesečno i da se
+  otkazuje kroz Google Play/App Store. Cena 3,99 EUR je jasno ograničena na
+  Nemačku/Austriju; konkretne uslove pre potvrde prikazuje prodavnica.
+- Time se izbegava utisak da je besplatna proba dostupna svakom nalogu ili da
+  se naplata ne obnavlja. Regresioni SEO test proverava podobnost, auto-obnovu,
+  otkazivanje i prikaz cene.
+- Provere: `python -m unittest discover -s web-app/tests -p
+  test_landing_seo.py -v` — 5/5; `npm test -- --run` — 55 fajlova / 269
+  testova; `npm run build` (uključuje TypeScript build) — exit 0;
+  `git diff --check` — bez grešaka. Vite i dalje prijavljuje JS chunk od
+  556,66 kB, ali build uspešno generiše landing fajlove i PWA service worker.
+- Izmena je lokalna i još nije objavljena.
