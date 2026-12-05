@@ -132,6 +132,29 @@ class LandingSeoTests(unittest.TestCase):
         self.assertIn("utm_campaign=sr_diaspora_2026", serbian_page)
         self.assertIn("utm_content=hero_play", serbian_page)
 
+    def test_diaspora_pages_offer_teacher_opt_in_without_collecting_student_data(self) -> None:
+        expected = {
+            ROOT / "public" / "de" / "index.html": (
+                "Für Lehrkräfte und serbische Kulturvereine",
+                "15-Minuten-Demo anfragen",
+                "mailto:info@amia.rs?subject=Unverbindliche%20Slovolov-Demo%20f%C3%BCr%20Lehrkr%C3%A4fte",
+                "keine Namen oder Daten von Schülerinnen und Schülern",
+            ),
+            ROOT / "public" / "srpski-za-decu" / "index.html": (
+                "Za nastavnike i srpska kulturna udruženja",
+                "Zatražite demonstraciju od 15 minuta",
+                "mailto:info@amia.rs?subject=Neobavezna%20Slovolov%20demonstracija%20za%20nastavnike",
+                "nisu potrebna imena ni podaci učenika",
+            ),
+        }
+
+        for page, phrases in expected.items():
+            content = page.read_text(encoding="utf-8")
+            with self.subTest(page=page.relative_to(ROOT)):
+                for phrase in phrases:
+                    self.assertIn(phrase, content)
+                self.assertNotIn("<form", content.lower())
+
     def test_serbian_diaspora_landing_is_static_indexable_and_links_to_both_stores(self) -> None:
         page = ROOT / "public" / "srpski-za-decu" / "index.html"
         content = page.read_text(encoding="utf-8")

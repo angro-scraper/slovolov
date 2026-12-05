@@ -358,3 +358,25 @@ tabletu/telefonu pre javne Play objave.
   `git diff --check` — bez grešaka. Vite i dalje prijavljuje JS chunk od
   556,66 kB, ali build uspešno generiše landing fajlove i PWA service worker.
 - Izmena je lokalna i još nije objavljena.
+
+## Školski opt-in poziv za demonstraciju (5. decembar 2026)
+
+- Na nemačku i srpsku diaspora stranicu dodat je vidljiv poziv nastavnicima i
+  srpskim kulturnim udruženjima da sami zatraže neobaveznu demonstraciju od 15
+  minuta preko `mailto:info@amia.rs`. Tekst jasno kaže da se ne traže imena ni
+  podaci učenika i da upit ne predstavlja preporuku škole. Nema obrasca niti
+  automatski poslatih poruka.
+- Plan organskog rasta ažuriran je: SEO rute su već javne (prethodno proverene),
+  a školski pilot počinje preko inbound opt-in upita. Promotivni mejlovi se ne
+  šalju na javne adrese bez prethodne saglasnosti i provere lokalnih pravila.
+- Regresiona provera: `python -m unittest discover -s web-app/tests -p
+  test_landing_seo.py -v` — 7/7; puna Python test komanda
+  `python -m unittest discover -s web-app/tests -q` — 7/7; `npm test -- --run`
+  — 55 fajlova / 269 testova; `npm run build` (uključuje `tsc -b`) — exit 0,
+  PWA precache 151 stavka; `git diff --check` — bez grešaka. Vite i dalje
+  prijavljuje upozorenje za glavni JS chunk od 556,66 kB.
+- Ovo je lokalni kandidat na grani
+  `codex/autonomous-stabilization/teacher-demo-optin`; GitHub push i Render
+  deploy nisu izvršeni. CTA zato još nije na javnom sajtu.
+- Nisu poslati promotivni mejlovi. Broj tekućih instalacija i aktivnih
+  pretplatnika i dalje nije potvrđen novim izveštajima iz prodavnica.

@@ -62,16 +62,16 @@ Zvanični izvori:
 
 ## Organski eksperimenti
 
-1. **Popraviti javnu otkrivljivost.** Pustiti SEO kandidat sa nemačkom stranicom, canonical/hreflang oznakama, `robots.txt` i sitemapom. Lokalni paket prolazi testove, ali trenutno javne rute vraćaju 404. U linkovima za škole/udruženja koristiti različite UTM oznake po zemlji i partneru.
+1. **Popraviti javnu otkrivljivost.** SEO landing stranice sa canonical/hreflang oznakama, `robots.txt` i sitemapom objavljene su i proverene na javnim rutama (5. decembar 2026). Sledeće: proveriti indeksiranje kroz Search Console, pa u linkovima za škole/udruženja koristiti različite UTM oznake po zemlji i partneru.
 2. **Testirati listing umesto nagađanja.** Menjati samo jedan element po eksperimentu: ikonu, prvu sliku ili poruku o učenju ćirilice kroz igru. Meriti jedinstvene install/open klikove i sačekati rezultat/statističku pouzdanost pre primene pobednika. Google Play podržava eksperimente sa grafikama i lokalizovanim listingom; Apple Product Page Optimization testira ikone, slike i preglede.
-3. **Pilot sa dijasporom.** Početi sa pet srpskih škola ili udruženja u Nemačkoj, Austriji i Švajcarskoj. Ponuditi nastavniku kratku demonstraciju i kod/link za roditelje; meriti svaki partner odvojeno. Ne slati masovne poruke bez aktuelne potvrde vlasnika i proverenih javnih kontakata.
+3. **Pilot sa dijasporom.** Početi sa pet srpskih škola ili udruženja u Nemačkoj, Austriji i Švajcarskoj. Nastavnik ili udruženje može samo da zatraži kratku demonstraciju preko opt-in veze na landing stranici; ponuditi kod/link za roditelje i meriti svaki partner odvojeno. Ne slati promotivne mejlove na javne adrese bez prethodne saglasnosti primaoca i provere lokalnih pravila.
 4. **Sadržaj za roditelje i nastavnike.** Objaviti dva kratka, demonstraciona klipa nedeljno: jedan konkretan zadatak iz aplikacije, šta dete vežba i kako roditelj može zajedno da učestvuje. Bez prikazivanja identiteta dece. Svaki klip vodi na odgovarajući tagged listing.
 5. **Učiti iz kohorti.** Posle svake nedelje uporediti izvor instalacije sa prvim otvaranjem, D7/D30 povratkom, probom i plaćenom obnovom. Pojačati kanale koji daju aktivne porodice, ne samo klikove.
 
 ## Sledeće kapije
 
 - Potvrditi ispravan developerski nalog za Play Console i App Store Connect i sačuvati tačan početni izveštaj po državi i izvoru.
-- Dobiti zasebno odobrenje za push SEO kandidata u `angro-scraper/slovolov`; postojeće odobrenje za Render deploy nije odobrenje za GitHub push.
+- Odvojeni nastavnički opt-in poziv je trenutno samo lokalni kandidat; tražiti zasebno odobrenje pre push-a i Render deploy-a.
 - Nakon objave proveriti rute, indeksabilnost i označene linkove, pa pokrenuti prvi listing eksperiment tek kada konzola pokaže da je izdanje podobno.
 
 ## Zvanična uputstva za merenje
