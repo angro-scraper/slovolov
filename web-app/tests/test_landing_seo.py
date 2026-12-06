@@ -252,6 +252,55 @@ class LandingSeoTests(unittest.TestCase):
                 self.assertTrue(target.is_file())
                 self.assertIn((f"/{expected_guide}/", "Vodič: srpska azbuka za decu") if expected_guide == "vodic-azbuka-srpski-deca" else (f"/de/{expected_guide}/", "Ratgeber: Serbisches Alphabet für Kinder"), parser.links)
 
+    def test_numbers_and_stories_guides_are_reciprocal_and_attributed(self) -> None:
+        guide_pairs = (
+            (
+                ROOT / "public" / "vodic-brojevi-na-srpskom-deca" / "index.html",
+                ROOT / "public" / "de" / "serbische-zahlen-fuer-kinder" / "index.html",
+                "Brojevi na srpskom za decu",
+                "Serbische Zahlen für Kinder",
+                "sr_numbers_guide_2026",
+                "de_numbers_guide_2026",
+            ),
+            (
+                ROOT / "public" / "vodic-price-na-srpskom-deca" / "index.html",
+                ROOT / "public" / "de" / "serbische-geschichten-fuer-kinder" / "index.html",
+                "Priče na srpskom za decu",
+                "Serbische Geschichten für Kinder",
+                "sr_stories_guide_2026",
+                "de_stories_guide_2026",
+            ),
+        )
+        sitemap = (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8")
+
+        for serbian, german, serbian_title, german_title, sr_campaign, de_campaign in guide_pairs:
+            sr_parser = LandingMetadataParser()
+            de_parser = LandingMetadataParser()
+            sr_text = serbian.read_text(encoding="utf-8")
+            de_text = german.read_text(encoding="utf-8")
+            sr_parser.feed(sr_text)
+            de_parser.feed(de_text)
+            sr_url = f"https://slovolov-download.onrender.com/{serbian.parent.name}/"
+            de_url = f"https://slovolov-download.onrender.com/de/{german.parent.name}/"
+
+            with self.subTest(page=serbian.relative_to(ROOT)):
+                self.assertIn(serbian_title, sr_text)
+                self.assertEqual(sr_parser.alternates["sr-Latn"], sr_url)
+                self.assertEqual(sr_parser.alternates["de"], de_url)
+                self.assertTrue(any(sr_campaign in href for href, _ in sr_parser.links))
+                self.assertTrue(any("play.google.com/store/apps/details" in href for href, _ in sr_parser.links))
+                self.assertTrue(any("apps.apple.com/" in href for href, _ in sr_parser.links))
+                self.assertIn(sr_url, sitemap)
+
+            with self.subTest(page=german.relative_to(ROOT)):
+                self.assertIn(german_title, de_text)
+                self.assertEqual(de_parser.alternates["sr-Latn"], sr_url)
+                self.assertEqual(de_parser.alternates["de"], de_url)
+                self.assertTrue(any(de_campaign in href for href, _ in de_parser.links))
+                self.assertTrue(any("play.google.com/store/apps/details" in href for href, _ in de_parser.links))
+                self.assertTrue(any("apps.apple.com/" in href for href, _ in de_parser.links))
+                self.assertIn(de_url, sitemap)
+
 
 if __name__ == "__main__":
     unittest.main()
