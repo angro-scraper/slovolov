@@ -1,3 +1,14 @@
-Slovolov je vesela edukativna aplikacija za decu koja uče srpsku ćirilicu i latinicu. Velika slova, zvuk, pisanje prstom, brojevi, kvizovi, nagrade i kompletne audio-bajke čine vežbanje zanimljivim.
+Slovolov je aplikacija za porodice koje žele da deca uzrasta od 4 do 10 godina kroz kratke igre vežbaju srpsku ćirilicu i latinicu.
 
-Napredak ostaje na uređaju. Nema reklama ni pretplate. Roditelj može jednom da otključa Slovolov Family za sva slova, brojeve, bajke, više profila i buduća proširenja sadržaja.
+Deca mogu da slušaju glasove i reči, prate poteze za pisanje, slažu reči, rešavaju kvizove, uče brojeve, boje crteže i slušaju priče. Zvezdice i više dečjih profila pomažu porodici da nastavi svojim tempom.
+
+Šta dete može da istraži:
+• prepoznavanje i pisanje slova na ćirilici i latinici;
+• prve reči, igre slušanja, pamćenja i slaganja;
+• brojeve i jednostavne matematičke zadatke;
+• bojanku sa predmetima i više boja;
+• priče i bajke za zajedničko slušanje.
+
+Prvih 7 slova, brojevi 0–10 i prve 3 priče dostupni su besplatno. Slovolov Premium je opcionalna mesečna pretplata koja otključava celu biblioteku sadržaja i dodatne profile. Za nove naloge koji ispunjavaju uslove App Store može da ponudi 7 dana besplatne probe. Posle probe pretplata se automatski obnavlja mesečno dok roditelj ne otkaže u podešavanjima Apple naloga. Cena, podobnost za probu i uslovi prikazuju se u App Store-u pre potvrde kupovine.
+
+Napredak i profili čuvaju se na uređaju. Aplikacija nema reklame. Kupovinu i podešavanja štiti roditeljska provera. Slovolov dopunjuje zajedničko vežbanje kod kuće, ali ne zamenjuje nastavu.
