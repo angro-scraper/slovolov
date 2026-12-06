@@ -96,7 +96,7 @@ class LandingSeoTests(unittest.TestCase):
         self.assertIn("nach den Store-Regeln berechtigt", german_page)
         self.assertIn("verlängert sich automatisch monatlich", german_page)
         self.assertIn("im jeweiligen Store gekündigt wird", german_page)
-        self.assertIn("Der Store zeigt vor dem Kauf Preis und Bedingungen", german_page)
+        self.assertIn("Der Store zeigt vor dem Kauf den für Konto und Land geltenden Preis und die Bedingungen an", german_page)
         self.assertIn("ersetzt weder Lehrkräfte noch Unterricht", german_page)
 
     def test_german_page_links_to_local_app_storefronts_for_dach_families(self) -> None:
@@ -207,6 +207,50 @@ class LandingSeoTests(unittest.TestCase):
                 self.assertTrue(any(localized_campaign in href for href, _ in localized_parser.links))
                 self.assertIn("Sieben kurze", localized.read_text(encoding="utf-8"))
                 self.assertIn(f"/{primary.parent.name}/", sitemap)
+
+    def test_alphabet_guides_are_reciprocal_indexable_and_have_distinct_store_attribution(self) -> None:
+        serbian = ROOT / "public" / "vodic-azbuka-srpski-deca" / "index.html"
+        german = ROOT / "public" / "de" / "serbisches-alphabet-kinder" / "index.html"
+        pages = (
+            (serbian, "sr-Latn", "de", "sr_alphabet_guide_2026", "Srpska azbuka za decu"),
+            (german, "de", "sr-Latn", "de_alphabet_guide_2026", "Serbisches Alphabet für Kinder"),
+        )
+        sitemap = (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8")
+
+        for page, language, other_language, campaign, title in pages:
+            content = page.read_text(encoding="utf-8")
+            parser = LandingMetadataParser()
+            parser.feed(content)
+            canonical = f"https://slovolov-download.onrender.com/{page.parent.relative_to(ROOT / 'public').as_posix()}/"
+
+            with self.subTest(page=page.relative_to(ROOT)):
+                self.assertIn(title, content)
+                self.assertEqual(parser.alternates[language], canonical)
+                self.assertEqual(
+                    parser.alternates[other_language],
+                    "https://slovolov-download.onrender.com/" + (
+                        "de/serbisches-alphabet-kinder/" if language == "sr-Latn" else "vodic-azbuka-srpski-deca/"
+                    ),
+                )
+                self.assertTrue(any(campaign in href for href, _ in parser.links))
+                self.assertTrue(any("play.google.com/store/apps/details" in href for href, _ in parser.links))
+                self.assertTrue(any("apps.apple.com/" in href for href, _ in parser.links))
+                self.assertIn(canonical, sitemap)
+                self.assertIn("bez pritiska" if language == "sr-Latn" else "ohne Druck", content)
+
+        for source in (
+            ROOT / "public" / "srpski-za-decu" / "index.html",
+            ROOT / "public" / "de" / "index.html",
+            ROOT / "public" / "vodic-srpski-u-dijaspori" / "index.html",
+            ROOT / "public" / "de" / "serbisch-zu-hause" / "index.html",
+        ):
+            with self.subTest(source=source.relative_to(ROOT)):
+                expected_guide = "serbisches-alphabet-kinder" if "de" in source.parts else "vodic-azbuka-srpski-deca"
+                parser = LandingMetadataParser()
+                parser.feed(source.read_text(encoding="utf-8"))
+                target = ROOT / "public" / expected_guide / "index.html" if expected_guide == "vodic-azbuka-srpski-deca" else ROOT / "public" / "de" / expected_guide / "index.html"
+                self.assertTrue(target.is_file())
+                self.assertIn((f"/{expected_guide}/", "Vodič: srpska azbuka za decu") if expected_guide == "vodic-azbuka-srpski-deca" else (f"/de/{expected_guide}/", "Ratgeber: Serbisches Alphabet für Kinder"), parser.links)
 
 
 if __name__ == "__main__":
