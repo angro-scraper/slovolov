@@ -1,6 +1,8 @@
 import { Capacitor } from '@capacitor/core';
 
 export const IOS_PREMIUM_MONTHLY_PRODUCT_ID = 'rs.slovolov.app.premium.monthly';
+export const GOOGLE_PLAY_PREMIUM_MONTHLY_PRODUCT_ID = 'rs.slovolov.app.premium.monthly';
+/** @deprecated Retain only for recognizing legacy one-time purchases; new purchases use Premium monthly. */
 export const FAMILY_PRODUCT_ID = 'slovolov_family_unlock';
 export const PREMIUM_MONTHLY_PRICE = '3,99 €';
 export const PREMIUM_TRIAL_DAYS = 7;

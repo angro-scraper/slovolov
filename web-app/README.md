@@ -22,9 +22,10 @@ Jedinstvena React + TypeScript aplikacija za web/PWA, Android i iOS omote.
 
 - osnovni paket je trajno besplatan: prvih 10 slova, brojevi 0–5, prvih 5
   celih bajki, osnovne igre i jedan profil;
-- `Slovolov Family` je jednokratno otključavanje bez pretplate i reklama;
-- kupovina je iza roditeljske provere i koristi stabilan non-consumable ID
-  `slovolov_family_unlock`;
+- `Slovolov Premium` je mesečna pretplata sa probom ako je nalog podoban; cenu
+  i uslove obnove potvrđuje Google Play ili App Store;
+- Android i iOS registruju proizvod `rs.slovolov.app.premium.monthly`; stari
+  Android SKU `slovolov_family_unlock` ostaje samo za ranije kupce;
 - otkazana ili `pending` kupovina ne otključava sadržaj;
 - web/PWA ne glumi prodavnicu; kupovina i restore postoje samo u instaliranom
   Android/iOS omotu;

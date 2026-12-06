@@ -878,20 +878,21 @@ describe('Slovolov glavni tok', () => {
     expect(screen.getByText(/Kinderinhalte bleiben auf Serbisch/i)).toBeVisible();
   });
 
-  it('kupovina je samo u roditeljskom delu i web ne prikazuje lažan uspeh', async () => {
+  it('kupovina je samo u roditeljskom delu i ne prikazuje lažan uspeh bez ponude', async () => {
     enableIosCommerce();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Podešavanja' }));
     unlockParentSettings();
 
     expect(screen.getByRole('heading', { name: 'Slovolov Premium' })).toBeVisible();
-    expect(screen.getByText(/mesečna pretplata se automatski obnavlja/i)).toBeVisible();
+    expect(screen.getByText(/pretplata se automatski obnavlja mesečno/i)).toBeVisible();
     expect(screen.getByText('Cela azbuka')).toBeVisible();
     expect(screen.getByText('Igre i učenje')).toBeVisible();
     expect(screen.getByText('Za celu porodicu')).toBeVisible();
     expect(screen.getByText(/Svih 30 slova i brojevi 0–100/i)).toBeVisible();
     expect(screen.getByRole('button', { name: /Vrati kupovinu/i })).toBeDisabled();
-    await waitFor(() => expect(screen.getByText(/Premium je trenutno dostupan samo u iOS aplikaciji/i)).toBeVisible());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pretplati se' })).toBeDisabled());
+    expect(screen.queryByText('Pretplata je aktivna')).not.toBeInTheDocument();
   });
 
   it('potvrđena pretplata prikazuje Premium kao aktivan za sve profile', () => {
