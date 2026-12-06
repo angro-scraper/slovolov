@@ -176,6 +176,38 @@ class LandingSeoTests(unittest.TestCase):
         )
         self.assertIn("https://slovolov-download.onrender.com/srpski-za-decu/", (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8"))
 
+    def test_parent_guides_are_reciprocal_indexable_and_use_distinct_play_campaigns(self) -> None:
+        guide_pairs = (
+            (
+                ROOT / "public" / "vodic-srpski-u-dijaspori" / "index.html",
+                ROOT / "public" / "de" / "serbisch-zu-hause" / "index.html",
+                "sr-Latn",
+                "de",
+                "sr_diaspora_guide_2026",
+                "de_diaspora_guide_2026",
+            ),
+        )
+        sitemap = (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8")
+        for primary, localized, primary_lang, localized_lang, primary_campaign, localized_campaign in guide_pairs:
+            primary_parser = LandingMetadataParser()
+            localized_parser = LandingMetadataParser()
+            primary_parser.feed(primary.read_text(encoding="utf-8"))
+            localized_parser.feed(localized.read_text(encoding="utf-8"))
+
+            with self.subTest(page=primary.relative_to(ROOT)):
+                self.assertEqual(primary_parser.alternates[primary_lang], f"https://slovolov-download.onrender.com/{primary.parent.name}/")
+                self.assertEqual(primary_parser.alternates[localized_lang], f"https://slovolov-download.onrender.com/de/{localized.parent.name}/")
+                self.assertTrue(any(primary_campaign in href for href, _ in primary_parser.links))
+                self.assertIn("Sedam kratkih", primary.read_text(encoding="utf-8"))
+                self.assertIn(f"/de/{localized.parent.name}/", sitemap)
+
+            with self.subTest(page=localized.relative_to(ROOT)):
+                self.assertEqual(localized_parser.alternates[primary_lang], f"https://slovolov-download.onrender.com/{primary.parent.name}/")
+                self.assertEqual(localized_parser.alternates[localized_lang], f"https://slovolov-download.onrender.com/de/{localized.parent.name}/")
+                self.assertTrue(any(localized_campaign in href for href, _ in localized_parser.links))
+                self.assertIn("Sieben kurze", localized.read_text(encoding="utf-8"))
+                self.assertIn(f"/{primary.parent.name}/", sitemap)
+
 
 if __name__ == "__main__":
     unittest.main()
