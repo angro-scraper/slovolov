@@ -5,5 +5,7 @@
 export const PWA_NAVIGATION_FALLBACK_DENYLIST = [
   /^\/de(?:\/|$)/,
   /^\/srpski-za-decu(?:\/|$)/,
+  /^\/vodic-[^/]+(?:\/|$)/,
+  /^\/radni-list-[^/]+(?:\/|$)/,
   /^\/(?:sitemap\.xml|robots\.txt)$/
 ];
