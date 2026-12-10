@@ -26,7 +26,9 @@
     .sheet { background: white; border: 2px solid #dcd5ff; border-radius: 24px; padding: clamp(20px, 5vw, 44px); box-shadow: 0 16px 38px #5344a51c; }
     .sheet h2 { margin-top: 0; color: #4537a3; }
     .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
-    .letter { display: inline-block; min-width: 90px; text-align: center; font-size: 4.5rem; font-weight: 800; color: #604be3; }
+    .row > div { min-width: 0; flex: 1 1 280px; }
+    .letters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    .letter { text-align: center; font-size: clamp(3rem, 11vw, 4.5rem); font-weight: 800; color: #604be3; }
     .trace { color: #d3cde9; letter-spacing: .16em; font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 800; border-bottom: 2px dashed #b6addc; }
     .picture { width: min(100%, 220px); height: auto; }
     .draw { margin-top: 18px; height: 140px; border: 2px dashed #c9c1e6; border-radius: 16px; }
@@ -62,7 +64,7 @@
             <circle cx="79" cy="102" r="6" fill="#29243b"/><circle cx="141" cy="102" r="6" fill="#29243b"/>
           </g>
         </svg>
-        <div><p>2. Oboji medveda, pa prstom pokaži slova:</p><span class="letter" aria-label="Ćirilično veliko M">М</span><span class="letter" aria-label="Ćirilično malo m">м</span><span class="letter" aria-label="Latinično veliko M">M</span><span class="letter" aria-label="Latinično malo m">m</span></div>
+        <div><p>2. Oboji medveda, pa prstom pokaži slova:</p><div class="letters"><span class="letter" aria-label="Ćirilično veliko M">М</span><span class="letter" aria-label="Ćirilično malo m">м</span><span class="letter" aria-label="Latinično veliko M">M</span><span class="letter" aria-label="Latinično malo m">m</span></div></div>
       </div>
       <p>3. Prati slova olovkom ili prstom:</p>
       <div class="trace" aria-label="Slova M m za vežbanje pisanja">М м M m</div>
