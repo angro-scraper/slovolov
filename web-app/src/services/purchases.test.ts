@@ -261,4 +261,48 @@ describe('Slovolov Premium pretplata', () => {
       vi.restoreAllMocks();
     }
   });
+
+  it('ne zaključava postojeći Premium ako restore završi pre učitavanja računa', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+    const whenApi = {
+      receiptsReady: vi.fn(() => whenApi),
+      receiptUpdated: vi.fn(() => whenApi),
+      approved: vi.fn(() => whenApi)
+    };
+    const store = {
+      register: vi.fn(),
+      initialize: vi.fn().mockResolvedValue([]),
+      update: vi.fn().mockResolvedValue(undefined),
+      get: vi.fn(() => ({
+        pricing: { price: '3,99 €' },
+        getOffer: () => ({ pricingPhases: [{ price: '3,99 €', paymentMode: 'PayAsYouGo' }] })
+      })),
+      owned: vi.fn(() => false),
+      when: vi.fn(() => whenApi),
+      off: vi.fn(),
+      order: vi.fn(),
+      restorePurchases: vi.fn().mockResolvedValue(undefined),
+      minTimeBetweenUpdates: 600_000
+    };
+    vi.stubGlobal('CdvPurchase', {
+      Platform: { GOOGLE_PLAY: 'google-play' },
+      ProductType: { PAID_SUBSCRIPTION: 'paid subscription', NON_CONSUMABLE: 'non consumable' },
+      ErrorCode: { PAYMENT_CANCELLED: 1 },
+      store
+    });
+    try {
+      const syncAccess = vi.fn();
+      const manager = createPurchaseManager(createNativePurchaseGatewayWhenReady(1_000), syncAccess);
+      const restoring = manager.restore();
+      await vi.runAllTimersAsync();
+      expect(await restoring).toMatchObject({ owned: false, ownershipChecked: false });
+      expect(store.restorePurchases).toHaveBeenCalledOnce();
+      expect(syncAccess).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+      vi.useRealTimers();
+    }
+  });
 });

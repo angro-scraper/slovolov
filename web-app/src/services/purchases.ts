@@ -21,6 +21,7 @@ export type PurchaseOffer = {
 };
 
 export type PurchaseResult = {
+  /** 'verified' je postojeći naziv UI stanja; bez validator servisa ovo znači lokalno Store vlasništvo, ne serverski verifikovan receipt. */
   state: 'verified' | 'pending' | 'cancelled' | 'unavailable' | 'failed';
   message?: string;
 };
@@ -414,10 +415,18 @@ function nativeGateway(): PurchaseGateway {
       const error = await store.restorePurchases();
       if (error) return { owned: ownsProduct(), ownershipChecked: false, message: error.message };
       await forceStoreUpdate();
+      // Uspešan restore poziv sam po sebi ne dokazuje da je lista računa već učitana.
+      // Posebno ne smemo zaključati prethodno aktivan Premium na lažno negativan nalaz.
+      const ownershipChecked = receiptsReady || await waitForReceiptsReady();
+      const owned = ownsProduct();
       return {
-        owned: ownsProduct(),
-        ownershipChecked: true,
-        message: ownsProduct() ? undefined : 'Kupovina nije pronađena na ovom nalogu.'
+        owned,
+        ownershipChecked,
+        message: owned
+          ? undefined
+          : ownershipChecked
+            ? 'Kupovina nije pronađena na ovom nalogu.'
+            : 'Podaci o kupovini još nisu učitani. Pokušajte ponovo.'
       };
     },
     subscribeOwnership: (listener) => {
