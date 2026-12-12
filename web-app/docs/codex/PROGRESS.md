@@ -448,3 +448,6 @@ tabletu/telefonu pre javne Play objave.
   — 6 fajlova, 27/27; `npm run build` — exit 0, PWA precache 165 stavki;
   lokalni Vite preview `/fr/` — HTTP 200 sa očekivanim sadržajem.
   GitHub push i Render deploy nisu izvršeni.
+- Posle izolovanog commita ponovo je pokrenuta cela Vitest zbirka:
+  `npm test -- --run --reporter=dot --maxWorkers=2` — 62 fajla, 294/294
+  testa. Nisu prijavljeni regresioni padovi.
