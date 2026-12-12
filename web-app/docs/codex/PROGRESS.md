@@ -428,3 +428,7 @@ tabletu/telefonu pre javne Play objave.
   a roditeljski materijali nisu deploy-ovani. Sledeći redosled je ispraviti
   listing, odobriti i objaviti landing stranice, povezati zvanični kanal, pa
   meriti instalacije i plaćene obnove odvojeno.
+- Javni pretraživački upiti za Slovolov nisu prikazali vodiče među rezultatima
+  (samo listing u prodavnici); ovo nije dokaz neindeksiranosti. Plan sada
+  zahteva Search Console sitemap/coverage i URL Inspection provere nakon
+  objave, umesto da HTTP 200 tretira kao dokaz SEO vidljivosti.
