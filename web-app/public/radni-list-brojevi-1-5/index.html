@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Besplatan radni list: brojevi od 1 do 5 na srpskom. Prebrojte balone, upišite broj i obojite ih zajedno." />
+  <link rel="canonical" href="https://slovolov-download.onrender.com/radni-list-brojevi-1-5/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Brojevi 1 do 5 — besplatan radni list" />
+  <meta property="og:description" content="Kratka igra brojanja balona za roditelja i dete, spremna za štampu." />
+  <meta property="og:url" content="https://slovolov-download.onrender.com/radni-list-brojevi-1-5/" />
+  <meta property="og:image" content="https://slovolov-download.onrender.com/images/word-park-scene-v1.png" />
+  <meta property="og:image:alt" content="Ilustrovani park za učenje u Slovolovu" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://slovolov-download.onrender.com/images/word-park-scene-v1.png" />
+  <title>Brojevi 1 do 5: radni list za decu | Slovolov</title>
+  <style>
+    :root { font-family: "Segoe UI", Arial, sans-serif; color: #242046; background: #fffaf0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 860px; margin: auto; padding: 28px 20px 60px; }
+    a { color: #5140bc; }
+    header { color: #5140bc; font-weight: 900; letter-spacing: .08em; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 14px 0; }
+    p { line-height: 1.5; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0; }
+    button, .button { border: 0; border-radius: 14px; padding: 13px 20px; font: inherit; font-weight: 800; cursor: pointer; background: #604be3; color: white; text-decoration: none; }
+    .button { display: inline-block; background: #eee9ff; color: #4434ae; }
+    .sheet { background: white; border: 2px solid #dcd5ff; border-radius: 24px; padding: clamp(20px, 5vw, 40px); box-shadow: 0 16px 38px #5344a51c; }
+    .sheet h2 { margin: 0 0 8px; color: #4537a3; }
+    .task { display: grid; grid-template-columns: minmax(0, 1fr) 82px; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px dashed #c9c1e6; }
+    .task:last-of-type { border: 0; }
+    .balloons { width: 100%; max-width: 370px; height: 75px; }
+    .answer { width: 70px; height: 60px; border: 2px dashed #9188ca; border-radius: 14px; text-align: center; line-height: 60px; font-size: 1.2rem; color: #55516c; }
+    .trace { margin-top: 12px; color: #c8c0df; font-size: clamp(2rem, 8vw, 3.6rem); font-weight: 800; letter-spacing: .15em; border-bottom: 2px dashed #b6addc; }
+    .draw { margin-top: 10px; height: 190px; border: 2px dashed #c9c1e6; border-radius: 16px; }
+    .small { font-size: .9rem; color: #55516c; }
+    @media (max-width: 430px) {
+      .task { grid-template-columns: minmax(0, 1fr) 64px; gap: 6px; }
+      .answer { width: 60px; height: 56px; line-height: 56px; }
+      .balloons { height: 62px; }
+    }
+    @media print {
+      @page { size: A4; margin: 13mm; }
+      :root, body { background: white; }
+      main { padding: 0; }
+      .toolbar, .online, footer { display: none; }
+      .sheet { box-shadow: none; border: 0; padding: 0; }
+      .task { padding: 4px 0; }
+      .balloons { height: 62px; }
+      .trace { color: #bbb; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>SLOVOLOV · IGRA SA BROJEVIMA</header>
+    <div class="online">
+      <h1>Brojevi 1 do 5</h1>
+      <p>Besplatan radni list za nekoliko minuta zajedničkog brojanja. Odrasli čita uputstvo, dete može da pokaže, izgovori ili upiše broj. Nije potreban nalog.</p>
+    </div>
+    <div class="toolbar"><button type="button" onclick="window.print()">Odštampaj radni list</button><a class="button" href="/vodic-brojevi-na-srpskom-deca/">Vodič za roditelje</a></div>
+    <article class="sheet">
+      <h2>Koliko ima balona?</h2>
+      <p>Prebroj balone u svakom redu. U prazno polje upiši broj; zatim oboji balone bojama koje izabereš.</p>
+      <svg width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><g id="balon" fill="white" stroke="#29243b" stroke-width="2"><ellipse cx="20" cy="19" rx="13" ry="17"/><path d="M20 36l-4 5h8zM20 41q-5 7 0 13" fill="none" stroke-linecap="round"/></g></defs></svg>
+      <div class="task" data-count="3"><svg class="balloons" viewBox="0 0 220 58" role="img" aria-label="Tri balona za brojanje"><use href="#balon" x="8"/><use href="#balon" x="71"/><use href="#balon" x="134"/></svg><div class="answer" aria-label="Polje za odgovor: broj balona"></div></div>
+      <div class="task" data-count="1"><svg class="balloons" viewBox="0 0 220 58" role="img" aria-label="Jedan balon za brojanje"><use href="#balon" x="71"/></svg><div class="answer" aria-label="Polje za odgovor: broj balona"></div></div>
+      <div class="task" data-count="5"><svg class="balloons" viewBox="0 0 220 58" role="img" aria-label="Pet balona za brojanje"><use href="#balon" x="0"/><use href="#balon" x="43"/><use href="#balon" x="86"/><use href="#balon" x="129"/><use href="#balon" x="172"/></svg><div class="answer" aria-label="Polje za odgovor: broj balona"></div></div>
+      <div class="task" data-count="2"><svg class="balloons" viewBox="0 0 220 58" role="img" aria-label="Dva balona za brojanje"><use href="#balon" x="44"/><use href="#balon" x="126"/></svg><div class="answer" aria-label="Polje za odgovor: broj balona"></div></div>
+      <div class="task" data-count="4"><svg class="balloons" viewBox="0 0 220 58" role="img" aria-label="Četiri balona za brojanje"><use href="#balon" x="14"/><use href="#balon" x="64"/><use href="#balon" x="114"/><use href="#balon" x="164"/></svg><div class="answer" aria-label="Polje za odgovor: broj balona"></div></div>
+      <p>Prati prstom ili olovkom brojeve, pa ih izgovori na srpskom:</p>
+      <div class="trace" aria-label="Brojevi od jedan do pet za pisanje">1 2 3 4 5</div>
+      <p>Nacrtaj četiri svoja balona i prebroj ih:</p>
+      <div class="draw" aria-label="Prostor za četiri nacrtana balona"></div>
+      <p class="small">Odrasli: brojite zajedno dodirujući jedan po jedan balon. Dete ne mora da napiše svaki broj da bi učestvovalo.</p>
+    </article>
+    <div class="online">
+      <p>Za dodatne igre sa brojevima, slovima, pisanjem i pričama pogledajte Slovolov. Aplikacija ima opcioni Premium plan; uslove i cenu proverite u prodavnici pre kupovine.</p>
+      <div class="toolbar"><a class="button" href="https://play.google.com/store/apps/details?id=rs.slovolov.app&amp;utm_source=organic_web&amp;utm_medium=printable&amp;utm_campaign=sr_numbers_sheet_2026">Google Play</a><a class="button" href="https://apps.apple.com/rs/app/slovolov/id6795110827">App Store</a></div>
+    </div>
+    <footer><a href="/privacy.html">Politika privatnosti</a></footer>
+  </main>
+</body>
+</html>

@@ -380,3 +380,31 @@ tabletu/telefonu pre javne Play objave.
   deploy nisu izvršeni. CTA zato još nije na javnom sajtu.
 - Nisu poslati promotivni mejlovi. Broj tekućih instalacija i aktivnih
   pretplatnika i dalje nije potvrđen novim izveštajima iz prodavnica.
+
+## Izolovan kandidat za roditeljske materijale (12. decembar 2026)
+
+- Od aktuelne javne grane (`origin/main` na `a307497`) napravljena je zasebna
+  grana `codex/autonomous-stabilization/growth-static-release`. U nju su
+  prenete samo javne HTML stranice za roditelje, četiri radna lista, povezane
+  veze i mapa sajta, PWA izuzeci za te rute i regresioni testovi. Ekrani
+  aplikacije, Android/iOS paketi i kod kupovine nisu menjani.
+- Javni Render je pri proveri prikazivao početni ekran aplikacije na
+  `/materijali-za-roditelje/` i `/radni-list-slovo-m/`, a ne predviđeni
+  sadržaj. Zato se ove rute ne predstavljaju kao već objavljeni radni listovi.
+- Nemačka početna stranica uklanja nepotvrđenu konkretnu Google Play cenu za
+  Švajcarsku; umesto toga roditelja upućuje na aktuelne uslove u prodavnici.
+  Postojeći test je usklađen s tom ispravkom, uz novu proveru da se stara
+  nepotvrđena cena više ne pojavljuje.
+- `python -m unittest discover -s tests -p test_*.py` — 11/11;
+  `npm test -- --run src/growth-landing.test.ts src/organicPrintRoute.test.ts
+  src/organicNumbersPrintRoute.test.ts src/organicResourcesHub.test.ts
+  src/printableSocialPreview.test.ts src/pwa-config.test.ts --reporter=dot
+  --maxWorkers=2` — 27/27; kompletan `npm test -- --run --reporter=dot
+  --maxWorkers=2` — 62 fajla, 294/294; `npm run build` — exit 0, PWA precache
+  164 stavke. Lokalni Vite preview u jednom procesu vraća HTTP 200 i pravi
+  HTML sadržaj za čvorište materijala, radni list M i radni list brojevi 1–5.
+  `git diff --check` — bez grešaka.
+- Ovo je lokalni kandidat. GitHub push, Render deploy i objava na društvenim
+  mrežama nisu izvršeni. Za javni release potreban je poseban vlasnički
+  pristanak za tačan kandidat; kanali za društvene objave i dalje nisu
+  povezani.

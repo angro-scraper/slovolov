@@ -90,13 +90,17 @@ class LandingSeoTests(unittest.TestCase):
         german_page = (ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8")
 
         self.assertIn("Häufige Fragen von Eltern", german_page)
-        self.assertIn("Probezeit 7 Tage betragen", german_page)
-        self.assertIn("7-tägige Probe", german_page)
+        self.assertIn("für berechtigte Neukunden eine 7-tägige Probe", german_page)
+        self.assertIn("Im App Store Deutschland und Österreich", german_page)
         self.assertIn("3,99&nbsp;€ pro Monat", german_page)
-        self.assertIn("nach den Store-Regeln berechtigt", german_page)
-        self.assertIn("verlängert sich automatisch monatlich", german_page)
-        self.assertIn("im jeweiligen Store gekündigt wird", german_page)
+        self.assertIn("CHF&nbsp;3,00", german_page)
+        self.assertIn("Bei Google Play hängt das konkrete Kaufmodell von der verfügbaren App-Version", german_page)
+        self.assertIn("Preis und Bedingungen vor der Bestätigung", german_page)
+        self.assertIn("verlängert sich monatlich automatisch", german_page)
+        self.assertIn("bis es im jeweiligen Store gekündigt wird", german_page)
         self.assertIn("Der Store zeigt vor dem Kauf den für Konto und Land geltenden Preis und die Bedingungen an", german_page)
+        self.assertNotIn("CHF&nbsp;3,60 bei Google Play", german_page)
+        self.assertNotIn("CHF&nbsp;3,60", german_page)
         self.assertIn("ersetzt weder Lehrkräfte noch Unterricht", german_page)
 
     def test_german_page_links_to_local_app_storefronts_for_dach_families(self) -> None:
@@ -116,6 +120,22 @@ class LandingSeoTests(unittest.TestCase):
             "App Store Schweiz",
         )
         self.assertTrue(any("utm_campaign=de_diaspora_2026" in href for href, _ in parser.links))
+
+    def test_german_landing_exposes_numbers_and_stories_guides(self) -> None:
+        parser = LandingMetadataParser()
+        parser.feed((ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8"))
+        links = dict(parser.links)
+        expected = {
+            "/de/serbische-zahlen-fuer-kinder/": "Zahlen zu Hause entdecken",
+            "/de/serbische-geschichten-fuer-kinder/": "Geschichten gemeinsam lesen",
+        }
+        sitemap = (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8")
+
+        for href, label in expected.items():
+            with self.subTest(href=href):
+                self.assertEqual(links.get(href), label)
+                self.assertTrue((ROOT / "public" / href.strip("/") / "index.html").is_file())
+                self.assertIn(f"https://slovolov-download.onrender.com{href}", sitemap)
 
     def test_both_landing_pages_promote_current_coloring_feature_and_measure_play_cta(self) -> None:
         german_page = (ROOT / "public" / "de" / "index.html").read_text(encoding="utf-8")

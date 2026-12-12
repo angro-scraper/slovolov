@@ -28,9 +28,10 @@ describe('Slovolov DE acquisition landing page', () => {
     expect(germanLanding).not.toContain('App in deutscher Sprache');
   });
 
-  it('discloses Swiss store-specific prices and subscription renewal terms', () => {
+  it('discloses the verified Swiss iOS price and avoids an unverified Play price', () => {
     expect(germanLanding).toContain('CHF&nbsp;3,00 im App Store');
-    expect(germanLanding).toContain('CHF&nbsp;3,60 bei Google Play');
+    expect(germanLanding).not.toContain('CHF&nbsp;3,60 bei Google Play');
+    expect(germanLanding).toContain('Bei Google Play hängt das konkrete Kaufmodell von der verfügbaren App-Version');
     expect(germanLanding).toContain('monatlich automatisch');
     expect(germanLanding).toContain('bis es im jeweiligen Store gekündigt wird');
     expect(germanLanding).toContain('Der Store zeigt vor dem Kauf den für Konto und Land geltenden Preis');
