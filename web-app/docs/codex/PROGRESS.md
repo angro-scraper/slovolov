@@ -408,3 +408,8 @@ tabletu/telefonu pre javne Play objave.
   mrežama nisu izvršeni. Za javni release potreban je poseban vlasnički
   pristanak za tačan kandidat; kanali za društvene objave i dalje nisu
   povezani.
+- U isti kandidat su dodati i provereni nacrti za četiri organske objave i
+  mali, individualni pilot sa tri srpske škole/udruženja u Austriji,
+  Nemačkoj i Švajcarskoj. Nacrti pozivaju na neobavezni demo, ne ciljaju decu,
+  ne obećavaju ishode i ne tvrde da Android pretplata radi. Kontakti nisu
+  poslati, a javni nalozi nisu pravljeni.
