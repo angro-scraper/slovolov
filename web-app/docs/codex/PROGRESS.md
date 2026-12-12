@@ -606,6 +606,22 @@ tabletu/telefonu pre javne Play objave.
   aktivan; potrebna je kasnija read-only HTTP provera.
 - Nije kreiran društveni nalog niti objavljen/sentovan marketinški sadržaj.
 
+## Nemačka verzija porodičnog izazova (12. decembar 2026)
+
+- Dodat je statički `/de/7-tage-serbisch-spielerisch/` sedmodnevni vodič na
+  nemačkom za porodice u DACH-u. Nemačka landing stranica sada vodi direktno
+  do izazova; stranica sadrži povratnu vezu na srpsku verziju, canonical i
+  hreflang, štampanje, lokalizovane Play/App Store CTA linkove i stavku u
+  sitemap-u. Ne prikuplja podatke dece.
+- Regresioni test proverava canonical, lokalizovane linkove, svih 7 aktivnosti,
+  sitemap i postojanje internih putanja. `npm test -- --run
+  src/organic7DayChallenge.test.ts --reporter=dot` — 5/5; puna zbirka
+  `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla, 299/299;
+  `npm run typecheck` — uspeh; `npm run build` — uspeh (PWA precache 167
+  stavki); `git diff --check` — uspeh.
+- Ova nemačka nadogradnja ostaje lokalna na Codex grani; nije poslata u GitHub
+  niti Render. To je novi kandidat izvan prethodno objavljenog commita.
+
 ## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)
 
 - Provereni su javni zvanični izvori za tri institucionalna kanala:

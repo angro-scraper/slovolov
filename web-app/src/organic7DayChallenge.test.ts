@@ -8,6 +8,35 @@ const slug = 'izazov-7-dana-srpski';
 const page = readFileSync(resolve(process.cwd(), 'public', slug, 'index.html'), 'utf8');
 
 describe('besplatni sedmodnevni organski roditeljski izazov', () => {
+  it('nudi nemački izazov za porodice dijaspore sa lokalizovanim canonical URL-om i store CTA linkovima', () => {
+    const germanRoute = '/de/7-tage-serbisch-spielerisch/';
+    const germanPage = readFileSync(resolve(process.cwd(), 'public', 'de', '7-tage-serbisch-spielerisch', 'index.html'), 'utf8');
+    const sitemap = readFileSync(resolve(process.cwd(), 'public', 'sitemap.xml'), 'utf8');
+
+    expect(germanPage).toContain('<html lang="de">');
+    expect(germanPage).toContain(`rel="canonical" href="https://slovolov-download.onrender.com${germanRoute}"`);
+    expect(germanPage).toContain('hreflang="sr-Latn"');
+    expect(germanPage).toContain('utm_content=challenge_cta_de');
+    expect(germanPage).toContain('https://apps.apple.com/app/slovolov/id6795110827');
+    expect(germanPage.match(/<article class="day">/g)).toHaveLength(7);
+    expect(germanPage).toContain('href="/izazov-7-dana-srpski/"');
+    expect(readFileSync(resolve(process.cwd(), 'public', 'de', 'index.html'), 'utf8'))
+      .toContain(`href="${germanRoute}"`);
+    expect(sitemap).toContain(`https://slovolov-download.onrender.com${germanRoute}`);
+
+    const hrefs = [...germanPage.matchAll(/href="(?<href>\/[^"]*)"/g)]
+      .map((match) => match.groups?.href)
+      .filter((href): href is string => Boolean(href));
+
+    for (const href of hrefs) {
+      const path = href.split(/[?#]/, 1)[0].replace(/^\/+/, '');
+      const target = /\.[a-z0-9]+$/i.test(path)
+        ? resolve(process.cwd(), 'public', path)
+        : resolve(process.cwd(), 'public', path, 'index.html');
+      expect(existsSync(target), `${href} should resolve to ${target}`).toBe(true);
+    }
+  });
+
   it('ima indeksabilan canonical URL, sitemap unos i direktnu vezu iz roditeljskog centra', () => {
     expect(page).toContain(`rel="canonical" href="https://slovolov-download.onrender.com${route}"`);
     expect(readFileSync(resolve(process.cwd(), 'public', 'sitemap.xml'), 'utf8'))
