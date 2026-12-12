@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PWA_NAVIGATION_FALLBACK_DENYLIST } from './config/pwaRoutes';
@@ -27,5 +27,22 @@ describe('besplatni sedmodnevni organski roditeljski izazov', () => {
     expect(page).toContain('utm_campaign=seven_days_serbian_2026');
     expect(page).toContain('Premium je opcionalan');
     expect(page).toContain('ne zamenjuje nastavu');
+  });
+
+  it('sve interne rute i resursi sa izazova postoje u javnom sadržaju', () => {
+    const hrefs = [...page.matchAll(/href="(?<href>\/[^\"]*)"/g)]
+      .map((match) => match.groups?.href)
+      .filter((href): href is string => Boolean(href));
+
+    expect(hrefs.length).toBeGreaterThan(0);
+
+    for (const href of hrefs) {
+      const path = href.split(/[?#]/, 1)[0].replace(/^\/+/, '');
+      const target = path && /\.[a-z0-9]+$/i.test(path)
+        ? resolve(process.cwd(), 'public', path)
+        : resolve(process.cwd(), 'public', path, 'index.html');
+
+      expect(existsSync(target), `${href} should resolve to ${target}`).toBe(true);
+    }
   });
 });

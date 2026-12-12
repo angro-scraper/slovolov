@@ -538,10 +538,18 @@ tabletu/telefonu pre javne Play objave.
 - `git diff --name-only origin/main` potvrđuje da grana sadrži roditeljske
   stranice, sitemap, PWA rute, test i dokumentaciju, bez Android kupovnog koda
   ili verzionisanja.
-- `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla, 296/296;
+- `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla, 297/297;
   `npm run typecheck` — uspešno; `npm run build` — exit 0, generisano 166 PWA
   precache stavki. Postoji postojeće upozorenje za JavaScript chunk od oko
   557 kB.
+- Dodata je regresiona provera koja za svih 12 internih href-ova na izazovu
+  potvrđuje da odgovarajuća ruta ili statički resurs postoji u `public/`.
+  Izgrađeni `dist/izazov-7-dana-srpski/index.html` je nezavisno proverен:
+  sadrži 7 aktivnosti i Google Play UTM link, a svih 12 putanja postoji u
+  buildu.
+- Ponovljeni `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla,
+  297/297; `npm run typecheck` — uspešno; `npm run build` — exit 0, 166 PWA
+  precache stavki; `git diff --check` — bez grešaka.
 - Pokušan je lokalni Vite preview na `127.0.0.1:4173`; proces se pokrenuo, ali
   okruženje je odbilo HTTP loopback zahtev. Zato nije potvrđen HTTP prikaz u
   browseru; sadržaj i CTA su provereni regresionim testom i build artefaktom.
