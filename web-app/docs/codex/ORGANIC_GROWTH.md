@@ -8,11 +8,13 @@
 
 ## Početno stanje i ograničenja podataka
 
-- Javni Google Play listing trenutno prikazuje samo prag **10+ Downloads** i oznaku **In-App Purchases**. Prag nije tačan broj instalacija i ne govori koliko pretplatnika plaća. Listing navodi poslednje ažuriranje 26. oktobra 2026: <https://play.google.com/store/apps/details?id=rs.slovolov.app>.
+- Javni Google Play listing ne otkriva tačan zbir instalacija ni broj aktivnih pretplatnika; javno vidljiv broj preuzimanja nije dovoljan da se izračuna napredak ka cilju. Za to su potrebni Play Console izveštaji.
 - Nemački i austrijski App Store listingi su javni i prikazuju Premium 3,99 € mesečno uz 7 dana probe, ali trenutno navode samo srpski kao jezik aplikacije i nemaju dovoljno ocena za pregled. To je jasan DACH konverzioni eksperiment: nemačka lokalizacija stranice i screenshotova, bez menjanja jezika same aplikacije dok se posebno ne pripremi.
 - Play Console potvrda monetizacije (29. novembar 2026): Android osnovni plan `mesecno` je **Aktivno**, mesečno se automatski obnavlja, a ponuda `trial-7-days` je **Aktivno** sa 7 dana besplatne probe i dostupnošću u 175/175 zemalja. Prikazana cena je 549 RSD u Srbiji, 3,99 EUR u Nemačkoj i Austriji i 3,60 CHF u Švajcarskoj. Ovo dokazuje konfiguraciju u Console-u, ne stvarnu kupovinu, prikaz checkout-a ili broj aktivnih pretplatnika.
 - Privatne akvizicione i prihodovne metrike nisu ponovo očitane: trenutni Play Console pregled bio je na stranici plana, ne u izveštajima; App Store Connect je tražio ponovnu prijavu. Brojevi instalacija i plaćenih pretplatnika zato ostaju nepoznati dok se ne pročitaju iz odgovarajućih izveštaja.
-- Ne sabirati javni Play prag sa App Store Analytics brojem, niti kupovine/probe sa aktivnim plaćenim pretplatama. Metrike evidentirati zasebno po prodavnici, državi i izvoru.
+- Read-only kontrola javnog Play listinga (12. decembar 2026) otkrila je ozbiljan tekstualni konflikt: opis sadrži tipfeler „Slolovov”, obećava da nema pretplate, navodi „Slovolov Family” kao jednokratnu kupovinu, a podrška pokazuje `kontakt@sacuvaj-hranu.rs`. Istovremeno „Šta je novo” navodi Premium pretplatu sa sedmodnevnim probnim periodom. Ovaj konflikt može narušiti poverenje i kupovnu konverziju; postoji lokalni predlog ispravke u `PLAY_LISTING_AUDIT_DEC2026.md`, ali Console nije menjan.
+- Metricool trenutno nema povezanu društvenu mrežu za Slovolov brend (provera 12. decembra 2026). Zato se objave ne mogu zakazati ni meriti kroz taj kanal dok vlasnik ne poveže nalog. Ne praviti lažne naloge niti pokušavati objave bez povezivanja i ovlašćenja.
+- Ne sabirati javne prikaze/preuzimanja sa App Store Analytics brojem, niti kupovine/probe sa aktivnim plaćenim pretplatama. Metrike evidentirati zasebno po prodavnici, državi i izvoru.
 
 ## Nedeljni kontrolni panel
 
@@ -62,11 +64,12 @@ Zvanični izvori:
 
 ## Organski eksperimenti
 
-1. **Popraviti javnu otkrivljivost.** SEO landing stranice sa canonical/hreflang oznakama, `robots.txt` i sitemapom objavljene su i proverene na javnim rutama (5. decembar 2026). Sledeće: proveriti indeksiranje kroz Search Console, pa u linkovima za škole/udruženja koristiti različite UTM oznake po zemlji i partneru.
-2. **Testirati listing umesto nagađanja.** Menjati samo jedan element po eksperimentu: ikonu, prvu sliku ili poruku o učenju ćirilice kroz igru. Meriti jedinstvene install/open klikove i sačekati rezultat/statističku pouzdanost pre primene pobednika. Google Play podržava eksperimente sa grafikama i lokalizovanim listingom; Apple Product Page Optimization testira ikone, slike i preglede.
-3. **Pilot sa dijasporom.** Početi sa pet srpskih škola ili udruženja u Nemačkoj, Austriji i Švajcarskoj. Nastavnik ili udruženje može samo da zatraži kratku demonstraciju preko opt-in veze na landing stranici; ponuditi kod/link za roditelje i meriti svaki partner odvojeno. Ne slati promotivne mejlove na javne adrese bez prethodne saglasnosti primaoca i provere lokalnih pravila.
-4. **Sadržaj za roditelje i nastavnike.** Objaviti dva kratka, demonstraciona klipa nedeljno: jedan konkretan zadatak iz aplikacije, šta dete vežba i kako roditelj može zajedno da učestvuje. Bez prikazivanja identiteta dece. Svaki klip vodi na odgovarajući tagged listing.
-5. **Učiti iz kohorti.** Posle svake nedelje uporediti izvor instalacije sa prvim otvaranjem, D7/D30 povratkom, probom i plaćenom obnovom. Pojačati kanale koji daju aktivne porodice, ne samo klikove.
+1. **Ukloniti kontradiktorne store informacije.** Popraviti Play opis i podršku prema `PLAY_LISTING_AUDIT_DEC2026.md` uz pregled stvarnog live checkout-a i Data Safety deklaracije. Ne tretirati lokalni nacrt kao javnu ispravku.
+2. **Popraviti javnu otkrivljivost.** SEO landing stranice sa canonical/hreflang oznakama, `robots.txt` i sitemapom postoje u lokalnom kandidatu; neke rute su javne, ali roditeljski hub i radni listovi su na javnom sajtu vraćali sadržaj aplikacije. Potreban je vlasnički odobren release, pa tek onda provera indeksiranja kroz Search Console i UTM oznake po zemlji/partneru.
+3. **Testirati listing umesto nagađanja.** Tek nakon ispravke i stabilnog release-a menjati jedan element: ikonu, prvu sliku ili poruku o ćirilici. Meriti po zemlji i čekati dovoljno podataka pre izbora pobednika.
+4. **Pilot sa dijasporom.** Istraženo je pet relevantnih škola/udruženja ili javnih portala u Austriji, Nemačkoj, Švajcarskoj i Francuskoj, uz još jednu onlajn školu koja okuplja pet zemalja. Niko nije kontaktiran; prvi korak treba biti dobrovoljna demo prijava, ne masovno slanje mejlova.
+5. **Distribucija sadržaja.** Četiri objave za roditelje su nacrtane, ali nisu objavljene. Povezati zvaničan društveni kanal preko Metricool/Postiz, objaviti jedan testni obrazovni post, meriti reach → vodič → store listing → install i zatim uskladiti tempo.
+6. **Učiti iz kohorti.** Posle svake nedelje uporediti izvor instalacije sa prvim otvaranjem, D7/D30 povratkom, probom i aktivnom plaćenom obnovom. Pojačati kanale koji daju aktivne porodice, ne samo klikove.
 
 ## Sledeće kapije
 

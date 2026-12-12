@@ -423,3 +423,8 @@ tabletu/telefonu pre javne Play objave.
   poklapa deo 7–10) i portal/udruženje Svi Srbi u Parizu (podrška dopunskoj
   nastavi). Nijedan nije kontaktiran; upisani su kao istraživački tragovi,
   ne kao odobreni partneri.
+- Plan rasta je ažuriran da odražava sadašnje dokaze: tačni install/subscriber
+  brojevi nisu javni, store copy je konfliktan, društvene mreže nisu povezane,
+  a roditeljski materijali nisu deploy-ovani. Sledeći redosled je ispraviti
+  listing, odobriti i objaviti landing stranice, povezati zvanični kanal, pa
+  meriti instalacije i plaćene obnove odvojeno.
