@@ -440,3 +440,11 @@ tabletu/telefonu pre javne Play objave.
   koliko trial/paid startova treba za 500 aktivnih pretplata pri različitom
   zadržavanju. Stope su jasno označene kao matematičke pretpostavke, jer
   stvarni exporti iz prodavnica još nisu dostupni.
+- Dodata je francuska roditeljska landing stranica `/fr/` za dijasporu u
+  Francuskoj, sa verifikovanim App Store France linkom, UTM Play CTA, jasnom
+  napomenom da je sama aplikacija na srpskom, i lokalizovanom Premium
+  disclosure porukom. Hreflang, sitemap i regresioni testovi su ažurirani.
+  `python -m unittest discover -s tests -p test_*.py` — 12/12; ciljani Vitest
+  — 6 fajlova, 27/27; `npm run build` — exit 0, PWA precache 165 stavki;
+  lokalni Vite preview `/fr/` — HTTP 200 sa očekivanim sadržajem.
+  GitHub push i Render deploy nisu izvršeni.

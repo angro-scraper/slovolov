@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_URLS = {
     "sr-Latn": "https://slovolov-download.onrender.com/",
     "de": "https://slovolov-download.onrender.com/de/",
+    "fr-FR": "https://slovolov-download.onrender.com/fr/",
     "x-default": "https://slovolov-download.onrender.com/",
 }
 
@@ -57,7 +58,7 @@ class LandingMetadataParser(HTMLParser):
 
 class LandingSeoTests(unittest.TestCase):
     def test_serbian_and_german_pages_have_reciprocal_language_alternates(self) -> None:
-        for page in (ROOT / "index.html", ROOT / "public" / "de" / "index.html"):
+        for page in (ROOT / "index.html", ROOT / "public" / "de" / "index.html", ROOT / "public" / "fr" / "index.html"):
             with self.subTest(page=page.relative_to(ROOT)):
                 parser = LandingMetadataParser()
                 parser.feed(page.read_text(encoding="utf-8"))
@@ -83,6 +84,8 @@ class LandingSeoTests(unittest.TestCase):
                 expected_store_urls = {play_url, serbian_apple_url}
                 if page == ROOT / "public" / "de" / "index.html":
                     expected_store_urls = {play_url, *german_apple_urls}
+                if page == ROOT / "public" / "fr" / "index.html":
+                    expected_store_urls = {play_url, "https://apps.apple.com/fr/app/slovolov/id6795110827"}
                 self.assertEqual(set(structured_data["sameAs"]), expected_store_urls)
                 self.assertNotIn("offers", structured_data)
 
@@ -120,6 +123,23 @@ class LandingSeoTests(unittest.TestCase):
             "App Store Schweiz",
         )
         self.assertTrue(any("utm_campaign=de_diaspora_2026" in href for href, _ in parser.links))
+
+    def test_french_page_is_explicit_about_serbian_content_and_tracks_store_visits(self) -> None:
+        page = ROOT / "public" / "fr" / "index.html"
+        content = page.read_text(encoding="utf-8")
+        parser = LandingMetadataParser()
+        parser.feed(content)
+        links = dict(parser.links)
+        app_store_url = "https://apps.apple.com/fr/app/slovolov/id6795110827"
+
+        self.assertIn('<html lang="fr">', content)
+        self.assertIn('rel="canonical" href="https://slovolov-download.onrender.com/fr/"', content)
+        self.assertIn("l’interface et les activités sont en serbe", content)
+        self.assertIn("pas en français", content)
+        self.assertIn("3,99&nbsp;€ par mois", content)
+        self.assertEqual(links.get(app_store_url), "Voir sur l’App Store français")
+        self.assertTrue(any("utm_campaign=fr_diaspora_2026" in href for href, _ in parser.links))
+        self.assertIn("https://slovolov-download.onrender.com/fr/", (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_german_landing_exposes_numbers_and_stories_guides(self) -> None:
         parser = LandingMetadataParser()
