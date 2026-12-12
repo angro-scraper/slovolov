@@ -451,3 +451,123 @@ tabletu/telefonu pre javne Play objave.
 - Posle izolovanog commita ponovo je pokrenuta cela Vitest zbirka:
   `npm test -- --run --reporter=dot --maxWorkers=2` — 62 fajla, 294/294
   testa. Nisu prijavljeni regresioni padovi.
+
+## Naknadna provera javnih stranica za organski rast (12. decembar 2026)
+
+- Javni Play listing i dalje prikazuje samo prag „10+ Downloads“, ne tačan
+  broj instalacija. Opis sadrži tipfeler, tvrdi da nema pretplate, navodi
+  jednokratnu kupovinu i pogrešan email podrške, iako listing pokazuje
+  kupovine unutar aplikacije i beleške o Premium probi. Tačni installs i
+  aktivne plaćene pretplate nisu javno dostupni.
+- Read-only pregled potvrdio je sadržaj francuske stranice `/fr/` i roditeljskog
+  centra `/materijali-za-roditelje/`. To ne potvrđuje indeksiranje.
+- Ispravljene su zastarele napomene u `ORGANIC_GROWTH.md` i
+  `ORGANIC_POSTS_DEC2026.md`, koje su roditeljski centar pogrešno označavale
+  kao nedostupan.
+- Kontrolni panel sada eksplicitno označava prve sesije i završetak lekcije
+  kao nemerene, bez uvođenja praćenja dece. Dodata su prazna zaglavlja za
+  nedeljne agregatne metrike prodavnica i poseban kampanjski log. Pripisana
+  preuzimanja se ne sabiraju ponovo sa ukupnim preuzimanjima.
+- Nijedna objava ili promotivni email nije poslat; Metricool nema povezan
+  Slovolov kanal. Nisu kreirani nalozi.
+- `git diff --check` — bez grešaka; `npm test` — 62 fajla, 294/294 testa
+  (ponovljeno nakon dokumentacionih izmena).
+
+## Operativna priprema organske kampanje (12. decembar 2026)
+
+- Postiz `auth:status` — nije prijavljen; nije pokrenut login i nije pokušana
+  nijedna objava.
+- Metricool `getBrandSettings` — nema povezanih društvenih mreža. Dobijen je
+  zvanični URL povezivanja za postojeći brend; korisnik mora povezati
+  zvanični Slovolov nalog u pregledaču pre zakazivanja.
+- Pripremljen dvonedeljni redosled objava u
+  `ORGANIC_CAMPAIGN_NEXT_STEPS_DEC2026.md`; objave ostaju lokalni nacrti.
+- Početna inspekcija je pronašla raskorak između lokalnog kandidata i Play
+  Console plana. Istorija repozitorijuma sadržala je zasebnu granu sa ispravkom;
+  njena pretplatnička izmena je integrisana u ovaj trenutni lokalni kandidat,
+  uz zadržavanje starog jednokratnog prava za postojeće kupce.
+- Android kandidat je podignut na 3.4.3 / versionCode 33 i koristi
+  `rs.slovolov.app.premium.monthly`, osnovu `mesecno` i probnu ponudu
+  `trial-7-days`. Aktuelna `origin/main` i dalje je 3.4.2 / versionCode 32.
+- Provere na integrisanom aktuelnom stablu: `npm test -- --run --reporter=dot
+  --maxWorkers=2` — 62 fajla, 297/297; `npm run typecheck` — uspešno;
+  `npm run build` — exit 0, PWA precache 165 stavki. Ostaje upozorenje za
+  glavni JS paket od oko 557 kB; `git diff --check` — čisto pre ovog
+  dokumentacionog ažuriranja.
+- Lokalni kandidat nije push-ovan; nije generisan potpisani AAB, nije pokrenut
+  Play test kanal i nije proverena stvarna kupovina/obnova/otkazivanje.
+  Play Console potvrda plana ne dokazuje da naplata u aplikaciji radi.
+- GitHub/Render, Google Play Console, App Store Connect i društvene mreže
+  nisu menjani.
+
+## Ponovna javna provera prodavnica (12. decembar 2026)
+
+- Read-only [Google Play listing](https://play.google.com/store/apps/details?id=rs.slovolov.app)
+  i dalje prikazuje samo „10+ Downloads”, tipfeler „Slolovov”, tekst „without
+  advertisements and subscriptions”, „Slovolov Family” kao jednokratnu
+  kupovinu i podršku `kontakt@sacuvaj-hranu.rs`. Istovremeno je „What's new”
+  tekst o Premium pretplati sa probom od 7 dana. Ovo nije dovoljno za utvrditi
+  tačan broj instalacija i predstavlja aktivan problem poverenja/konverzije.
+- Read-only [Apple App Store listing](https://apps.apple.com/de/app/slovolov/id6795110827)
+  navodi mesečni Premium, 7 dana besplatno pa 3,99 EUR, i verziju 3.4.2 sa
+  bojankom. Listing navodi samo srpski jezik, što ograničava jasnoću za DACH
+  porodice iako je opis na nemačkoj prodavnici.
+- Zaključak za kampanju: ne usmeravati promociju na tvrdnju o istim planovima
+  pre nego što se Android aplikacija i javni opis usklade sa stvarnim Play
+  subscription SKU-om; javni broj „10+” nije mera cilja od 10.000.
+
+## Nacrti organskog sadržaja za roditelje (12. decembar 2026)
+
+- Kampanjski dokument je dopunjen sa šest gotovih nacrta za Facebook,
+  Instagram/Shorts i LinkedIn: igre sa slovima, ćirilica/latinica, brojanje,
+  čitanje priča, poziv dopunskim školama i transparentno objašnjenje Premium-a.
+- Svaki nacrt vodi na roditeljski centar; kopije ne obećavaju školske ishode,
+  ne traže sadržaj dece i ne predstavljaju probu ili cenu kao univerzalnu.
+- Dodato je merenje po objavi i bezbednosne napomene: stvarni UI snimci,
+  bez podataka/identiteta dece, bez masovnog slanja; objava čeka zvanične
+  povezane kanale i ispravku javnog Play listinga.
+- `npm test -- --run src/growth-landing.test.ts --reporter=dot` — 1 fajl,
+  5/5 prolazno; `git diff --check` — bez grešaka.
+
+## Besplatni sedmodnevni organski vodič (12. decembar 2026)
+
+- Dodat je samostalan SEO/štampivi roditeljski resurs
+  `/izazov-7-dana-srpski/` sa sedam kratkih aktivnosti, checkbox podsetnikom,
+  internim linkovima ka postojećim vodičima i izdvojenim Android UTM linkom.
+  Materijal ne traži nalog ili podatke o detetu i jasno kaže da je dodatak, ne
+  zamena za nastavu; nijedna cena/proba nije obećana kao univerzalna.
+- Stranica je dodata u sitemap, povezana iz roditeljskog centra i ubačena u
+  PWA fallback denylist da je service worker ne bi zamenio app shell-om.
+- Regresioni testovi `organic7DayChallenge`, `organicResourcesHub` i
+  `pwa-config`: 3 fajla, 10/10; `nativeBuild` regresioni test proverava
+  Android 3.4.3/versionCode 33 i nepromenjen iOS 3.4.2/build 17: 2 fajla,
+  4/4.
+- Prvi puni prolaz otkrio je test koji je zastareo i očekivao Android 3.4.2/32;
+  asercije su precizirane za stvarnog kandidata, bez uklanjanja provere.
+  Ponovljeni `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla,
+  299/299 prolazno. `npm run typecheck` — uspešno; `npm run build` — exit 0,
+  PWA precache 166 stavki. Ostaje postojeće upozorenje za JS paket od ~557 kB.
+- `git diff --check` — bez grešaka. Promena ostaje lokalna; Search Console
+  indeksiranje nije provereno i Render nije deploy-ovan.
+- Sadržaj ostaje lokalni nacrt; nije objavljen niti zakazan.
+
+## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)
+
+- Provereni su javni zvanični izvori za tri institucionalna kanala:
+  Prosvjeta Austrija (`office@prosvjeta.at`), dopunska škola/ambasada u Berlinu
+  (`info@botschaft-serbien.de`) i koordinacija dopunske nastave u Švajcarskoj
+  preko ambasade (`srb.emb.switzerland@mfa.rs`).
+- Zvanična ambasadska stranica Švajcarske navodi približno 1.600 učenika u 90
+  nastavnih grupa; Berlin navodi dopunsku i udaljenu nastavu; Prosvjeta ima
+  javni kontakt i škole u više gradova. Objave za školske upise mogu biti
+  zastarele, pa spisak grupa treba potvrditi pre kontakta.
+- Izvori: `https://prosvjeta.at/`,
+  `https://berlin.mfa.gov.rs/lat/gradjani`,
+  `https://berlin.mfa.gov.rs/ambasada/kontakt`,
+  `https://berne.mfa.gov.rs/lat/gradjani`,
+  `https://berne.mfa.gov.rs/lat/ambasada/kontakt`.
+- U kampanjskom dokumentu dodat je predlog malog pilot-projekta i pojedinačnog
+  mejla koji traži dozvoljen način za prosleđivanje roditeljima/nastavnicima;
+  nijedan kontakt nije poslat i nema kreiranih naloga.
+- `npm test -- --run src/growth-landing.test.ts --reporter=dot` — 1 fajl,
+  5/5 prolazno; `git diff --check` — bez grešaka.

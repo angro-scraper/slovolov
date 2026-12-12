@@ -14,7 +14,7 @@ describe('Slovolov nativne izdanje', () => {
     expect(androidBuild).toMatch(/com\.android\.tools\.build:gradle:8\.(?:9|[1-9]\d)\./);
   });
 
-  it('koristi sledeći Android kod i iOS build za izdanje 3.4.2', () => {
+  it('proverava izdanje Android 3.4.2 bez menjanja iOS 3.4.2 izdanja', () => {
     const packageJson = JSON.parse(readProjectFile('package.json')) as { version: string };
     const androidBuild = readProjectFile('android/app/build.gradle');
     const iosProject = readProjectFile('ios/App/App.xcodeproj/project.pbxproj');

@@ -8,5 +8,6 @@ export const PWA_NAVIGATION_FALLBACK_DENYLIST = [
   /^\/vodic-[^/]+(?:\/|$)/,
   /^\/radni-list-[^/]+(?:\/|$)/,
   /^\/materijali-za-roditelje(?:\/|$)/,
+  /^\/izazov-7-dana-srpski(?:\/|$)/,
   /^\/(?:sitemap\.xml|robots\.txt)$/
 ];
