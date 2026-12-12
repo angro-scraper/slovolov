@@ -652,6 +652,11 @@ tabletu/telefonu pre javne Play objave.
   `npm run typecheck` — uspeh; `npm run build` — uspeh, PWA precache 167
   stavki; `git diff --check` — uspeh. Ostaje Vite upozorenje za veliki
   JavaScript bundle od oko 557 kB.
+- GitHub push potvrđen: `e3103c1..d62f6f1 HEAD -> main` u
+  `angro-scraper/slovolov`. Posle push-a web crawler i dalje ne učitava Render
+  domen, pa javni deploy nove kontrole za deljenje nije nezavisno potvrđen.
+  Edge je trenutno bio na otvorenoj Facebook stranici; tu karticu nisam menjao
+  niti otvarao/nadzirao društveni nalog.
 
 ## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)
 
