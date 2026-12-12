@@ -41,7 +41,9 @@
     .note { padding: 20px; background: #f0edff; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; border-radius: 14px; background: #604be3; color: white; text-decoration: none; font-weight: 800; }
+    button.button { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
     .button.secondary { background: white; color: #4434ae; }
+    .share-status { align-self: center; color: #39288e; font-size: .9rem; font-weight: 700; }
     footer { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; font-size: .9rem; }
     @media (max-width: 620px) { .days { grid-template-columns: 1fr; } }
     @media print {
@@ -83,9 +85,39 @@
       <div class="actions no-print">
         <a class="button" href="https://play.google.com/store/apps/details?id=rs.slovolov.app&amp;utm_source=organic_web&amp;utm_medium=challenge&amp;utm_campaign=seven_days_serbian_2026&amp;utm_content=challenge_cta">Slovolov na Google Play-u</a>
         <a class="button secondary" href="https://apps.apple.com/rs/app/slovolov/id6795110827">Slovolov u App Store-u</a>
+        <button class="button secondary" id="share-challenge" type="button">Podeli izazov</button>
+        <output class="share-status" id="share-status" aria-live="polite"></output>
       </div>
     </section>
     <footer><a href="/materijali-za-roditelje/">Svi besplatni materijali</a><a href="/vodic-srpski-u-dijaspori/">Srpski u dijaspori</a><a href="/privacy.html">Politika privatnosti</a><a href="/terms.html">Uslovi korišćenja</a></footer>
   </main>
+  <script>
+    const shareButton = document.getElementById('share-challenge');
+    const shareStatus = document.getElementById('share-status');
+    const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href
+      ?? `${window.location.origin}${window.location.pathname}`;
+
+    shareButton?.addEventListener('click', async () => {
+      const shareData = {
+        title: document.title,
+        text: 'Besplatan sedmodnevni porodični izazov za vežbanje srpskog kroz igru.',
+        url: canonicalUrl,
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareData.url);
+          shareStatus.textContent = 'Link je kopiran — možete ga poslati drugom roditelju.';
+        } else {
+          shareStatus.textContent = `Kopirajte link: ${shareData.url}`;
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        shareStatus.textContent = 'Deljenje nije uspelo. Kopirajte adresu stranice iz pregledača.';
+      }
+    });
+  </script>
 </body>
 </html>

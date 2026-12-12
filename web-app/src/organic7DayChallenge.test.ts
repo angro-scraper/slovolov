@@ -45,4 +45,14 @@ describe('besplatni sedmodnevni organski roditeljski izazov', () => {
       expect(existsSync(target), `${href} should resolve to ${target}`).toBe(true);
     }
   });
+
+  it('omogućava odraslom da podeli izazov bez naloga i bez praćenja', () => {
+    expect(page).toContain('id="share-challenge"');
+    expect(page).toContain('aria-live="polite"');
+    expect(page).toContain('navigator.share(shareData)');
+    expect(page).toContain('navigator.clipboard?.writeText)');
+    expect(page).toContain('navigator.clipboard.writeText(shareData.url)');
+    expect(page).toContain('const canonicalUrl = document.querySelector');
+    expect(page).toContain('Podeli izazov');
+  });
 });
