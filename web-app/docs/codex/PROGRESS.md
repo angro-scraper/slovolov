@@ -549,6 +549,13 @@ tabletu/telefonu pre javne Play objave.
   PWA precache 166 stavki. Ostaje postojeće upozorenje za JS paket od ~557 kB.
 - `git diff --check` — bez grešaka. Promena ostaje lokalna; Search Console
   indeksiranje nije provereno i Render nije deploy-ovan.
+- Sedmodnevni vodič je dodat i u CTA glavne stranice za dijasporu
+  `/srpski-za-decu/`, ne samo u roditeljski centar; test sada proverava oba
+  ulazna linka. `npm test -- --run src/organic7DayChallenge.test.ts
+  --reporter=dot` — 1 fajl, 2/2; `git diff --check` — bez grešaka.
+- Pokušana je read-only provera Play Console metrika; vidljiv je bio izbor
+  developerskog naloga, ali CUA klik nije uspeo i privatne brojke nisu očitane.
+  Nema novih potvrđenih vrednosti za instalacije, probe ili aktivne pretplate.
 - Sadržaj ostaje lokalni nacrt; nije objavljen niti zakazan.
 
 ## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)

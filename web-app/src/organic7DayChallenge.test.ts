@@ -14,6 +14,8 @@ describe('besplatni sedmodnevni organski roditeljski izazov', () => {
       .toContain(`https://slovolov-download.onrender.com${route}`);
     expect(readFileSync(resolve(process.cwd(), 'public', 'materijali-za-roditelje', 'index.html'), 'utf8'))
       .toContain(`href="${route}"`);
+    expect(readFileSync(resolve(process.cwd(), 'public', 'srpski-za-decu', 'index.html'), 'utf8'))
+      .toContain(`href="${route}"`);
     expect(PWA_NAVIGATION_FALLBACK_DENYLIST.some((pattern) => pattern.test(route))).toBe(true);
   });
 
