@@ -41,6 +41,8 @@
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; border-radius: 14px; background: #604be3; color: white; text-decoration: none; font-weight: 800; }
     .button.secondary { background: white; color: #4434ae; }
+    button.button { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+    .share-status { align-self: center; color: #39288e; font-size: .9rem; font-weight: 700; }
     footer { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; font-size: .9rem; }
     @media (max-width: 620px) { .days { grid-template-columns: 1fr; } }
     @media print { :root, body { background: white; } main { width: 100%; padding: 0; } .hero, .day, .note { box-shadow: none; break-inside: avoid; } .days { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .day { padding: 12px; } .no-print, footer, .actions { display: none !important; } }
@@ -70,10 +72,40 @@
       <div class="actions no-print">
         <a class="button" href="https://play.google.com/store/apps/details?id=rs.slovolov.app&amp;utm_source=organic_web&amp;utm_medium=challenge&amp;utm_campaign=seven_days_serbian_2026&amp;utm_content=challenge_cta_de">Slovolov bei Google Play</a>
         <a class="button secondary" href="https://apps.apple.com/app/slovolov/id6795110827">Slovolov im App Store</a>
+        <button class="button secondary" id="share-challenge" type="button">Plan teilen</button>
+        <output class="share-status" id="share-status" aria-live="polite"></output>
         <a class="button secondary" href="/izazov-7-dana-srpski/">Srpski: izazov za 7 dana</a>
       </div>
     </section>
     <footer><a href="/de/">Serbisch für Kinder</a><a href="/materijali-za-roditelje/">Alle kostenlosen Materialien</a><a href="/privacy.html">Datenschutzerklärung</a><a href="/terms.html">Nutzungsbedingungen</a></footer>
   </main>
+  <script>
+    const shareButton = document.getElementById('share-challenge');
+    const shareStatus = document.getElementById('share-status');
+    const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href
+      ?? `${window.location.origin}${window.location.pathname}`;
+
+    shareButton?.addEventListener('click', async () => {
+      const shareData = {
+        title: document.title,
+        text: 'Kostenloser 7-Tage-Familienplan zum spielerischen Serbischüben.',
+        url: canonicalUrl,
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareData.url);
+          shareStatus.textContent = 'Link kopiert — Sie können ihn mit einer anderen Familie teilen.';
+        } else {
+          shareStatus.textContent = `Kopieren Sie diesen Link: ${shareData.url}`;
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        shareStatus.textContent = 'Teilen nicht möglich. Kopieren Sie die Seitenadresse aus dem Browser.';
+      }
+    });
+  </script>
 </body>
 </html>

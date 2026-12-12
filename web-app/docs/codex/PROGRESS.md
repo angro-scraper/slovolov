@@ -642,6 +642,17 @@ tabletu/telefonu pre javne Play objave.
   ali ne broj aktivnih pretplatnika. Javni prikaz je ponovo proverljiv na
   `https://apps.apple.com/de/app/slovolov/id6795110827`.
 
+## Deljenje nemačkog porodičnog izazova (12. decembar 2026)
+
+- Nemačka stranica sada uključuje „Plan teilen” kroz Web Share API, sa
+  clipboard fallback-om i canonical URL-om; ne šalje podatke analitici i ne
+  zahteva nalog. Regresioni test proverava deljenje, nemački CTA i interne
+  putanje.
+- `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla, 299/299;
+  `npm run typecheck` — uspeh; `npm run build` — uspeh, PWA precache 167
+  stavki; `git diff --check` — uspeh. Ostaje Vite upozorenje za veliki
+  JavaScript bundle od oko 557 kB.
+
 ## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)
 
 - Provereni su javni zvanični izvori za tri institucionalna kanala:

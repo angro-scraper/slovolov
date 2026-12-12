@@ -20,6 +20,11 @@ describe('besplatni sedmodnevni organski roditeljski izazov', () => {
     expect(germanPage).toContain('https://apps.apple.com/app/slovolov/id6795110827');
     expect(germanPage.match(/<article class="day">/g)).toHaveLength(7);
     expect(germanPage).toContain('href="/izazov-7-dana-srpski/"');
+    expect(germanPage).toContain('id="share-challenge"');
+    expect(germanPage).toContain('aria-live="polite"');
+    expect(germanPage).toContain('navigator.share(shareData)');
+    expect(germanPage).toContain('navigator.clipboard.writeText(shareData.url)');
+    expect(germanPage).toContain('Plan teilen');
     expect(readFileSync(resolve(process.cwd(), 'public', 'de', 'index.html'), 'utf8'))
       .toContain(`href="${germanRoute}"`);
     expect(sitemap).toContain(`https://slovolov-download.onrender.com${germanRoute}`);
