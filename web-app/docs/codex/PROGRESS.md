@@ -436,3 +436,7 @@ tabletu/telefonu pre javne Play objave.
   AMIA Technologies nalog sa biografijom za BriefAI, ne Slovolov. Profil nije
   menjan niti korišćen za Slovolov objave; vlasnik treba da odluči da li se
   pravi zaseban zvanični kanal ili se postojeći profesionalno preuređuje.
+- Dodat je funnel scenario model u `GROWTH_FUNNEL_SCENARIOS.md`: pokazuje
+  koliko trial/paid startova treba za 500 aktivnih pretplata pri različitom
+  zadržavanju. Stope su jasno označene kao matematičke pretpostavke, jer
+  stvarni exporti iz prodavnica još nisu dostupni.
