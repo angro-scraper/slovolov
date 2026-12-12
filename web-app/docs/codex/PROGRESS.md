@@ -529,6 +529,26 @@ tabletu/telefonu pre javne Play objave.
 - `npm test -- --run src/growth-landing.test.ts --reporter=dot` — 1 fajl,
   5/5 prolazno; `git diff --check` — bez grešaka.
 
+## Izolovan web kandidat za sedmodnevni organski vodič (12. decembar 2026)
+
+- Napravljena je grana `codex/autonomous-stabilization/seo-challenge-only` od
+  `origin/main`, pa su preneta samo dva web/SEO commita za sedmodnevni izazov.
+  Android/iOS aplikacioni izvorni kod nije prenet; izuzetak je native-build
+  test koji je poravnat sa javnim Android 3.4.2 / versionCode 32.
+- `git diff --name-only origin/main` potvrđuje da grana sadrži roditeljske
+  stranice, sitemap, PWA rute, test i dokumentaciju, bez Android kupovnog koda
+  ili verzionisanja.
+- `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla, 296/296;
+  `npm run typecheck` — uspešno; `npm run build` — exit 0, generisano 166 PWA
+  precache stavki. Postoji postojeće upozorenje za JavaScript chunk od oko
+  557 kB.
+- Pokušan je lokalni Vite preview na `127.0.0.1:4173`; proces se pokrenuo, ali
+  okruženje je odbilo HTTP loopback zahtev. Zato nije potvrđen HTTP prikaz u
+  browseru; sadržaj i CTA su provereni regresionim testom i build artefaktom.
+- Grana je lokalna: nije push-ovana ni deploy-ovana. Javni Play opis i dalje
+  protivreči Premium pretplati; pre usmeravanja kampanjskog saobraćaja treba
+  rešiti taj javni store mismatch kroz dozvoljen vlasnički tok.
+
 ## Besplatni sedmodnevni organski vodič (12. decembar 2026)
 
 - Dodat je samostalan SEO/štampivi roditeljski resurs
