@@ -432,3 +432,7 @@ tabletu/telefonu pre javne Play objave.
   (samo listing u prodavnici); ovo nije dokaz neindeksiranosti. Plan sada
   zahteva Search Console sitemap/coverage i URL Inspection provere nakon
   objave, umesto da HTTP 200 tretira kao dokaz SEO vidljivosti.
+- Read-only pregled trenutno otvorenog Instagram profila pokazao je da je to
+  AMIA Technologies nalog sa biografijom za BriefAI, ne Slovolov. Profil nije
+  menjan niti korišćen za Slovolov objave; vlasnik treba da odluči da li se
+  pravi zaseban zvanični kanal ili se postojeći profesionalno preuređuje.
