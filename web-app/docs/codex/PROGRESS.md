@@ -591,6 +591,21 @@ tabletu/telefonu pre javne Play objave.
   Nema novih potvrđenih vrednosti za instalacije, probe ili aktivne pretplate.
 - Sadržaj ostaje lokalni nacrt; nije objavljen niti zakazan.
 
+## Organski izazov — push odobrenog web/PWA kandidata (12. decembar 2026)
+
+- Ponovljena provera na `codex/autonomous-stabilization/seo-challenge-only`:
+  `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla, 298/298;
+  `npm run typecheck` — uspeh; `npm run build` — uspeh (PWA precache 166
+  stavki); `git diff --check origin/main...HEAD` — uspeh.
+- Push potvrđen od GitHub-a: `53ef7a9..a9454bf HEAD -> main` u
+  `angro-scraper/slovolov`. Kandidat dodaje statički sedmodnevni vodič,
+  linkove/SEO i bezbedno deljenje; ne menja Android/iOS kupovine.
+- Javni Render URL `/izazov-7-dana-srpski/` nije mogao biti potvrđen iz ovog
+  okruženja: web preglednik prijavio je URL kao nedostupan, a PowerShell GET
+  završio je sa „No such host is known”. Zato se ne tvrdi da je deploy već
+  aktivan; potrebna je kasnija read-only HTTP provera.
+- Nije kreiran društveni nalog niti objavljen/sentovan marketinški sadržaj.
+
 ## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)
 
 - Provereni su javni zvanični izvori za tri institucionalna kanala:
