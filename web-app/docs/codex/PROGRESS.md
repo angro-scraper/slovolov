@@ -624,6 +624,24 @@ tabletu/telefonu pre javne Play objave.
   prijavljuje obe rute (`/de/7-tage-serbisch-spielerisch/` i `/sitemap.xml`)
   kao nedostupne; ne tvrdi se da su promene već vidljive korisnicima.
 
+## Potvrda javnog nemačkog vodiča u Edge-u (12. decembar 2026)
+
+- Ponovljena provera u Edge-u direktno na
+  `https://slovolov-download.onrender.com/de/7-tage-serbisch-spielerisch/`
+  prikazala je HTTP stranicu sa naslovom „7 Tage Serbisch spielerisch üben —
+  kostenloser Familienplan | Slovolov” i svih sedam aktivnosti, što potvrđuje
+  da nemačka ruta sada služi javni sadržaj na Render domenu.
+- Javni sitemap nije posebno potvrđen. Web crawler i PowerShell mrežni poziv
+  i dalje su nedostupni iz sandbox-a; to nije dokaz da su rute nedostupne
+  korisnicima, jer Edge ih je upravo učitao.
+- Google Play javni listing i dalje prikazuje „10+ Downloads”, tvrdnju „without
+  advertisements and subscriptions”, „Slovolov Family” kao jednokratnu kupovinu
+  i nepovezanu podršku `kontakt@sacuvaj-hranu.rs`. Javni listing ne daje tačan
+  broj instalacija ni pretplatnika; konzolni izveštaji ostaju potrebni.
+- Apple javni nemački listing prikazuje 3,99 € mesečno i „In-App Purchases”,
+  ali ne broj aktivnih pretplatnika. Javni prikaz je ponovo proverljiv na
+  `https://apps.apple.com/de/app/slovolov/id6795110827`.
+
 ## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)
 
 - Provereni su javni zvanični izvori za tri institucionalna kanala:
