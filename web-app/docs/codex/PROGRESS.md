@@ -619,8 +619,10 @@ tabletu/telefonu pre javne Play objave.
   `npm test -- --run --reporter=dot --maxWorkers=4` — 63 fajla, 299/299;
   `npm run typecheck` — uspeh; `npm run build` — uspeh (PWA precache 167
   stavki); `git diff --check` — uspeh.
-- Ova nemačka nadogradnja ostaje lokalna na Codex grani; nije poslata u GitHub
-  niti Render. To je novi kandidat izvan prethodno objavljenog commita.
+- Push potvrđen od GitHub-a: `a9454bf..f66d7c2 HEAD -> main` u
+  `angro-scraper/slovolov`. Javni Render deploy nije potvrđen: web preglednik
+  prijavljuje obe rute (`/de/7-tage-serbisch-spielerisch/` i `/sitemap.xml`)
+  kao nedostupne; ne tvrdi se da su promene već vidljive korisnicima.
 
 ## Istraživanje partnerskog pilota u dijaspori (12. decembar 2026)
 
