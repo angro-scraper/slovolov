@@ -418,3 +418,8 @@ tabletu/telefonu pre javne Play objave.
   Premium pretplatu; podrška vodi na email druge aplikacije. Dodata je
   spremna korekcija teksta i vlasnička kontrolna lista u
   `PLAY_LISTING_AUDIT_DEC2026.md`. Play Console nije menjan.
+- Pilot-spisak je proširen na još dve javno proverene mogućnosti: Srpska
+  Škola onlajn (dijaspora u pet zemalja, uzrast 7–12; sa Slovolovom se
+  poklapa deo 7–10) i portal/udruženje Svi Srbi u Parizu (podrška dopunskoj
+  nastavi). Nijedan nije kontaktiran; upisani su kao istraživački tragovi,
+  ne kao odobreni partneri.
