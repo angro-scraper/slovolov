@@ -413,3 +413,8 @@ tabletu/telefonu pre javne Play objave.
   Nemačkoj i Švajcarskoj. Nacrti pozivaju na neobavezni demo, ne ciljaju decu,
   ne obećavaju ishode i ne tvrde da Android pretplata radi. Kontakti nisu
   poslati, a javni nalozi nisu pravljeni.
+- Javni Play listing je ponovo proveren: opis kaže „Slolovov”, „bez pretplate”
+  i „Slovolov Family” kao jednokratnu kupovinu, dok ažurirane beleške navode
+  Premium pretplatu; podrška vodi na email druge aplikacije. Dodata je
+  spremna korekcija teksta i vlasnička kontrolna lista u
+  `PLAY_LISTING_AUDIT_DEC2026.md`. Play Console nije menjan.
