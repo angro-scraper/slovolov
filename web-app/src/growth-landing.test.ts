@@ -1,14 +1,48 @@
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const germanLanding = readFileSync(resolve(process.cwd(), 'public', 'de', 'index.html'), 'utf8');
+const storeAttribution = readFileSync(resolve(process.cwd(), 'public', 'scripts', 'store-attribution.js'), 'utf8');
+const defaultPlayHref = 'https://play.google.com/store/apps/details?id=rs.slovolov.app&utm_source=organic_web&utm_medium=landing_page&utm_campaign=de_diaspora_2026&utm_content=hero_play';
+
+function playHrefFor(search: string): string {
+  const link = { href: defaultPlayHref };
+  runInNewContext(storeAttribution, {
+    URL,
+    URLSearchParams,
+    window: { location: { search } },
+    document: { querySelectorAll: () => [link] },
+  });
+  return link.href;
+}
 
 describe('Slovolov DE acquisition landing page', () => {
   it('sends Android visitors to the Play listing with a unique, valid UTM campaign', () => {
     expect(germanLanding).toContain(
       'href="https://play.google.com/store/apps/details?id=rs.slovolov.app&amp;utm_source=organic_web&amp;utm_medium=landing_page&amp;utm_campaign=de_diaspora_2026&amp;utm_content=hero_play"'
     );
+    expect(germanLanding).toContain('data-store-attribution="play"');
+    expect(germanLanding).toContain('<script src="/scripts/store-attribution.js" defer></script>');
+  });
+
+  it('keeps Facebook campaign attribution when a parent follows the landing-page Play link', () => {
+    const playLink = new URL(playHrefFor('?utm_source=facebook&utm_medium=organic_social&utm_campaign=fb_follow_jan&utm_content=family_game'));
+    expect(playLink.searchParams.get('utm_source')).toBe('facebook');
+    expect(playLink.searchParams.get('utm_medium')).toBe('organic_social');
+    expect(playLink.searchParams.get('utm_campaign')).toBe('fb_follow_jan');
+    expect(playLink.searchParams.get('utm_content')).toBe('family_game');
+  });
+
+  it('keeps the page defaults for direct visits and rejects unsafe incoming tracking values', () => {
+    const directLink = new URL(playHrefFor(''));
+    expect(directLink.searchParams.get('utm_source')).toBe('organic_web');
+    expect(directLink.searchParams.get('utm_campaign')).toBe('de_diaspora_2026');
+
+    const safeLink = new URL(playHrefFor('?utm_source=%3Cscript%3E&utm_campaign=facebook%20spam'));
+    expect(safeLink.searchParams.get('utm_source')).toBe('organic_web');
+    expect(safeLink.searchParams.get('utm_campaign')).toBe('de_diaspora_2026');
   });
 
   it('offers the correct App Store listing for Germany, Austria, and Switzerland', () => {
