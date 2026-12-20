@@ -20,6 +20,16 @@ function playHrefFor(search: string, href = defaultPlayHref): string {
 }
 
 describe('Slovolov DE acquisition landing page', () => {
+  it('offers a direct follow link to the official Slovolov Facebook page on both parent landings', () => {
+    const officialFacebook = 'https://www.facebook.com/profile.php?id=61597824927629';
+    expect(serbianLanding).toContain(officialFacebook);
+    expect(serbianLanding).toContain('Zapratite Slovolov na Facebook-u');
+    expect(germanLanding).toContain(officialFacebook);
+    expect(germanLanding).toContain('Slovolov auf Facebook folgen');
+    expect(serbianLanding).toContain('rel="noopener noreferrer"');
+    expect(germanLanding).toContain('rel="noopener noreferrer"');
+  });
+
   it('sends Android visitors to the Play listing with a unique, valid UTM campaign', () => {
     expect(germanLanding).toContain(
       'href="https://play.google.com/store/apps/details?id=rs.slovolov.app&amp;utm_source=organic_web&amp;utm_medium=landing_page&amp;utm_campaign=de_diaspora_2026&amp;utm_content=hero_play"'
