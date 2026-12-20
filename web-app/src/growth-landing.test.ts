@@ -4,11 +4,12 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const germanLanding = readFileSync(resolve(process.cwd(), 'public', 'de', 'index.html'), 'utf8');
+const serbianLanding = readFileSync(resolve(process.cwd(), 'public', 'srpski-za-decu', 'index.html'), 'utf8');
 const storeAttribution = readFileSync(resolve(process.cwd(), 'public', 'scripts', 'store-attribution.js'), 'utf8');
 const defaultPlayHref = 'https://play.google.com/store/apps/details?id=rs.slovolov.app&utm_source=organic_web&utm_medium=landing_page&utm_campaign=de_diaspora_2026&utm_content=hero_play';
 
-function playHrefFor(search: string): string {
-  const link = { href: defaultPlayHref };
+function playHrefFor(search: string, href = defaultPlayHref): string {
+  const link = { href };
   runInNewContext(storeAttribution, {
     URL,
     URLSearchParams,
@@ -33,6 +34,18 @@ describe('Slovolov DE acquisition landing page', () => {
     expect(playLink.searchParams.get('utm_medium')).toBe('organic_social');
     expect(playLink.searchParams.get('utm_campaign')).toBe('fb_follow_jan');
     expect(playLink.searchParams.get('utm_content')).toBe('family_game');
+  });
+
+  it('keeps Facebook campaign attribution on the primary Serbian parent landing page', () => {
+    expect(serbianLanding).toContain('data-store-attribution="play"');
+    expect(serbianLanding).toContain('<script src="/scripts/store-attribution.js" defer></script>');
+    const playLink = new URL(playHrefFor(
+      '?utm_source=facebook&utm_medium=organic_social&utm_campaign=sr_family_challenge&utm_content=follow_post',
+      'https://play.google.com/store/apps/details?id=rs.slovolov.app&utm_source=organic_web&utm_medium=landing_page&utm_campaign=sr_diaspora_2026&utm_content=hero_play',
+    ));
+    expect(playLink.searchParams.get('utm_source')).toBe('facebook');
+    expect(playLink.searchParams.get('utm_campaign')).toBe('sr_family_challenge');
+    expect(playLink.searchParams.get('utm_content')).toBe('follow_post');
   });
 
   it('keeps the page defaults for direct visits and rejects unsafe incoming tracking values', () => {
