@@ -40,6 +40,7 @@ import {
   type CreativeSelection
 } from './services/creativeNarration';
 import { loadFullStoryContent, type FullStoryContent } from './services/fullStoryLibrary';
+import { recordVisitorIfConsented } from './services/growthAnalytics';
 import {
   downloadStoryForOffline,
   isStoryAvailableOffline,
@@ -163,9 +164,14 @@ export function App() {
   const addLearningSeconds = useProgressStore((state) => state.addLearningSeconds);
   const profile = useProgressStore((state) => state.profile);
   const accessibility = useProgressStore((state) => state.accessibility);
+  const analyticsConsent = useProgressStore((state) => state.analyticsConsent);
   const purchasedFamily = useProgressStore((state) => state.familyAccess.isUnlocked);
   const setStoreSubscriptionAccess = useProgressStore((state) => state.setStoreSubscriptionAccess);
   const familyUnlocked = !isCommerceEnabled() || purchasedFamily;
+
+  useEffect(() => {
+    if (analyticsConsent) void recordVisitorIfConsented(true);
+  }, [analyticsConsent]);
   const navigate = useCallback((nextScreen: Screen) => {
     stopAppSpeech();
     setScreen(canAccessFeature(nextScreen, familyUnlocked) ? nextScreen : 'settings');
@@ -2732,6 +2738,11 @@ function Settings({ onBack }: { onBack: () => void }) {
           <h2>Privatna vežba govora</h2>
           <p>Mikrofon se koristi samo za lokalno snimanje i preslušavanje. Snimak se ne šalje niti trajno čuva.</p>
           <label><span>🎙️ Dozvoli lokalnu vežbu glasa</span><input type="checkbox" checked={store.microphonePracticeEnabled} onChange={(event) => store.setMicrophonePracticeEnabled(event.target.checked)} /></label>
+        </section>
+        <section className="privacy-section">
+          <h2>Anonimna statistika</h2>
+          <p>Podrazumevano je isključena. Ako je uključiš, šalju se samo otvaranje aplikacije i UTM oznake kampanje, uz nasumični ID trenutne sesije. Ime profila, lekcije, napredak, kupovine, crteži i audio se ne šalju. Možeš je isključiti ovde u bilo kom trenutku.</p>
+          <label><span>📊 Dozvoli anonimnu statistiku korišćenja</span><input type="checkbox" checked={store.analyticsConsent} onChange={(event) => store.setAnalyticsConsent(event.target.checked)} /></label>
         </section>
         <section className="parent-language-section">
           <h2>Jezik pomoći roditelju</h2>

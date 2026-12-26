@@ -86,3 +86,10 @@ Zvanični izvori:
 - Apple izvori akvizicije i funnel: <https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/>.
 - Apple optimizacija stranice proizvoda: <https://developer.apple.com/app-store/product-page-optimization/>.
 - Javni nemački i austrijski listingi: <https://apps.apple.com/de/app/slovolov/id6795110827> · <https://apps.apple.com/at/app/slovolov/id6795110827>.
+
+## AMIA Growth relay — lokalni kandidat
+
+- Roditeljski opt-in je podrazumevano isključen. Uz saglasnost PWA šalje samo `visitor` događaj i dozvoljene UTM oznake; ID deteta, profil, lekcije, napredak, crteži, audio i kupovine se ne šalju.
+- Javni relay prosleđuje samo `visitor` događaj. CORS/origin i rate limit ne dokazuju identitet pošiljaoca; ove posete su približne i nisu dokaz naplate.
+- Kupovine i pretplate mogu ući u AMIA funnel tek posle server-to-server potvrde iz Google Play/Apple sistema. Takvi webhook-i i developerske veze još nisu podešeni.
+- Relay radi lokalno na laptopu (`127.0.0.1:8766`) i šalje anonimne posete lokalnom AMIA Growth API-ju; projektni ključ je u Windows Credential Manager-u. Javni Funnel na 8443 i PWA build-time `VITE_SLOVOLOV_GROWTH_RELAY_URL` još nisu uključeni. Produkciona PWA zato još ne šalje događaje u AMIA. Za javni korak prvo treba odobriti izlaganje samo relay servisa i potvrditi Render environment postojeće statičke aplikacije.

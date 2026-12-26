@@ -47,6 +47,12 @@ describe('lokalni napredak', () => {
     expect(useProgressStore.getState().profile.difficulty).toBe('challenge');
   });
 
+  it('podrazumevano isključuje anonimnu statistiku i čuva roditeljsku odluku', () => {
+    expect(useProgressStore.getState().analyticsConsent).toBe(false);
+    useProgressStore.getState().setAnalyticsConsent(true);
+    expect(useProgressStore.getState().analyticsConsent).toBe(true);
+  });
+
   it('podržava više lokalnih profila', () => {
     useProgressStore.getState().grantFamilyAccess('store');
     useProgressStore.getState().addProfile('Лука', '🐉');

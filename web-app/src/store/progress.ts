@@ -45,6 +45,7 @@ type ProgressState = {
   script: 'cyrillic' | 'latin';
   accessibility: AccessibilitySettings;
   microphonePracticeEnabled: boolean;
+  analyticsConsent: boolean;
   parentLanguage: 'sr' | 'en' | 'de' | 'fr';
   familyAccess: FamilyAccess;
   profile: ChildProfile;
@@ -61,6 +62,7 @@ type ProgressState = {
   setDifficulty: (difficulty: ChildProfile['difficulty']) => void;
   setAccessibility: (settings: AccessibilitySettings) => void;
   setMicrophonePracticeEnabled: (enabled: boolean) => void;
+  setAnalyticsConsent: (enabled: boolean) => void;
   setParentLanguage: (language: ProgressState['parentLanguage']) => void;
   addProfile: (name: string, avatar: string) => boolean;
   renameProfile: (id: string, name: string) => boolean;
@@ -109,6 +111,7 @@ const initial = {
     dyslexiaFriendly: false
   },
   microphonePracticeEnabled: false,
+  analyticsConsent: false,
   parentLanguage: 'sr' as const,
   familyAccess: {
     isUnlocked: false,
@@ -232,6 +235,7 @@ export const useProgressStore = create<ProgressState>()(
       }),
       setAccessibility: (accessibility) => set({ accessibility }),
       setMicrophonePracticeEnabled: (microphonePracticeEnabled) => set({ microphonePracticeEnabled }),
+      setAnalyticsConsent: (analyticsConsent) => set({ analyticsConsent }),
       setParentLanguage: (parentLanguage) => set({ parentLanguage }),
       addProfile: (name, avatar) => {
         const cleanName = name.trim().slice(0, 32);
@@ -318,6 +322,7 @@ export const useProgressStore = create<ProgressState>()(
           script: state.script ?? 'cyrillic',
           accessibility: state.accessibility ?? initial.accessibility,
           microphonePracticeEnabled: state.microphonePracticeEnabled ?? false,
+          analyticsConsent: state.analyticsConsent === true,
           parentLanguage: state.parentLanguage ?? 'sr',
           familyAccess: state.familyAccess ?? initial.familyAccess
         };
@@ -331,6 +336,7 @@ export const useProgressStore = create<ProgressState>()(
         script,
         accessibility,
         microphonePracticeEnabled,
+        analyticsConsent,
         parentLanguage,
         familyAccess
       }) => ({
@@ -342,6 +348,7 @@ export const useProgressStore = create<ProgressState>()(
         script,
         accessibility,
         microphonePracticeEnabled,
+        analyticsConsent,
         parentLanguage,
         familyAccess
       })
