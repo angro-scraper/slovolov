@@ -6,6 +6,7 @@ describe('lokalni napredak', () => {
   beforeEach(() => useProgressStore.getState().reset());
   afterEach(() => {
     vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -51,6 +52,22 @@ describe('lokalni napredak', () => {
     expect(useProgressStore.getState().analyticsConsent).toBe(false);
     useProgressStore.getState().setAnalyticsConsent(true);
     expect(useProgressStore.getState().analyticsConsent).toBe(true);
+  });
+
+  it('šalje aktivaciju tek kada je igra stvarno završena uz pristanak', async () => {
+    sessionStorage.clear();
+    vi.stubEnv('VITE_SLOVOLOV_GROWTH_RELAY_URL', 'https://slovolov-growth-relay.onrender.com');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 202 })));
+    useProgressStore.getState().completeGame('no-consent');
+    expect(fetch).not.toHaveBeenCalled();
+
+    useProgressStore.getState().setAnalyticsConsent(true);
+    useProgressStore.getState().completeGame('first-consented-game');
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+    useProgressStore.getState().completeGame('first-consented-game');
+    useProgressStore.getState().completeGame('second-consented-game');
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(fetch).mock.calls.map((call) => JSON.parse(String(call[1]?.body)).event_name)).toEqual(['visitor', 'activation']);
   });
 
   it('podržava više lokalnih profila', () => {

@@ -34,6 +34,7 @@ test('event schema accepts only minimal anonymous funnel fields', () => {
     event_name: 'visitor', anonymous_id: 'a'.repeat(32), source: 'instagram', medium: 'organic', campaign: 'december-2026',
   };
   assert.deepEqual(validateEvent(event), event);
+  assert.deepEqual(validateEvent({ ...event, event_name: 'activation' }), { ...event, event_name: 'activation' });
   assert.equal(validateEvent({ ...event, email: 'parent@example.com' }), null);
   assert.equal(validateEvent({ ...event, child_name: 'Mila' }), null);
   assert.equal(validateEvent({ ...event, anonymous_id: 'short' }), null);
@@ -55,7 +56,7 @@ test('CORS rejects other sites and health has no upstream dependency', async () 
   assert.equal(response.headers.get('access-control-allow-origin'), null);
 });
 
-test('forwards only visitor events with server-side key and no response details', async () => {
+test('forwards only anonymous browser funnel events with server-side key and no response details', async () => {
   let observed;
   const { url } = await listen({
     allowedOrigins: new Set([origin]), apiBaseUrl: 'https://amia.example', projectKey: 'server-only-key',
@@ -74,6 +75,12 @@ test('forwards only visitor events with server-side key and no response details'
   assert.equal(observed.target, 'https://amia.example/api/growth/events');
   assert.equal(observed.options.headers['X-AMIA-Project-Key'], 'server-only-key');
   assert.deepEqual(observed.payload, { ...payload, medium: '' });
+  const activation = await fetch(`${url}/v1/events`, {
+    method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...payload, event_name: 'activation' }),
+  });
+  assert.equal(activation.status, 202);
+  assert.equal(observed.payload.event_name, 'activation');
 });
 
 test('rejects browser-reported purchases before forwarding', async () => {

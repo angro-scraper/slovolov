@@ -2,8 +2,9 @@ import http from 'node:http';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-// Public browser traffic is not authoritative for purchases or child activity.
-const EVENT_NAMES = new Set(['visitor']);
+// Parent-consented browser traffic is approximate. No child identity, lesson,
+// game name, purchase or subscription state is accepted through this relay.
+const EVENT_NAMES = new Set(['visitor', 'activation']);
 const EVENT_FIELDS = new Set(['event_name', 'anonymous_id', 'source', 'medium', 'campaign', 'occurred_at']);
 const MAX_BODY_BYTES = 4096;
 const WINDOW_MS = 60_000;

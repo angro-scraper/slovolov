@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import { isCommerceEnabled } from '../config/commerce';
 import { canAddProfile } from '../domain/access';
 import { recordLearningAttempt, type LearningStats } from '../domain/learning';
+import { recordActivationIfConsented } from '../services/growthAnalytics';
 
 export type AccessibilitySettings = {
   reducedMotion: boolean;
@@ -178,17 +179,24 @@ export const useProgressStore = create<ProgressState>()(
         });
         return { profiles, profile: profiles.find((item) => item.id === state.activeProfileId) ?? profiles[0] };
       }),
-      completeGame: (gameId) => set((state) => {
-        const profiles = state.profiles.map((profile) => {
-          if (profile.id !== state.activeProfileId || profile.completedGames.includes(gameId)) return profile;
-          return {
-            ...profile,
-            completedGames: [...profile.completedGames, gameId],
-            stars: profile.stars + 2
-          };
+      completeGame: (gameId) => {
+        const before = get();
+        const wasCompleted = before.profile.completedGames.includes(gameId);
+        set((state) => {
+          const profiles = state.profiles.map((profile) => {
+            if (profile.id !== state.activeProfileId || profile.completedGames.includes(gameId)) return profile;
+            return {
+              ...profile,
+              completedGames: [...profile.completedGames, gameId],
+              stars: profile.stars + 2
+            };
+          });
+          return { profiles, profile: profiles.find((item) => item.id === state.activeProfileId) ?? profiles[0] };
         });
-        return { profiles, profile: profiles.find((item) => item.id === state.activeProfileId) ?? profiles[0] };
-      }),
+        if (!wasCompleted && get().profile.completedGames.includes(gameId) && get().analyticsConsent) {
+          void recordActivationIfConsented(() => get().analyticsConsent);
+        }
+      },
       completeLearningPath: (lessonId) => set((state) => {
         const profiles = state.profiles.map((profile) => {
           if (profile.id !== state.activeProfileId || profile.completedLearningPaths.includes(lessonId)) return profile;

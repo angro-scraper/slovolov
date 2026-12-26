@@ -1,4 +1,4 @@
-export type GrowthEventName = 'visitor';
+export type GrowthEventName = 'visitor' | 'activation';
 
 type GrowthEvent = {
   event_name: GrowthEventName;
@@ -10,8 +10,10 @@ type GrowthEvent = {
 
 const SESSION_ID_KEY = 'slovolov-growth-session-v1';
 const VISITOR_SENT_KEY = 'slovolov-growth-visitor-sent-v1';
+const ACTIVATION_SENT_KEY = 'slovolov-growth-activation-sent-v1';
 let memorySessionId = '';
 let visitorRequest: Promise<boolean> | null = null;
+let activationRequest: Promise<boolean> | null = null;
 
 function safeCampaignValue(value: string | null): string {
   if (!value) return '';
@@ -64,11 +66,10 @@ export async function recordGrowthEvent(eventName: GrowthEventName, consent: boo
   const endpoint = relayEndpoint();
   const anonymousId = getSessionId();
   if (!endpoint || !anonymousId) return false;
-  if (eventName === 'visitor') {
-    try {
-      if (window.sessionStorage.getItem(VISITOR_SENT_KEY) === '1') return true;
-    } catch { /* The event can still be sent with an in-memory session ID. */ }
-  }
+  const sentKey = eventName === 'visitor' ? VISITOR_SENT_KEY : ACTIVATION_SENT_KEY;
+  try {
+    if (window.sessionStorage.getItem(sentKey) === '1') return true;
+  } catch { /* The event can still be sent with an in-memory session ID. */ }
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -81,9 +82,7 @@ export async function recordGrowthEvent(eventName: GrowthEventName, consent: boo
       keepalive: true,
     });
     if (!response.ok) return false;
-    if (eventName === 'visitor') {
-      try { window.sessionStorage.setItem(VISITOR_SENT_KEY, '1'); } catch { /* no persistent retry marker */ }
-    }
+    try { window.sessionStorage.setItem(sentKey, '1'); } catch { /* no persistent retry marker */ }
     return true;
   } catch {
     return false;
@@ -96,4 +95,16 @@ export function recordVisitorIfConsented(consent: boolean): Promise<boolean> {
     visitorRequest = recordGrowthEvent('visitor', true).finally(() => { visitorRequest = null; });
   }
   return visitorRequest;
+}
+
+export function recordActivationIfConsented(isConsented: () => boolean): Promise<boolean> {
+  if (!isConsented()) return Promise.resolve(false);
+  if (!activationRequest) {
+    activationRequest = (async () => {
+      // The visitor must be accepted first so the funnel has a real first step.
+      if (!await recordVisitorIfConsented(true) || !isConsented()) return false;
+      return recordGrowthEvent('activation', true);
+    })().finally(() => { activationRequest = null; });
+  }
+  return activationRequest;
 }
