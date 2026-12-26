@@ -2722,7 +2722,7 @@ function Settings({ onBack }: { onBack: () => void }) {
             <p className="purchase-message">Slovolov Premium je dostupan samo u instaliranoj iOS aplikaciji.</p>
           )}
           {purchaseMessage && <p className="purchase-message" role="status">{purchaseMessage}</p>}
-           <small>{iosPremium ? 'Kupovinu potvrđuje roditelj. Mesečna pretplata se automatski obnavlja dok se ne otkaže u Apple ID podešavanjima → Pretplate.' : 'Kupovinu potvrđuje roditelj. Google Play porodična kupovina je jednokratna.'}{' '}<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">Uslovi korišćenja</a>{' · '}<a href="/privacy.html" target="_blank" rel="noreferrer">Politika privatnosti</a></small>
+           <small>{iosPremium ? 'Kupovinu potvrđuje roditelj. Mesečna pretplata se automatski obnavlja dok se ne otkaže u Apple ID podešavanjima → Pretplate.' : 'Kupovinu potvrđuje roditelj. Tačan način naplate i trajanje prikazani su pre potvrde u Google Play prodavnici.'}{' '}<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">Uslovi korišćenja</a>{' · '}<a href="/privacy.html" target="_blank" rel="noreferrer">Politika privatnosti</a></small>
         </section>
         <label><span>🔊 Zvuk</span><input type="checkbox" checked={store.soundEnabled} onChange={store.toggleSound} /></label>
         <label><span>🌙 Tamni režim</span><input type="checkbox" checked={store.darkMode} onChange={store.toggleTheme} /></label>
@@ -2844,7 +2844,7 @@ function Settings({ onBack }: { onBack: () => void }) {
         )}
         {nameError && <p className="form-error" role="alert">{nameError}</p>}
         <p className="parent-note">
-          Aplikacija nema reklame, naloge ni praćenje. Napredak ostaje samo na uređaju.
+          Aplikacija nema reklame ni naloge. Anonimna statistika se šalje samo ako je roditelj uključi. Napredak ostaje samo na uređaju.
           {' '}<a href="/privacy.html" target="_blank" rel="noreferrer">Politika privatnosti</a>
         </p>
       </main>
