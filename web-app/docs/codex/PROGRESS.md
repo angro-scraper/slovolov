@@ -380,3 +380,22 @@ tabletu/telefonu pre javne Play objave.
   deploy nisu izvršeni. CTA zato još nije na javnom sajtu.
 - Nisu poslati promotivni mejlovi. Broj tekućih instalacija i aktivnih
   pretplatnika i dalje nije potvrđen novim izveštajima iz prodavnica.
+
+## Bezbednosna provera npm zavisnosti (26. decembar 2026)
+
+- Početni `npm audit` prijavio je 21 ranjivost u build/test zavisnostima,
+  uključujući kritične nalaze za Capacitor Android/iOS, Vite i `cross-spawn`.
+  Kompatibilni paketi su ažurirani kroz lock fajl: Capacitor Android/iOS
+  7.6.11, Vite 7.3.8, `cross-spawn` 7.1.2 i povezani paketi.
+- Dodati su ciljano ograničeni npm overrides za `glob` 14.0.6,
+  `minimatch` 11.0.27 i `tar` 8.0.2. Instalacija ovih prelaznih verzija je
+  proverena testovima i buildom; major downgrade `vite-plugin-pwa` nije urađen.
+- Provere: `npm ci --ignore-scripts` — uspešno, 0 audit nalaza;
+  `npm audit fix` — kompatibilne nadogradnje primenjene, zatim overrides;
+  `npm test -- --run` — 61 fajl / 298 testova; `npm run build` — exit 0;
+  `npx cap sync android` — uspešno; PWA generisao service worker i precache
+  165 fajlova; `npm audit` posle izmena — 0 ranjivosti.
+- `ANDROID_HOME` je postavljen samo za lokalni proces na postojeći SDK;
+  `android/gradlew.bat assembleDebug --offline --console=plain` — BUILD SUCCESSFUL
+  (116 zadataka). iOS build, GitHub push i store/Render objava nisu rađeni.
+  Izmena je lokalna na grani `codex/slovolov-dependency-security`.

@@ -37,5 +37,14 @@
     "vite": "^7.2.6",
     "vite-plugin-pwa": "^1.2.0",
     "vitest": "^4.0.15"
+  },
+  "overrides": {
+    "glob": {
+      ".": "14.0.6",
+      "minimatch": "11.0.27"
+    },
+    "@capacitor/cli": {
+      "tar": "8.0.2"
+    }
   }
 }
