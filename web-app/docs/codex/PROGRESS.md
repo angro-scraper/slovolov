@@ -687,12 +687,12 @@ tabletu/telefonu pre javne Play objave.
 - Dodati su ciljano ograničeni npm overrides za `glob` 14.0.6,
   `minimatch` 11.0.27 i `tar` 8.0.2. Instalacija ovih prelaznih verzija je
   proverena testovima i buildom; major downgrade `vite-plugin-pwa` nije urađen.
-- Provere: `npm ci --ignore-scripts` — uspešno, 0 audit nalaza;
-  `npm audit fix` — kompatibilne nadogradnje primenjene, zatim overrides;
-  `npm test -- --run` — 61 fajl / 298 testova; `npm run build` — exit 0;
-  `npx cap sync android` — uspešno; PWA generisao service worker i precache
-  165 fajlova; `npm audit` posle izmena — 0 ranjivosti.
+- Provere na čistoj aktuelnoj `main` bazi: `npm ci --ignore-scripts` — uspešno,
+  514 paketa auditovano, 0 ranjivosti; `npm test -- --run` — 63 fajla /
+  299 testova; `npm run build` — exit 0; PWA service worker i precache 167
+  fajlova; `npx cap sync android` — uspešno.
 - `ANDROID_HOME` je postavljen samo za lokalni proces na postojeći SDK;
   `android/gradlew.bat assembleDebug --offline --console=plain` — BUILD SUCCESSFUL
   (116 zadataka). iOS build i store/Render objava nisu rađeni. Čist kandidat
-  je pripremljen na grani `codex/autonomous-stabilization/slovolov-security-fix`.
+  je pripremljen na grani `codex/autonomous-stabilization/slovolov-security-fix`;
+  ova grana još nije push-ovana.
