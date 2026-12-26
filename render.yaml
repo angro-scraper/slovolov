@@ -6,3 +6,6 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     pullRequestPreviewsEnabled: false
+    envVars:
+      - key: VITE_SLOVOLOV_GROWTH_RELAY_URL
+        sync: false

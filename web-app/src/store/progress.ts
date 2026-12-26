@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import { isCommerceEnabled } from '../config/commerce';
 import { canAddProfile } from '../domain/access';
 import { recordLearningAttempt, type LearningStats } from '../domain/learning';
+import { recordActivationIfConsented } from '../services/growthAnalytics';
 
 export type AccessibilitySettings = {
   reducedMotion: boolean;
@@ -45,6 +46,7 @@ type ProgressState = {
   script: 'cyrillic' | 'latin';
   accessibility: AccessibilitySettings;
   microphonePracticeEnabled: boolean;
+  analyticsConsent: boolean;
   parentLanguage: 'sr' | 'en' | 'de' | 'fr';
   familyAccess: FamilyAccess;
   profile: ChildProfile;
@@ -61,6 +63,7 @@ type ProgressState = {
   setDifficulty: (difficulty: ChildProfile['difficulty']) => void;
   setAccessibility: (settings: AccessibilitySettings) => void;
   setMicrophonePracticeEnabled: (enabled: boolean) => void;
+  setAnalyticsConsent: (enabled: boolean) => void;
   setParentLanguage: (language: ProgressState['parentLanguage']) => void;
   addProfile: (name: string, avatar: string) => boolean;
   renameProfile: (id: string, name: string) => boolean;
@@ -109,6 +112,7 @@ const initial = {
     dyslexiaFriendly: false
   },
   microphonePracticeEnabled: false,
+  analyticsConsent: false,
   parentLanguage: 'sr' as const,
   familyAccess: {
     isUnlocked: false,
@@ -175,17 +179,24 @@ export const useProgressStore = create<ProgressState>()(
         });
         return { profiles, profile: profiles.find((item) => item.id === state.activeProfileId) ?? profiles[0] };
       }),
-      completeGame: (gameId) => set((state) => {
-        const profiles = state.profiles.map((profile) => {
-          if (profile.id !== state.activeProfileId || profile.completedGames.includes(gameId)) return profile;
-          return {
-            ...profile,
-            completedGames: [...profile.completedGames, gameId],
-            stars: profile.stars + 2
-          };
+      completeGame: (gameId) => {
+        const before = get();
+        const wasCompleted = before.profile.completedGames.includes(gameId);
+        set((state) => {
+          const profiles = state.profiles.map((profile) => {
+            if (profile.id !== state.activeProfileId || profile.completedGames.includes(gameId)) return profile;
+            return {
+              ...profile,
+              completedGames: [...profile.completedGames, gameId],
+              stars: profile.stars + 2
+            };
+          });
+          return { profiles, profile: profiles.find((item) => item.id === state.activeProfileId) ?? profiles[0] };
         });
-        return { profiles, profile: profiles.find((item) => item.id === state.activeProfileId) ?? profiles[0] };
-      }),
+        if (!wasCompleted && get().profile.completedGames.includes(gameId) && get().analyticsConsent) {
+          void recordActivationIfConsented(() => get().analyticsConsent);
+        }
+      },
       completeLearningPath: (lessonId) => set((state) => {
         const profiles = state.profiles.map((profile) => {
           if (profile.id !== state.activeProfileId || profile.completedLearningPaths.includes(lessonId)) return profile;
@@ -232,6 +243,7 @@ export const useProgressStore = create<ProgressState>()(
       }),
       setAccessibility: (accessibility) => set({ accessibility }),
       setMicrophonePracticeEnabled: (microphonePracticeEnabled) => set({ microphonePracticeEnabled }),
+      setAnalyticsConsent: (analyticsConsent) => set({ analyticsConsent }),
       setParentLanguage: (parentLanguage) => set({ parentLanguage }),
       addProfile: (name, avatar) => {
         const cleanName = name.trim().slice(0, 32);
@@ -318,6 +330,7 @@ export const useProgressStore = create<ProgressState>()(
           script: state.script ?? 'cyrillic',
           accessibility: state.accessibility ?? initial.accessibility,
           microphonePracticeEnabled: state.microphonePracticeEnabled ?? false,
+          analyticsConsent: state.analyticsConsent === true,
           parentLanguage: state.parentLanguage ?? 'sr',
           familyAccess: state.familyAccess ?? initial.familyAccess
         };
@@ -331,6 +344,7 @@ export const useProgressStore = create<ProgressState>()(
         script,
         accessibility,
         microphonePracticeEnabled,
+        analyticsConsent,
         parentLanguage,
         familyAccess
       }) => ({
@@ -342,6 +356,7 @@ export const useProgressStore = create<ProgressState>()(
         script,
         accessibility,
         microphonePracticeEnabled,
+        analyticsConsent,
         parentLanguage,
         familyAccess
       })
