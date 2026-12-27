@@ -24,7 +24,9 @@ applyServiceWorkerUpdate = registerSW({
     void applyServiceWorkerUpdate?.(true);
   },
   onRegisteredSW: (_serviceWorkerUrl, registration) => {
-    void registration?.update();
+    registration?.update().catch((error) => {
+      console.error('Service worker update failed:', error);
+    });
   }
 });
 
