@@ -24,4 +24,11 @@ describe('organski paket materijala za odrasle', () => {
     expect(hub).toContain('Premium je opcion');
     expect(hub).not.toContain('podaci učenika');
   });
+
+  it('nudi roditeljima direktan link do zvanične Slovolov Facebook stranice', () => {
+    const hub = read('public/materijali-za-roditelje/index.html');
+    expect(hub).toContain('href="https://www.facebook.com/profile.php?id=61597824927629"');
+    expect(hub).toContain('Zapratite Slovolov na Facebook-u');
+    expect(hub).toContain('rel="noopener noreferrer"');
+  });
 });
