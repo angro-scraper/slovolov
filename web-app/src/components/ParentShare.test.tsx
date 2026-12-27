@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildGooglePlayShareLink, ParentShare, PARENT_SHARE_LINKS } from './ParentShare';
+import { buildAppStoreCampaignLink, buildGooglePlayShareLink, ParentShare, PARENT_SHARE_LINKS } from './ParentShare';
 
 const originalShare = Object.getOwnPropertyDescriptor(navigator, 'share');
 const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
@@ -17,6 +17,29 @@ afterEach(() => {
 });
 
 describe('roditeljsko deljenje aplikacije', () => {
+  it('ne izmišlja Apple campaign token dok se App Store Connect token ne podesi', () => {
+    expect(buildAppStoreCampaignLink()).toBe(PARENT_SHARE_LINKS.appStore);
+    const url = new URL(buildAppStoreCampaignLink());
+    expect(url.searchParams.has('pt')).toBe(false);
+    expect(url.searchParams.has('ct')).toBe(false);
+  });
+
+  it('koristi Apple provider token tek kada je konfigurisan', () => {
+    const url = new URL(buildAppStoreCampaignLink('  123456  '));
+    expect(url.searchParams.get('pt')).toBe('123456');
+    expect(url.searchParams.get('ct')).toBe('slovolov_parent_share_2026');
+    expect(url.searchParams.get('mt')).toBe('8');
+  });
+
+  it('nudi roditelju direktan bezbedan follow link do zvanične Facebook stranice', () => {
+    render(<ParentShare />);
+
+    const link = screen.getByRole('link', { name: 'Zapratite Slovolov na Facebook-u' });
+    expect(link).toHaveAttribute('href', PARENT_SHARE_LINKS.facebookPage);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
   it.each([
     ['sr', 'organic_parent_2026_sr'],
     ['en', 'organic_parent_2026_en'],
@@ -28,7 +51,9 @@ describe('roditeljsko deljenje aplikacije', () => {
     expect(url.origin + url.pathname).toBe('https://play.google.com/store/apps/details');
     expect(url.searchParams.get('id')).toBe('rs.slovolov.app');
     expect(url.searchParams.get('utm_source')).toBe('parent_share');
+    expect(url.searchParams.get('utm_medium')).toBe('app_share');
     expect(url.searchParams.get('utm_campaign')).toBe(campaign);
+    expect(url.searchParams.get('utm_content')).toBe('share_sheet');
   });
 
   it('šalje odgovarajući Google Play link kroz sistemski share sheet', async () => {

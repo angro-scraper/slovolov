@@ -4,12 +4,15 @@ export type ParentShareLanguage = 'sr' | 'en' | 'de' | 'fr';
 
 export const PARENT_SHARE_LINKS = {
   googlePlay: 'https://play.google.com/store/apps/details?id=rs.slovolov.app&utm_source=parent_share&utm_campaign=organic_parent_2026',
-  appStore: 'https://apps.apple.com/rs/app/slovolov/id6795110827'
+  appStore: 'https://apps.apple.com/rs/app/slovolov/id6795110827',
+  facebookPage: 'https://www.facebook.com/profile.php?id=61597824927629'
 } as const;
 
 export function buildGooglePlayShareLink(language: ParentShareLanguage = 'sr') {
   const url = new URL(PARENT_SHARE_LINKS.googlePlay);
+  url.searchParams.set('utm_medium', 'app_share');
   url.searchParams.set('utm_campaign', `organic_parent_2026_${language}`);
+  url.searchParams.set('utm_content', 'share_sheet');
   return url.toString();
 }
 
@@ -36,6 +39,7 @@ const shareUiCopy: Record<ParentShareLanguage, {
   note: string;
   share: (store: string) => string;
   open: (store: string) => string;
+  facebookFollow: string;
   ready: (store: string) => string;
   copied: (store: string) => string;
   unavailable: (store: string) => string;
@@ -45,6 +49,7 @@ const shareUiCopy: Record<ParentShareLanguage, {
     note: 'Preporuku i prodavničke linkove delite kao roditelj ili nastavnik, ne iz dečjih zadataka.',
     share: (store) => `Podeli ${store} link`,
     open: (store) => `Otvori ${store} stranicu`,
+    facebookFollow: 'Zapratite Slovolov na Facebook-u',
     ready: (store) => `Link za ${store} je spreman za deljenje.`,
     copied: (store) => `Link za ${store} je kopiran.`,
     unavailable: (store) => `Automatsko deljenje nije dostupno. Izaberite ${store} link ispod.`
@@ -54,6 +59,7 @@ const shareUiCopy: Record<ParentShareLanguage, {
     note: 'Parents and teachers can share recommendations and store links here—not in children’s activities.',
     share: (store) => `Share ${store} link`,
     open: (store) => `Open ${store} page`,
+    facebookFollow: 'Follow Slovolov on Facebook',
     ready: (store) => `${store} link is ready to share.`,
     copied: (store) => `${store} link copied.`,
     unavailable: (store) => `Automatic sharing is unavailable. Choose the ${store} link below.`
@@ -63,6 +69,7 @@ const shareUiCopy: Record<ParentShareLanguage, {
     note: 'Eltern und Lehrkräfte teilen Empfehlungen und Store-Links hier – nicht in den Aktivitäten für Kinder.',
     share: (store) => `${store}-Link teilen`,
     open: (store) => `${store}-Seite öffnen`,
+    facebookFollow: 'Slovolov auf Facebook folgen',
     ready: (store) => `${store}-Link ist zum Teilen bereit.`,
     copied: (store) => `${store}-Link kopiert.`,
     unavailable: (store) => `Automatisches Teilen ist nicht verfügbar. Wähle unten den ${store}-Link.`
@@ -72,6 +79,7 @@ const shareUiCopy: Record<ParentShareLanguage, {
     note: 'Les parents et les enseignants partagent ici les recommandations et les liens des boutiques, pas dans les activités des enfants.',
     share: (store) => `Partager le lien ${store}`,
     open: (store) => `Ouvrir la page ${store}`,
+    facebookFollow: 'Suivre Slovolov sur Facebook',
     ready: (store) => `Le lien ${store} est prêt à être partagé.`,
     copied: (store) => `Lien ${store} copié.`,
     unavailable: (store) => `Le partage automatique n’est pas disponible. Choisissez le lien ${store} ci-dessous.`
@@ -129,6 +137,12 @@ export function ParentShare({
             <a href={store.url} target="_blank" rel="noreferrer">{uiCopy.open(store.label)}</a>
           </article>
         ))}
+        <article className="parent-share-card parent-share-facebook">
+          <strong>Facebook</strong>
+          <a href={PARENT_SHARE_LINKS.facebookPage} target="_blank" rel="noopener noreferrer">
+            {uiCopy.facebookFollow}
+          </a>
+        </article>
       </div>
       {status && <p className="parent-share-status" role="status">{status}</p>}
     </section>

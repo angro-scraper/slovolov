@@ -1054,6 +1054,7 @@ body {
 .parent-share-section > div:first-child p { margin-top: 5px; color: #69738c; font-size: .8rem; font-weight: 700; }
 .parent-share-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .parent-share-card { display: grid; align-content: start; gap: 8px; padding: 11px; border: 1px solid #e2e8f0; border-radius: 14px; background: color-mix(in srgb, var(--surface) 92%, var(--purple)); }
+.parent-share-facebook { grid-column: 1 / -1; }
 .parent-share-card a { color: #5145b8; font-size: .78rem; font-weight: 900; text-align: center; }
 .parent-share-status { color: #37634c; font-size: .8rem; font-weight: 800; }
 .app.dark .parent-share-section, .app.dark .parent-share-card { border-color: #323b59; }
